@@ -15,11 +15,14 @@ import {
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function Login(){
 
     const [signupData, setSignupData] = useState({name:"",email:"",password:"",state:"",district:"",village:""});
     const [isDisabled, setIsDisabled] = useState(false);
+
+    const router = useRouter();
 
     const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 
