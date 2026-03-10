@@ -4,11 +4,16 @@ import bcrypt from "bcryptjs";
 export async function POST(req) {
     try{
         const body = await req.json();
+        console.log(body);
         const { name, email, password, state, district, village} = body;
 
-        const find = prisma.user.findUnique({
+        console.log("name:",name);
+
+        const find = await prisma.user.findUnique({
             where: { email: email},
         });
+
+        console.log(find);
 
         if(find){
             return Response.json({error: "User already registered!"}, {status: 400});
