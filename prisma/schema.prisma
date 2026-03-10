@@ -25,6 +25,11 @@ model User {
   occupation         String?
   landholding        Float?
   disability         Boolean?   @default(false)
+
+  isVerified         Boolean    @default(false)
+
+  otp                String?
+  otpExpiry          DateTime?
   
   createdAt          DateTime   @default(now())
 }   

@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/card"
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Login(){
 
@@ -28,11 +29,14 @@ export default function Login(){
     }
 
     const handleSignup = async (e) =>{
+
         setIsDisabled(true);
 
         const {name,email,password,state,district,village} = signupData;
-         if (!name || !email || !password || !state || !district || !village) {
-          return console.log("All details are required!");
+
+        if (!name || !email || !password || !state || !district || !village) {
+          setIsDisabled(false);
+          return toast.warning("All details are required!");
         }
          
         try{
@@ -44,10 +48,16 @@ export default function Login(){
 
             const data = await response.json();
             if(data.success){
-                console.log("ok");
+                toast.success(data.message);
+                router.push(`/verify?email=${email}`);
+            }else {
+            toast.error(data.error || "Signup failed");
             }
+
         }catch(error){
-            console.log(error);
+            toast.error("Something went wrong. Please try again.");
+        }finally{
+            setIsDisabled(false);
         }
     }
 
@@ -129,7 +139,7 @@ export default function Login(){
                     type="submit"
                     onClick={handleSignup}
                     disabled={isDisabled}
-                    className={`w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium hover:brightness-110 rounded-xl
+                    className={`w-full bg-linear-to-r from-indigo-600 to-purple-600 text-white font-medium hover:brightness-110 rounded-xl
                       ${isDisabled? 'brightness-110' :''}
                       `}
                   >

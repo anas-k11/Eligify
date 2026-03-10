@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
+import { sendConfirmationEmail } from "@/middlewares/confirmation";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 export async function POST(req) {
     try{
@@ -7,28 +9,42 @@ export async function POST(req) {
         console.log(body);
         const { name, email, password, state, district, village} = body;
 
-        console.log("name:",name);
-
         const find = await prisma.user.findUnique({
             where: { email: email},
         });
-
-        console.log(find);
 
         if(find){
             return Response.json({error: "User already registered!"}, {status: 400});
         }
 
+        const confirmationCode = crypto.randomInt(100000, 999999).toString();
+        const codeExpireAt = new Date(Date.now() + 10 * 60 * 1000);
+
+        await sendConfirmationEmail(email,confirmationCode);
+
         const user = await prisma.user.create({
-            data: { name, email, password, state, district, village},
+            data: { name,
+                    email,
+                    password: await bcrypt.hash(password,10),
+                    state, district, village,
+                    otp: confirmationCode,
+                    otpExpiry: codeExpireAt,
+                },
         })
 
         console.log("User created:",user);
 
-        return Response.json({message: "User successfully registered!"}, {status:200});
+        return Response.json({ 
+        message: "Confirmation email sent! Please verify your email.", 
+        success: true, 
+        }, { status: 200 });
 
     }catch(error){
-        console.log(error);
+        console.error("Error registering user:", error);
+        return Response.json({ 
+        message: "Internal Server Error", 
+        success: false 
+        }, { status: 500 });
     }
     
 }
