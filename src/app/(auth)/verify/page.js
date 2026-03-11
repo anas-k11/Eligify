@@ -43,7 +43,7 @@ export default function Verify(){
 
         if(!code || !email){
           setIsDisabled(false);
-          return toast.warning("Verification code required!");
+          return toast.warning("Enter verification code.");
         }
 
         try{
@@ -59,11 +59,11 @@ export default function Verify(){
                 toast.success(data.message);
                 router.push("/login");
              }else {
-            toast.error(data.message || "Verification failed");
+            toast.error(data.message || "Verification failed.");
             }
 
         }catch(error){
-            toast.error("Something went wrong. Please try again.");
+            toast.error("Request failed. Try again.");
         }finally{
             setIsDisabled(false);
         }

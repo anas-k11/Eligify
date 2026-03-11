@@ -39,7 +39,7 @@ export default function Login(){
 
         if ( !email || !password ) {
           setIsDisabled(false);
-          return toast.warning("All details are required!");
+          return toast.warning("Enter email and password.");
         }
          
         try{
@@ -56,11 +56,11 @@ export default function Login(){
                 console.log(data.jwtToken);
                 router.push("/dashboard");
             }else {
-            toast.error(data.message || "login failed");
+            toast.error(data.message || "Login failed.");
             }
 
         }catch(error){
-            toast.error("Something went wrong. Please try again.");
+            toast.error("Request failed. Try again.");
         }finally{
             setIsDisabled(false);
         }

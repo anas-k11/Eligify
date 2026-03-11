@@ -39,7 +39,7 @@ export default function Login(){
 
         if (!name || !email || !password || !state || !district || !village) {
           setIsDisabled(false);
-          return toast.warning("All details are required!");
+          return toast.warning("Fill all fields.");
         }
          
         try{
@@ -55,11 +55,11 @@ export default function Login(){
                 toast.success(data.message);
                 router.push(`/verify?email=${email}`);
             }else {
-            toast.error(data.message || "Signup failed");
+            toast.error(data.message || "Signup failed.");
             }
 
         }catch(error){
-            toast.error("Something went wrong. Please try again.");
+            toast.error("Request failed. Try again.");
         }finally{
             setIsDisabled(false);
         }
