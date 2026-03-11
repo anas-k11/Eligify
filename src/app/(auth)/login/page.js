@@ -53,6 +53,7 @@ export default function Login(){
 
             if(data.success){
                 toast.success(data.message);
+                console.log(data.jwtToken);
                 router.push("/dashboard");
             }else {
             toast.error(data.message || "login failed");

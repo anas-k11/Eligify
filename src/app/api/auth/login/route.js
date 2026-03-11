@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { sendConfirmationEmail } from "@/middlewares/confirmation";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
+import jwt from "jsonwebtoken";
 
 export async function POST(req) {
     try{
@@ -24,13 +24,33 @@ export async function POST(req) {
                 );
             }
 
+            const sessionToken = crypto.randomBytes(32).toString("hex");
+
+            await prisma.user.update({
+                where:{ email: email },
+                data:{ sessionToken: sessionToken }
+            })
+
+            const user = await prisma.user.findUnique({
+                where:{email},
+            });
+
+            const jwtToken = jwt.sign(
+                { email: email, _id: user.id, sessionToken: user.sessionToken},
+                  process.env.JWT_SECRET,
+                { expiresIn: "24h"}
+            );
+
             return Response.json({ 
-            message: "Logged In!", 
+            message: "Login successfull!", 
             success: true, 
+            jwtToken,
+            email,
+            name: user.name,
             }, { status: 200 });
         }
 
-        return Response.json({error: "User not found!"}, {status: 400});
+        return Response.json({message: "User not found!"}, {status: 400});
 
 
     }catch(error){

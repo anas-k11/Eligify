@@ -27,6 +27,7 @@ model User {
   disability         Boolean?   @default(false)
 
   isVerified         Boolean    @default(false)
+  sessionToken       String?
 
   otp                String?
   otpExpiry          DateTime?
