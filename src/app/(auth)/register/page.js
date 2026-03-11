@@ -50,6 +50,7 @@ export default function Login(){
             })
 
             const data = await response.json();
+
             if(data.success){
                 toast.success(data.message);
                 router.push(`/verify?email=${email}`);
