@@ -55,7 +55,7 @@ export default function Login(){
                 toast.success(data.message);
                 router.push(`/verify?email=${email}`);
             }else {
-            toast.error(data.error || "Signup failed");
+            toast.error(data.message || "Signup failed");
             }
 
         }catch(error){
@@ -80,7 +80,7 @@ export default function Login(){
                 </CardHeader>
                 <CardContent>
                 <div className="grid gap-4 py-4">
-                  <Label className="text-gray-700">Username:</Label>
+                  <Label className="text-gray-700">Full Name:</Label>
                   <Input
                     name="name"
                     placeholder="Enter your name"

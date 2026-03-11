@@ -9,16 +9,37 @@ export async function POST(req) {
         console.log(body);
         const { name, email, password, state, district, village} = body;
 
-        const find = await prisma.user.findUnique({
+        const existingUser = await prisma.user.findUnique({
             where: { email: email},
         });
 
-        if(find){
+        if(existingUser && existingUser.isVerified){
             return Response.json({error: "User already registered!"}, {status: 400});
         }
 
         const confirmationCode = crypto.randomInt(100000, 999999).toString();
         const codeExpireAt = new Date(Date.now() + 10 * 60 * 1000);
+
+        if(existingUser && !existingUser.isVerified){
+            const user = await prisma.user.update({
+                where: {email: email},
+                data: { name,
+                        password: await bcrypt.hash(password,10),
+                        state, district, village,
+                        otp: confirmationCode,
+                        otpExpiry: codeExpireAt,
+                    },
+            })
+
+            await sendConfirmationEmail(email,confirmationCode);
+
+            console.log("User:",user);
+
+            return Response.json({ 
+            message: "Confirmation email sent! Please verify your email.", 
+            success: true, 
+            }, { status: 200 });
+        }
 
         await sendConfirmationEmail(email,confirmationCode);
 
@@ -32,7 +53,7 @@ export async function POST(req) {
                 },
         })
 
-        console.log("User created:",user);
+        console.log("User:",user);
 
         return Response.json({ 
         message: "Confirmation email sent! Please verify your email.", 
