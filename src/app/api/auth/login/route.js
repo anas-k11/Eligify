@@ -19,7 +19,7 @@ export async function POST(req) {
 
             if(!isPassEqual){
                 return Response.json(
-                { message: "Incorrect password. Please try again.", success: false },
+                { message: "Invalid email or password.", success: false },
                 { status: 403 }
                 );
             }
@@ -42,7 +42,7 @@ export async function POST(req) {
             );
 
             return Response.json({ 
-            message: "Login successfull!", 
+            message: "Login successful.", 
             success: true, 
             jwtToken,
             email,
@@ -56,7 +56,7 @@ export async function POST(req) {
     }catch(error){
         console.error("Error logging in user:", error);
         return Response.json({ 
-        message: "Internal Server Error", 
+        message: "Something went wrong. Please try again later.", 
         success: false 
         }, { status: 500 });
     }

@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { Contact } from "lucide-react";
 
 export async function POST(req) {
 
@@ -24,17 +23,17 @@ export async function POST(req) {
                 }
             })
         }else{
-            return Response.json({ message: "Incorrect confirmation code" }, { status: 400 });
+            return Response.json({ message: "Invalid code."}, { status: 400 });
         }
 
         return Response.json({ 
-        message: "Registered successfully!", 
+        message: "Verification successful.", 
         success: true, 
         }, { status: 200 });
 
     }catch{
         console.error("Error registering user:", error);
-        return Response.json({ message:  "Internal Server Error",success: false }, { status: 500 });
+        return Response.json({ message:  "Verification failed.",success: false }, { status: 500 });
     }
     
 }

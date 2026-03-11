@@ -14,7 +14,7 @@ export async function POST(req) {
         });
 
         if(existingUser && existingUser.isVerified){
-            return Response.json({error: "User already registered!"}, {status: 400});
+            return Response.json({error: "User already exists."}, {status: 400});
         }
 
         const confirmationCode = crypto.randomInt(100000, 999999).toString();
@@ -36,7 +36,7 @@ export async function POST(req) {
             console.log("User:",user);
 
             return Response.json({ 
-            message: "Confirmation email sent! Please verify your email.", 
+            message: "Verification code sent.", 
             success: true, 
             }, { status: 200 });
         }
@@ -56,14 +56,14 @@ export async function POST(req) {
         console.log("User:",user);
 
         return Response.json({ 
-        message: "Confirmation email sent! Please verify your email.", 
+        message: "Signup successful. Verify email.", 
         success: true, 
         }, { status: 200 });
 
     }catch(error){
         console.error("Error registering user:", error);
         return Response.json({ 
-        message: "Internal Server Error", 
+        message: "Registration failed.", 
         success: false 
         }, { status: 500 });
     }
