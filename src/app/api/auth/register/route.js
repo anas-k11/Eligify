@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { sendConfirmationEmail } from "@/middlewares/confirmation";
+import { sendConfirmationEmail } from "@/services/confirmation";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
