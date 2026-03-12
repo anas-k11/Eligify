@@ -17,27 +17,205 @@ model User {
 
   state              String?
   district           String?
+  block              String?
   village            String?
+  residenceType      ResidenceType?
 
   age                Int?
   gender             String?
+  maritalStatus      MaritalStatus?
+
   income             Float?
-  caste              String?
+  bplStatus          Boolean?
+  caste              Caste?
   occupation         String?
+  education          EducationLevel?
+
+  disabilityStatus   Boolean?
+  disability         DisabilityType?  
+
+  ownHouse           Boolean?
+  houseType          HouseType?
+
+  isFarmer           Boolean?
   landholding        Float?
-  disability         Boolean?   @default(false)
 
   isVerified         Boolean    @default(false)
   sessionToken       String?
 
   otp                String?
   otpExpiry          DateTime?
+
+  eligibilityResults EligibilityResult[]
   
   profileCompleted   Boolean    @default(false)
   createdAt          DateTime   @default(now())
 }   
 
+model Scheme {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+
+  name               String
+  description        String
+  category           SchemeCategory
+
+  state              String?
+  district           String?
+
+  benefitType        BenefitType
+  benefitAmount      Float?
+  maxBenefit         Float?
+
+  applicationLink    String?
+
+  // Eligibility-Requirements
+
+  minAge               Int?
+  maxAge               Int?
+
+  maxIncome            Float?
+
+  allowedGender        Gender?
+  allowedCaste         Caste?
+
+  residenceType        ResidenceType?
+
+  educationRequired    EducationLevel?
+
+  farmerOnly           Boolean?
+  widowOnly            Boolean?
+  disabilityRequired   Boolean?
+
+  landholdingLimit     Float?
+
+  isActive             Boolean  @default(true)
+
+  createdAt            DateTime @default(now())
+
+  eligibilityResults   EligibilityResult[]
+
+  documents            SchemeDocument[]
+}
+
+model Document {
+  id                   String   @id @default(auto()) @map("_id") @db.ObjectId
+  name                 String
+  createdAt            DateTime @default(now())
+
+  schemes              SchemeDocument[]
+}
+
+model SchemeDocument {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+
+  schemeId            String   @db.ObjectId
+  documentId          String   @db.ObjectId
+
+  scheme              Scheme   @relation(fields: [schemeId], references: [id])
+  document            Document @relation(fields: [documentId], references: [id])
+}
+
+model EligibilityResult {
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId              String   @db.ObjectId
+  schemeId            String   @db.ObjectId
+
+  eligibilityScore    Float
+  mlProbability       Float
+  benefitEstimation   Float
+  finalRankScore      Float
+
+  isEligible          Boolean
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user                User     @relation(fields: [userId], references: [id])
+  scheme              Scheme   @relation(fields: [schemeId], references: [id])
+
+  @@unique([userId, schemeId])
+}
+
 enum ROLE{
   USER
   ADMIN
 }
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum ResidenceType {
+  RURAL
+  URBAN
+}
+
+enum MaritalStatus {
+  SINGLE
+  MARRIED
+  WIDOWED
+  DIVORCED
+}
+
+enum Caste {
+  GENERAL
+  OBC
+  SC
+  ST
+}
+
+enum EducationLevel {
+  NONE
+  PRIMARY
+  SECONDARY
+  HIGHER_SECONDARY
+  GRADUATE
+  POSTGRADUATE
+}
+
+enum Occupation {
+  FARMER
+  LABOURER
+  STUDENT
+  SELF_EMPLOYED
+  GOVERNMENT_EMPLOYEE
+  PRIVATE_EMPLOYEE
+  UNEMPLOYED
+}
+
+enum HouseType {
+  PUCCA
+  KUTCHA
+  SEMI_PUCCA
+}
+
+enum DisabilityType {
+  NONE
+  PHYSICAL
+  VISION
+  HEARING
+  INTELLECTUAL
+}
+
+enum SchemeCategory {
+  AGRICULTURE
+  EDUCATION
+  HEALTH
+  EMPLOYMENT
+  HOUSING
+  PENSION
+  WOMEN_EMPOWERMENT
+  SOCIAL_WELFARE
+}
+
+enum BenefitType {
+  CASH_TRANSFER
+  SUBSIDY
+  LOAN_SUBSIDY
+  SCHOLARSHIP
+  PENSION
+}
+
