@@ -71,44 +71,65 @@ export default function Verify(){
 
 
     return (
-        <div className="flex items-center justify-center min-h-screen">
-             <Card className="w-full max-w-sm">
-                <CardHeader>
-                    <CardTitle>Verify your Account</CardTitle>
-                    <CardDescription>
-                    Enter Verification below to verify your account
-                    </CardDescription>
-                    <CardAction>
-                    <Button variant="link">Login</Button>
-                    </CardAction>
-                </CardHeader>
-                <CardContent>
-                <div className="grid gap-4 py-4">
-                  <Label className="text-gray-700">Verification code:</Label>
-                  <Input
-                    name="code"
-                    placeholder="Enter verification code"
-                    value={vDetails.code}
-                    onChange={handleChange}
-                    required
-                    className="rounded-xl"
-                  />
-                
-                </div>
-                </CardContent>
-                <CardFooter className="flex-col gap-2">
-                  <Button
-                    type="submit"
-                    onClick={handleVerify}
-                    disabled={isDisabled}
-                    className={`w-full bg-linear-to-r from-indigo-600 to-purple-600 text-white font-medium hover:brightness-110 rounded-xl
-                      ${isDisabled? 'brightness-110' :''}
-                      `}
-                  >
-                    verify
-                  </Button>
-                </CardFooter>
-            </Card>
+      <div className="flex items-center justify-center min-h-screen bg-slate-100 px-4">
+
+        <Card className="w-full max-w-md border border-slate-200 shadow-sm">
+
+          <CardHeader className=" ">
+            <div className="space-y-1">
+              <CardTitle className="text-xl font-semibold text-slate-800 tracking-tight">
+                Verify Your Account
+              </CardTitle>
+
+              <CardDescription className="text-xs text-slate-500">
+                Enter the verification code sent to your email
+              </CardDescription>
+            </div>
+          </CardHeader>
+
+          <CardContent className=" ">
+            <div className="grid gap-4 text-sm">
+
+              <div>
+                <Label className="text-xs text-slate-600">
+                  Verification Code
+                </Label>
+
+                <Input
+                  name="code"
+                  placeholder="Enter verification code"
+                  value={vDetails.code}
+                  onChange={handleChange}
+                  required
+                  className="h-10 mt-1 text-center tracking-widest"
+                />
+              </div>
+
+            </div>
+          </CardContent>
+
+          <CardFooter className="flex flex-col gap-3 pt-5 border-t">
+
+            <Button
+              type="submit"
+              onClick={handleVerify}
+              disabled={isDisabled}
+              className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-medium"
+            >
+              Verify Account
+            </Button>
+
+            <p className="text-xs text-slate-500 text-center">
+              Didn’t receive the code?
+              <Button variant="link" className="text-blue-600 text-xs px-1">
+                Resend Code
+              </Button>
+            </p>
+
+          </CardFooter>
+
+        </Card>
+
       </div>
     );
-}
+ }

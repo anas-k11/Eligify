@@ -44,6 +44,7 @@ export async function POST(req) {
             return Response.json({ 
             message: "Login successful.", 
             success: true, 
+            role: user.role,
             jwtToken,
             email,
             name: user.name,
