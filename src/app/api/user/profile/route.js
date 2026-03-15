@@ -2,7 +2,7 @@ import validateSession from "@/middlewares/validateSession";
 
 export async function GET(req) {
     try {
-        const session = validateSession(req);
+        const session = await validateSession(req);
 
         if (!session) {
             return Response.json(
@@ -13,8 +13,6 @@ export async function GET(req) {
                 { status: 401 }
             );
         }
-
-        console.log(session.user);
 
         return Response.json(
             {

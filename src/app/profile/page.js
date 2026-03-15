@@ -71,6 +71,7 @@ useEffect(()=>{
   if(!token){
     router.replace("/login")
   }
+  getProfile();
 });
 
 const handleUnauthorized = () => {
@@ -81,11 +82,15 @@ const handleUnauthorized = () => {
   
 
 useEffect(()=>{
+
    getProfile();
 
 },[profileData])
 
 const getProfile = async () => {
+
+  const token = localStorage.getItem("token");
+
   try{
     const response = await fetch(`${baseURL}/api//user/profile`,{
       method: "GET",
@@ -95,7 +100,7 @@ const getProfile = async () => {
       },
     });
 
-    const data = response.json();
+    const data = await response.json();
 
     if (response.status === 401) {
       handleUnauthorized();
@@ -103,7 +108,7 @@ const getProfile = async () => {
     }
 
     if(data.success){
-     console.log(data.user);
+     console.log("userr:",data.user);
     }else{
       toast.error(data.message);
     }

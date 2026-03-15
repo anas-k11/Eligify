@@ -10,6 +10,7 @@ const validateSession = async (req) => {
         }
 
         const token = authHeader.split(" ")[1];
+
         const decoded = jwt.verify(token,process.env.JWT_SECRET);
 
         const user = await prisma.user.findUnique({
@@ -20,7 +21,7 @@ const validateSession = async (req) => {
              return { status: 401, message: "Session expired. Login again." };
         }
 
-        return { status: 200, user };
+        return { status: 200, user: user };
 
     }catch(error){
         console.error("Session validation error:", error);
