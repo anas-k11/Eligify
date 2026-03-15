@@ -33,6 +33,7 @@ export default function Login(){
 
     const handlelogin = async (e) =>{
 
+        e.preventDefault();
         setIsDisabled(true);
 
         const {email,password} = loginData;
@@ -41,7 +42,7 @@ export default function Login(){
           setIsDisabled(false);
           return toast.warning("Enter email and password.");
         }
-         
+        
         try{
             const response = await fetch(`${baseURL}/api/auth/login`,{
                 method:"POST",
@@ -50,8 +51,10 @@ export default function Login(){
             })
 
             const data = await response.json();
+            console.log(data.success);
 
             if(data.success){
+                localStorage.setItem("token", data.jwtToken);
                 toast.success(data.message);
                 if(data.role == "ADMIN"){
                   router.push("/admin/dashboard");

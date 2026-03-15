@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -24,8 +24,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export default function Profile(){
+
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const [ profileData, setProfileData] = useState({
     name: "",               
@@ -58,13 +62,95 @@ const [ profileData, setProfileData] = useState({
     landholding: ""
 })
 
+const [ isDisabled, setIsDisabled ] = useState(false);
+
+const router = useRouter();
+
 useEffect(()=>{
-   console.log("Profile data : ",profileData);
+  const token = localStorage.getItem("token");
+  if(!token){
+    router.replace("/login")
+  }
+});
+
+const handleUnauthorized = () => {
+  toast.error("You’ve been logged out because you signed in on another device.");
+  localStorage.removeItem("token");
+  router.push("/login");
+};
+  
+
+useEffect(()=>{
+   getProfile();
+
 },[profileData])
 
+const getProfile = async () => {
+  try{
+    const response = await fetch(`${baseURL}/api//user/profile`,{
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+    });
+
+    const data = response.json();
+
+    if (response.status === 401) {
+      handleUnauthorized();
+      return;
+    }
+
+    if(data.success){
+     console.log(data.user);
+    }else{
+      toast.error(data.message);
+    }
+
+  }catch{
+    toast.error("Request failed. Try again.");
+  }
+
+}
+
 const handleChange = (e) =>{
-    const [name,value] = e.target;
+    const { name,value } = e.target;
     setProfileData((prev) => ({...prev,[name]: value}))
+}
+
+const handleProfile = async (e) => {
+  
+  e.preventDefault();
+  setIsDisabled(true);
+
+  try{
+    const response = await fetch(`${baseURL}/api//user/update-profile`,{
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body:JSON.stringify(profileData),
+    });
+
+    const data = response.json();
+
+    if(data.success){
+      setIsDisabled(false);
+      toast.success(data.message);
+
+    }else{
+      toast.error(data.message);
+    }
+
+  }catch{
+    toast.error("Request failed. Try again.");
+  }finally{
+    setIsDisabled(false);
+  }
+  
+
 }
 
 return (
@@ -142,12 +228,20 @@ return (
 
         <div>
         <Label className="text-xs">Age</Label>
-        <Input name="age" type="number" />
+        <Input name="age" type="number"
+         value={profileData.age}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">Gender</Label>
-        <Select name="gender">
+        <Select name="gender"
+          value={profileData.gender || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, gender: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select Gender" />
         </SelectTrigger>
@@ -161,7 +255,12 @@ return (
 
         <div>
         <Label className="text-xs">Marital Status</Label>
-        <Select name="maritalStatus">
+        <Select name="maritalStatus"
+          value={profileData.maritalStatus || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, maritalStatus: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select Status" />
         </SelectTrigger>
@@ -176,7 +275,12 @@ return (
 
         <div>
         <Label className="text-xs">Education</Label>
-        <Select name="education">
+        <Select name="education"
+          value={profileData.education || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, education: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Education Level" />
         </SelectTrigger>
@@ -252,27 +356,44 @@ return (
 
         <div>
         <Label className="text-xs">State</Label>
-        <Input name="state" />
+        <Input name="state"
+         value={profileData.state}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">District</Label>
-        <Input name="district" />
+        <Input name="district"
+         value={profileData.district}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">Block</Label>
-        <Input name="block" />
+        <Input name="block"
+         value={profileData.block}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">Village</Label>
-        <Input name="village" />
+        <Input name="village" 
+         value={profileData.village}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">Residence Type</Label>
-        <Select name="residenceType">
+        <Select name="residenceType"
+          value={profileData.residenceType || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, residenceType: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select Residence Type" />
         </SelectTrigger>
@@ -299,12 +420,20 @@ return (
 
         <div>
         <Label className="text-xs">Income (Annual)</Label>
-        <Input name="income" type="number"/>
+        <Input name="income" type="number"
+         value={profileData.income}
+         onChange={handleChange}
+        />
         </div>
 
         <div>
         <Label className="text-xs">Caste</Label>
-        <Select name="caste">
+        <Select name="caste"
+          value={profileData.caste || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, caste: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select Caste"/>
         </SelectTrigger>
@@ -319,7 +448,12 @@ return (
 
         <div>
         <Label className="text-xs">Occupation</Label>
-        <Select name="occupation">
+        <Select name="occupation"
+          value={profileData.occupation || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, occupation: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select Occupation"/>
         </SelectTrigger>
@@ -337,7 +471,12 @@ return (
 
         <div>
         <Label className="text-xs">BPL Status</Label>
-        <Select name="bplStatus">
+        <Select name="bplStatus"
+          value={profileData.bplStatus || undefined}
+          onValueChange={(value) =>
+            setProfileData({ ...profileData, bplStatus: value })
+          }
+        >
         <SelectTrigger>
         <SelectValue placeholder="Select"/>
         </SelectTrigger>
@@ -454,11 +593,14 @@ return (
 
         </CardContent>
 
-
         <CardFooter className="border-t pt-5">
 
-        <Button className="w-full bg-blue-600 hover:bg-blue-700">
-        Save Profile
+        <Button className="w-full bg-blue-600 hover:bg-blue-700"
+         type="submit" 
+         onClick={handleProfile}
+         disabled={isDisabled}
+        >
+         Save Profile
         </Button>
 
         </CardFooter>
