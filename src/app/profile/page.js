@@ -206,15 +206,12 @@ const handleProfile = async (e) => {
       body:JSON.stringify(cleanData),
     });
 
-    const data = response.json();
-    console.log("-->",data.success);
+    const data = await response.json();
 
     if(data.success){
-      console.log("-->",data.message);
+      toast.success(data.message);
       await getProfile();
       setIsDisabled(false);
-      toast.success(data.message);
-
     }else{
       toast.error(data.message);
     }
