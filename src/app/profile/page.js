@@ -62,6 +62,45 @@ const [ profileData, setProfileData] = useState({
     landholding: ""
 })
 
+const cleanData = {
+  name: profileData.name || null,
+  email: profileData.email || null,
+  password: profileData.password || null,
+
+  state: profileData.state || null,
+  district: profileData.district || null,
+  block: profileData.block || null,
+  village: profileData.village || null,
+  residenceType: profileData.residenceType || null,
+
+  age: profileData.age ? Number(profileData.age) : null,
+  gender: profileData.gender || null,
+  maritalStatus: profileData.maritalStatus || null,
+
+  income: profileData.income ? Number(profileData.income) : null,
+  bplStatus:
+    profileData.bplStatus === "true"
+      ? true
+      : profileData.bplStatus === "false"
+      ? false
+      : null,
+
+  caste: profileData.caste || null,
+  occupation: profileData.occupation || null,
+  education: profileData.education || null,
+
+  disabilityStatus: Boolean(profileData.disabilityStatus),
+  disability: profileData.disability || null,
+
+  ownHouse: Boolean(profileData.ownHouse),
+  houseType: profileData.houseType || null,
+
+  isFarmer: Boolean(profileData.isFarmer),
+  landholding: profileData.landholding
+    ? Number(profileData.landholding)
+    : null
+};
+
 const [ isDisabled, setIsDisabled ] = useState(false);
 
 const router = useRouter();
@@ -72,7 +111,7 @@ useEffect(()=>{
     router.replace("/login")
   }
   getProfile();
-});
+},[]);
 
 const handleUnauthorized = () => {
   toast.error("You’ve been logged out because you signed in on another device.");
@@ -80,12 +119,6 @@ const handleUnauthorized = () => {
   router.push("/login");
 };
   
-
-useEffect(()=>{
-
-   getProfile();
-
-},[profileData])
 
 const getProfile = async () => {
 
@@ -107,11 +140,43 @@ const getProfile = async () => {
       return;
     }
 
-    if(data.success){
-     console.log("userr:",data.user);
-    }else{
+  if (data.success) {
+      console.log("userr:", data.user);
+
+      setProfileData({
+          name: data.user.name || "",
+          email: data.user.email || "",
+          password: data.user.password,
+
+          state: data.user.state || "",
+          district: data.user.district || "",
+          block: data.user.block || "",
+          village: data.user.village || "",
+          residenceType: data.user.residenceType || "",
+
+          age: data.user.age || "",
+          gender: data.user.gender || "",
+          maritalStatus: data.user.maritalStatus || "",
+
+          income: data.user.income || "",
+          bplStatus: data.user.bplStatus || "",
+          caste: data.user.caste || "",
+          occupation: data.user.occupation || "",
+          education: data.user.education || "",
+
+          disabilityStatus: data.user.disabilityStatus || false,
+          disability: data.user.disability || "",
+
+          ownHouse: data.user.ownHouse || false,
+          houseType: data.user.houseType || "",
+
+          isFarmer: data.user.isFarmer || false,
+          landholding: data.user.landholding || ""
+      });
+
+  } else {
       toast.error(data.message);
-    }
+  }
 
   }catch{
     toast.error("Request failed. Try again.");
@@ -129,6 +194,8 @@ const handleProfile = async (e) => {
   e.preventDefault();
   setIsDisabled(true);
 
+  const token = localStorage.getItem("token");
+
   try{
     const response = await fetch(`${baseURL}/api//user/update-profile`,{
       method: "POST",
@@ -136,12 +203,13 @@ const handleProfile = async (e) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`
       },
-      body:JSON.stringify(profileData),
+      body:JSON.stringify(cleanData),
     });
 
     const data = response.json();
 
     if(data.success){
+      await getProfile();
       setIsDisabled(false);
       toast.success(data.message);
 
