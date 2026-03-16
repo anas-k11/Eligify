@@ -207,8 +207,10 @@ const handleProfile = async (e) => {
     });
 
     const data = response.json();
+    console.log("-->",data.success);
 
     if(data.success){
+      console.log("-->",data.message);
       await getProfile();
       setIsDisabled(false);
       toast.success(data.message);
@@ -545,10 +547,15 @@ return (
         <div>
         <Label className="text-xs">BPL Status</Label>
         <Select name="bplStatus"
-          value={profileData.bplStatus || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, bplStatus: value })
-          }
+         value={profileData.bplStatus?.toString()}
+         onValueChange={(value) =>{
+            const status = value === "true";
+
+            setProfileData({
+            ...profileData,
+            bplStatus: status,
+            })
+        }}
         >
         <SelectTrigger>
         <SelectValue placeholder="Select"/>
