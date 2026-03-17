@@ -47,18 +47,18 @@ const [ profileData, setProfileData] = useState({
     maritalStatus: "",       
 
     income: "",              
-    bplStatus: "",          
+    bplStatus: null,          
     caste: "",              
     occupation: "",          
     education: "", 
 
-    disabilityStatus: false,
+    disabilityStatus: null,
     disability: "",
 
-    ownHouse: false,
+    ownHouse: null,
     houseType: "",
 
-    isFarmer: false,
+    isFarmer: null,
     landholding: ""
 })
 
@@ -78,24 +78,19 @@ const cleanData = {
   maritalStatus: profileData.maritalStatus || null,
 
   income: profileData.income ? Number(profileData.income) : null,
-  bplStatus:
-    profileData.bplStatus === "true"
-      ? true
-      : profileData.bplStatus === "false"
-      ? false
-      : null,
+  bplStatus: profileData.bplStatus ?? null,
 
   caste: profileData.caste || null,
   occupation: profileData.occupation || null,
   education: profileData.education || null,
 
-  disabilityStatus: Boolean(profileData.disabilityStatus),
+  disabilityStatus: Boolean(profileData.disabilityStatus) ?? null,
   disability: profileData.disability || null,
 
-  ownHouse: Boolean(profileData.ownHouse),
+  ownHouse: Boolean(profileData.ownHouse) ?? null,
   houseType: profileData.houseType || null,
 
-  isFarmer: Boolean(profileData.isFarmer),
+  isFarmer: Boolean(profileData.isFarmer) ?? null,
   landholding: profileData.landholding
     ? Number(profileData.landholding)
     : null
@@ -112,6 +107,10 @@ useEffect(()=>{
   }
   getProfile();
 },[]);
+
+useEffect(()=>{
+  console.log(profileData)
+},[profileData]);
 
 const handleUnauthorized = () => {
   toast.error("You’ve been logged out because you signed in on another device.");
@@ -159,18 +158,18 @@ const getProfile = async () => {
           maritalStatus: data.user.maritalStatus || "",
 
           income: data.user.income || "",
-          bplStatus: data.user.bplStatus || "",
+          bplStatus: data.user.bplStatus ,
           caste: data.user.caste || "",
           occupation: data.user.occupation || "",
           education: data.user.education || "",
 
-          disabilityStatus: data.user.disabilityStatus || false,
+          disabilityStatus: data.user.disabilityStatus || null ,
           disability: data.user.disability || "",
 
-          ownHouse: data.user.ownHouse || false,
+          ownHouse: data.user.ownHouse || null ,
           houseType: data.user.houseType || "",
 
-          isFarmer: data.user.isFarmer || false,
+          isFarmer: data.user.isFarmer || null ,
           landholding: data.user.landholding || ""
       });
 
@@ -221,8 +220,6 @@ const handleProfile = async (e) => {
   }finally{
     setIsDisabled(false);
   }
-  
-
 }
 
 return (
@@ -543,16 +540,17 @@ return (
 
         <div>
         <Label className="text-xs">BPL Status</Label>
-        <Select name="bplStatus"
-         value={profileData.bplStatus?.toString()}
-         onValueChange={(value) =>{
+        <Select
+          name="bplStatus"
+          value={profileData.bplStatus?.toString()}
+          onValueChange={(value) => {
             const status = value === "true";
 
             setProfileData({
-            ...profileData,
-            bplStatus: status,
-            })
-        }}
+              ...profileData,
+              bplStatus: status,
+            });
+          }}
         >
         <SelectTrigger>
         <SelectValue placeholder="Select"/>
