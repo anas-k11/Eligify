@@ -2,193 +2,39 @@ import { prisma } from "../src/lib/prisma.js";
 
 async function main() {
 
-  const schemes = await prisma.scheme.findMany();
-  const documents = await prisma.document.findMany();
+  const schemeLinks = {
+    "PM Kisan Samman Nidhi": "https://pmkisan.gov.in/",
+    "Pradhan Mantri Fasal Bima Yojana": "https://pmfby.gov.in/",
+    "Punjab Ashirwad Scheme": "https://sswcd.punjab.gov.in/",
+    "Old Age Pension Scheme": "https://sswcd.punjab.gov.in/",
+    "Widow Pension Scheme": "https://sswcd.punjab.gov.in/",
+    "Disability Pension Scheme": "https://sswcd.punjab.gov.in/",
+    "PM Awas Yojana Rural": "https://pmayg.nic.in/",
+    "PM Awas Yojana Urban": "https://pmaymis.gov.in/",
+    "Ayushman Bharat Scheme": "https://pmjay.gov.in/",
+    "Post Matric Scholarship for SC Students": "https://scholarships.gov.in/",
+    "National Scholarship Scheme": "https://scholarships.gov.in/",
+    "Mai Bhago Vidya Scheme": "https://punjab.gov.in/",
+    "Punjab Skill Development Scheme": "https://pgrkam.com/",
+    "PM Mudra Loan Scheme": "https://mudra.org.in/",
+    "Ujjwala Yojana": "https://pmuy.gov.in/",
+    "National Social Assistance Programme": "https://nsap.nic.in/"
+  };
 
-  const docMap = {};
-  documents.forEach(doc => {
-    docMap[doc.name] = doc.id;
-  });
+  for (const schemeName in schemeLinks) {
 
-  const schemeMap = {};
-  schemes.forEach(scheme => {
-    schemeMap[scheme.name] = scheme.id;
-  });
-
- const schemeDocumentMapping = {
-
-  "PM Kisan Samman Nidhi": [
-    "Aadhaar Card",
-    "Bank Passbook",
-    "Land Record (Jamabandi)",
-    "Farmer Registration Certificate",
-    "Passport Size Photograph"
-  ],
-
-  "Pradhan Mantri Fasal Bima Yojana": [
-    "Aadhaar Card",
-    "Bank Passbook",
-    "Land Record (Jamabandi)",
-    "Farmer Registration Certificate",
-    "Passport Size Photograph"
-  ],
-
-  "Punjab Ashirwad Scheme": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Caste Certificate",
-    "Residence Certificate",
-    "Bank Passbook",
-    "Passport Size Photograph",
-    "Marriage Certificate"
-  ],
-
-  "Old Age Pension Scheme": [
-    "Aadhaar Card",
-    "Age Proof",
-    "Income Certificate",
-    "Residence Certificate",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "Widow Pension Scheme": [
-    "Aadhaar Card",
-    "Widow Certificate",
-    "Death Certificate of Husband",
-    "Income Certificate",
-    "Residence Certificate",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "Disability Pension Scheme": [
-    "Aadhaar Card",
-    "Disability Certificate",
-    "Medical Certificate",
-    "Income Certificate",
-    "Residence Certificate",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "PM Awas Yojana Rural": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Residence Certificate",
-    "Land Ownership Documents",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "PM Awas Yojana Urban": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Residence Certificate",
-    "Electricity Bill (Address Proof)",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "Ayushman Bharat Scheme": [
-    "Aadhaar Card",
-    "Ration Card",
-    "Income Certificate",
-    "Passport Size Photograph"
-  ],
-
-  "Post Matric Scholarship for SC Students": [
-    "Aadhaar Card",
-    "Caste Certificate",
-    "Income Certificate",
-    "Educational Certificate",
-    "Marksheet",
-    "Bonafide Certificate from School/College",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "National Scholarship Scheme": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Educational Certificate",
-    "Marksheet",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "Mai Bhago Vidya Scheme": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Educational Certificate",
-    "Marksheet",
-    "Bonafide Certificate from School/College",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ],
-
-  "Punjab Skill Development Scheme": [
-    "Aadhaar Card",
-    "Educational Certificate",
-    "Marksheet",
-    "Residence Certificate",
-    "Passport Size Photograph"
-  ],
-
-  "PM Mudra Loan Scheme": [
-    "Aadhaar Card",
-    "PAN Card",
-    "Bank Passbook",
-    "Income Certificate",
-    "Self Declaration Form",
-    "Passport Size Photograph"
-  ],
-
-  "Ujjwala Yojana": [
-    "Aadhaar Card",
-    "Ration Card",
-    "BPL Certificate",
-    "Residence Certificate",
-    "Passport Size Photograph"
-  ],
-
-  "National Social Assistance Programme": [
-    "Aadhaar Card",
-    "Income Certificate",
-    "Residence Certificate",
-    "Bank Passbook",
-    "Passport Size Photograph"
-  ]
-
-};
-  const relations = [];
-
-  for (const schemeName in schemeDocumentMapping) {
-
-    const schemeId = schemeMap[schemeName];
-
-    const docs = schemeDocumentMapping[schemeName];
-
-    docs.forEach(docName => {
-
-      const documentId = docMap[docName];
-
-      if (schemeId && documentId) {
-        relations.push({
-          schemeId,
-          documentId
-        });
+    await prisma.scheme.updateMany({
+      where: {
+        name: schemeName
+      },
+      data: {
+        applicationLink: schemeLinks[schemeName]
       }
-
     });
 
   }
 
-  await prisma.schemeDocument.createMany({
-    data: relations,
-  });
-
-  console.log("Scheme-Document relations seeded successfully");
+  console.log("Scheme application links updated successfully");
 
 }
 
