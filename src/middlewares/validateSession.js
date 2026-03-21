@@ -18,14 +18,14 @@ const validateSession = async (req) => {
         });
 
         if(!user || user.sessionToken != decoded.sessionToken){
-             return { status: 401, message: "Session expired. Login again." };
+             return { status: 401,success: false, message: "Session expired. Login again." };
         }
 
         return { status: 200, user: user };
 
     }catch(error){
         console.error("Session validation error:", error);
-        return { status: 401, message: "Invalid session" };
+        return { status: 401,success: false, message: "Invalid session" };
     }
 };
 
