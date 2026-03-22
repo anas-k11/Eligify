@@ -38,7 +38,7 @@ useEffect(() => {
     console.log(schemes);
 }, [schemes]);
 
-  // 🧠 Eligibility Logic (basic example)
+
   const checkEligibility = (scheme) => {
     if (scheme.farmerOnly && !user?.isFarmer) return "not";
     if (scheme.maxIncome && user?.income > scheme.maxIncome) return "not";
@@ -46,7 +46,7 @@ useEffect(() => {
     return "yes";
   };
 
-  // 🎯 Filter + Search + Sort
+  //  Filter + Search + Sort
   const filteredSchemes = useMemo(() => {
     let data = [...schemes];
 
@@ -228,7 +228,9 @@ const fetchSchemes = async () => {
                   </div>
 
                   {/* CTA */}
-                  <button className="mt-2 h-9 border border-blue-600 text-blue-600 rounded-md text-sm hover:bg-blue-600 hover:text-white transition">
+                  <button className="mt-2 h-9 border border-blue-600 text-blue-600 rounded-md text-sm hover:bg-blue-600 hover:text-white transition"
+                   onClick={ ()=> router.push(`/schemes/${scheme.id}`)}
+                  >
                     View Details
                   </button>
 
