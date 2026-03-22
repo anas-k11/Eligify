@@ -4,7 +4,6 @@ import validateSession from "@/middlewares/validateSession";
 export async function GET(req) {
     try {
         const session = await validateSession(req);
-        console.log("session:",session);
 
         if (!session.success) {
             return Response.json(
@@ -16,8 +15,6 @@ export async function GET(req) {
             );
         }
 
-        console.log("hii");
-
         const schemes = await prisma.scheme.findMany({
             orderBy: {
                 createdAt: "desc"
@@ -27,7 +24,8 @@ export async function GET(req) {
         return Response.json(
             {
                 success: true,
-                schemes
+                schemes,
+                user: session.user
             },
             { status: 200 }
         );

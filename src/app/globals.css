@@ -116,6 +116,14 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.badge {
+  @apply text-[10px] px-2 py-1 bg-slate-100 text-slate-700 rounded;
+}
+
+.tag {
+  @apply text-[11px] px-2 py-1 bg-white/70 border border-slate-200 text-slate-700 rounded-md;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

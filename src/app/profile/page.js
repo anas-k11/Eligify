@@ -113,9 +113,9 @@ useEffect(()=>{
 },[profileData]);
 
 const handleUnauthorized = () => {
-  toast.error("You’ve been logged out because you signed in on another device.");
+  toast.error("You’ve been logged out.");
   localStorage.removeItem("token");
-  router.push("/login");
+  router.replace("/login");
 };
   
 
@@ -136,7 +136,6 @@ const getProfile = async () => {
 
     if (response.status === 401) {
       handleUnauthorized();
-      return;
     }
 
   if (data.success) {
@@ -180,7 +179,7 @@ const getProfile = async () => {
   }catch{
     toast.error("Request failed. Try again.");
   }
-
+  
 }
 
 const handleChange = (e) =>{

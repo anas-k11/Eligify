@@ -6,7 +6,7 @@ const validateSession = async (req) => {
         const authHeader = req.headers.get("authorization");
 
         if(!authHeader || !authHeader.startsWith("Bearer ")){
-            return { status: 403, message: "Unauthorized, JWT token is required" };
+            return { status: 403,success:false, message: "Unauthorized, JWT token is required" };
         }
 
         const token = authHeader.split(" ")[1];
@@ -21,7 +21,7 @@ const validateSession = async (req) => {
              return { status: 401,success: false, message: "Session expired. Login again." };
         }
 
-        return { status: 200, user: user };
+        return { status: 200, success: true, user: user };
 
     }catch(error){
         console.error("Session validation error:", error);
