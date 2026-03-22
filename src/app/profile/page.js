@@ -222,465 +222,335 @@ const handleProfile = async (e) => {
 }
 
 return (
-        <div className="flex justify-center bg-slate-100 min-h-screen px-4 py-10">
+  <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
 
-        <Card className="w-full max-w-3xl border border-slate-200 shadow-sm">
+    <div className="max-w-4xl mx-auto space-y-6">
+
+      {/* HEADER */}
+      <div className="bg-white/80 backdrop-blur border rounded-2xl p-5 shadow-sm flex justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-800">
+            {profileData.name || "Your Profile"}
+          </h2>
+          <p className="text-xs text-slate-500">{profileData.email}</p>
+        </div>
+
+        <div className="text-right">
+          <p className="text-xs text-slate-500">Profile Status</p>
+          <span className="text-sm text-blue-600 font-medium">Incomplete</span>
+        </div>
+      </div>
+
+      {/* PROGRESS */}
+      <div className="bg-white border rounded-xl p-4 shadow-sm">
+        <p className="text-xs text-slate-500 mb-2">Profile Completion</p>
+        <div className="w-full h-2 bg-slate-200 rounded-full">
+          <div className="h-full bg-blue-600 rounded-full" style={{ width: "60%" }} />
+        </div>
+      </div>
+
+      <Card className="border border-slate-200 shadow-sm rounded-2xl">
 
         <CardHeader className="border-b">
-        <CardTitle className="text-xl font-semibold text-slate-800">
-        Complete Your Profile
-        </CardTitle>
-
-        <CardDescription className="text-xs text-slate-500">
-        Provide the following details so we can determine scheme eligibility
-        </CardDescription>
+          <CardTitle className="text-lg font-semibold text-slate-800">
+            Complete Your Profile
+          </CardTitle>
+          <CardDescription className="text-xs text-slate-500">
+            Provide details to check scheme eligibility
+          </CardDescription>
         </CardHeader>
 
+        <CardContent className="space-y-6">
 
-        <CardContent className="space-y-8">
+          {/* ACCOUNT */}
+          <div className="bg-white border rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-slate-700">Account Information</h3>
 
-         
-        <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="text-xs text-slate-600">Full Name</Label>
+                <Input name="name" value={profileData.name} onChange={handleChange} />
+              </div>
 
-        <h3 className="text-sm font-semibold text-slate-700">
-        Account Information
-        </h3>
+              <div>
+                <Label className="text-xs text-slate-600">Email</Label>
+                <Input value={profileData.email} disabled className="bg-slate-100" />
+              </div>
+            </div>
 
-        <div className="grid grid-cols-2 gap-4">
+            <div className="flex justify-end">
+              <Link href="/change-password">
+                <Button variant="link" className="text-blue-600 text-xs px-0">
+                  Change Password
+                </Button>
+              </Link>
+            </div>
+          </div>
 
-        <div>
-        <Label className="text-xs">Full Name</Label>
-        <Input
-        name="name"
-        value={profileData.name}
-        onChange={handleChange}
-        placeholder="Enter full name"
-        />
-        </div>
+          {/* PERSONAL */}
+          <div className="bg-white border rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-slate-700">Personal Information</h3>
 
-        <div>
-        <Label className="text-xs">Email Address</Label>
-        <Input
-        name="email"
-        value={profileData.email}
-        disabled
-        className="bg-slate-100"
-        />
-        </div>
+            <div className="grid grid-cols-2 gap-4">
 
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Age</Label>
+                <Input type="number" name="age" value={profileData.age} onChange={handleChange}/>
+              </div>
 
-        <div className="flex justify-end">
-        <Link href="/change-password">
-        <Button
-        variant="link"
-        className="text-blue-600 text-xs px-0"
-        >
-        Change Password
-        </Button>
-        </Link>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Gender</Label>
+                <Select value={profileData.gender || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData, gender:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Gender"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="MALE">Male</SelectItem>
+                    <SelectItem value="FEMALE">Female</SelectItem>
+                    <SelectItem value="OTHER">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Marital Status</Label>
+                <Select value={profileData.maritalStatus || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData, maritalStatus:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Status"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="SINGLE">Single</SelectItem>
+                    <SelectItem value="MARRIED">Married</SelectItem>
+                    <SelectItem value="WIDOWED">Widowed</SelectItem>
+                    <SelectItem value="DIVORCED">Divorced</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <hr className="border-slate-200" />   
+              <div>
+                <Label className="text-xs text-slate-600">Education</Label>
+                <Select value={profileData.education || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData, education:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Education"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="NONE">None</SelectItem>
+                    <SelectItem value="PRIMARY">Primary</SelectItem>
+                    <SelectItem value="SECONDARY">Secondary</SelectItem>
+                    <SelectItem value="HIGHER_SECONDARY">Higher Secondary</SelectItem>
+                    <SelectItem value="GRADUATE">Graduate</SelectItem>
+                    <SelectItem value="POSTGRADUATE">Post Graduate</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        {/* PERSONAL DETAILS */}
-        <div className="space-y-4">
+              {/* Disability */}
+              <div>
+                <Label className="text-xs text-slate-600">Disability</Label>
+                <Select value={profileData.disabilityStatus?.toString()}
+                  onValueChange={(v)=>{
+                    const status = v==="true";
+                    setProfileData({...profileData, disabilityStatus:status, disability: status?profileData.disability:undefined});
+                  }}>
+                  <SelectTrigger><SelectValue placeholder="Select"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="true">Yes</SelectItem>
+                    <SelectItem value="false">No</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <h3 className="text-sm font-semibold text-slate-700">
-        Personal Information
-        </h3>
+              <div>
+                <Label className="text-xs text-slate-600">Disability Type</Label>
+                <Select key={profileData.disabilityStatus}
+                  disabled={!profileData.disabilityStatus}
+                  value={profileData.disability || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData, disability:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Type"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="PHYSICAL">Physical</SelectItem>
+                    <SelectItem value="VISION">Vision</SelectItem>
+                    <SelectItem value="HEARING">Hearing</SelectItem>
+                    <SelectItem value="INTELLECTUAL">Intellectual</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <div className="grid grid-cols-2 gap-4">
+            </div>
+          </div>
 
-        <div>
-        <Label className="text-xs">Age</Label>
-        <Input name="age" type="number"
-         value={profileData.age}
-         onChange={handleChange}
-        />
-        </div>
+          {/* LOCATION */}
+          <div className="bg-white border rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-slate-700">Location Details</h3>
 
-        <div>
-        <Label className="text-xs">Gender</Label>
-        <Select name="gender"
-          value={profileData.gender || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, gender: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Gender" />
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="MALE">Male</SelectItem>
-        <SelectItem value="FEMALE">Female</SelectItem>
-        <SelectItem value="OTHER">Other</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
+            <div className="grid grid-cols-2 gap-4">
 
-        <div>
-        <Label className="text-xs">Marital Status</Label>
-        <Select name="maritalStatus"
-          value={profileData.maritalStatus || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, maritalStatus: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Status" />
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="SINGLE">Single</SelectItem>
-        <SelectItem value="MARRIED">Married</SelectItem>
-        <SelectItem value="WIDOWED">Widowed</SelectItem>
-        <SelectItem value="DIVORCED">Divorced</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">State</Label>
+                <Input name="state" value={profileData.state} onChange={handleChange}/>
+              </div>
 
-        <div>
-        <Label className="text-xs">Education</Label>
-        <Select name="education"
-          value={profileData.education || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, education: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Education Level" />
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="NONE">None</SelectItem>
-        <SelectItem value="PRIMARY">Primary</SelectItem>
-        <SelectItem value="SECONDARY">Secondary</SelectItem>
-        <SelectItem value="HIGHER_SECONDARY">Higher Secondary</SelectItem>
-        <SelectItem value="GRADUATE">Graduate</SelectItem>
-        <SelectItem value="POSTGRADUATE">Post Graduate</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">District</Label>
+                <Input name="district" value={profileData.district} onChange={handleChange}/>
+              </div>
 
-        <div>
-        <Label className="text-xs">Disability</Label>
-        <Select name="disabilityStatus"
-         value={profileData.disabilityStatus?.toString()}
-         onValueChange={(value) =>{
-            const status = value === "true";
+              <div>
+                <Label className="text-xs text-slate-600">Block</Label>
+                <Input name="block" value={profileData.block} onChange={handleChange}/>
+              </div>
 
-            setProfileData({
-            ...profileData,
-            disabilityStatus: status,
-            disability: status ? profileData.disability : undefined
-            })
-        }}
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="true">Yes</SelectItem>
-        <SelectItem value="false">No</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Village</Label>
+                <Input name="village" value={profileData.village} onChange={handleChange}/>
+              </div>
 
-        <div>
-        <Label className="text-xs">Disability Type</Label>
-        <Select name="disability"
-          key={profileData.disabilityStatus}
-          disabled={!profileData.disabilityStatus}
-          value={profileData.disability || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, disability: value })
-          }
-         >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Type"/>
-        </SelectTrigger> 
-        <SelectContent>
-        <SelectItem value="PHYSICAL">Physical</SelectItem>
-        <SelectItem value="VISION">Vision</SelectItem>
-        <SelectItem value="HEARING">Hearing</SelectItem> 
-        <SelectItem value="INTELLECTUAL">Intellectual</SelectItem>
- 
-        </SelectContent>
-        </Select>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Residence Type</Label>
+                <Select value={profileData.residenceType || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData,residenceType:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Type"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="RURAL">Rural</SelectItem>
+                    <SelectItem value="URBAN">Urban</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        </div>
+            </div>
+          </div>
 
+          {/* ECONOMIC */}
+          <div className="bg-white border rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-slate-700">Socio-Economic</h3>
 
-        {/* LOCATION */}
-        <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
 
-        <h3 className="text-sm font-semibold text-slate-700">
-        Location Details
-        </h3>
+              <div>
+                <Label className="text-xs text-slate-600">Income</Label>
+                <Input type="number" name="income" value={profileData.income} onChange={handleChange}/>
+              </div>
 
-        <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="text-xs text-slate-600">Caste</Label>
+                <Select value={profileData.caste || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData,caste:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Caste"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="GENERAL">General</SelectItem>
+                    <SelectItem value="OBC">OBC</SelectItem>
+                    <SelectItem value="SC">SC</SelectItem>
+                    <SelectItem value="ST">ST</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <div>
-        <Label className="text-xs">State</Label>
-        <Input name="state"
-         value={profileData.state}
-         onChange={handleChange}
-        />
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Occupation</Label>
+                <Select value={profileData.occupation || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData,occupation:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Occupation"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="FARMER">Farmer</SelectItem>
+                    <SelectItem value="LABOURER">Labourer</SelectItem>
+                    <SelectItem value="STUDENT">Student</SelectItem>
+                    <SelectItem value="SELF_EMPLOYED">Self Employed</SelectItem>
+                    <SelectItem value="GOVERNMENT_EMPLOYEE">Government Employee</SelectItem>
+                    <SelectItem value="PRIVATE_EMPLOYEE">Private Employee</SelectItem>
+                    <SelectItem value="UNEMPLOYED">Unemployed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <div>
-        <Label className="text-xs">District</Label>
-        <Input name="district"
-         value={profileData.district}
-         onChange={handleChange}
-        />
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">BPL Status</Label>
+                <Select value={profileData.bplStatus?.toString()}
+                  onValueChange={(v)=>setProfileData({...profileData,bplStatus:v==="true"})}>
+                  <SelectTrigger><SelectValue placeholder="Select"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="true">Yes</SelectItem>
+                    <SelectItem value="false">No</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <div>
-        <Label className="text-xs">Block</Label>
-        <Input name="block"
-         value={profileData.block}
-         onChange={handleChange}
-        />
-        </div>
+            </div>
+          </div>
 
-        <div>
-        <Label className="text-xs">Village</Label>
-        <Input name="village" 
-         value={profileData.village}
-         onChange={handleChange}
-        />
-        </div>
+          {/* HOUSING */}
+          <div className="bg-white border rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-slate-700">Housing & Farming</h3>
 
-        <div>
-        <Label className="text-xs">Residence Type</Label>
-        <Select name="residenceType"
-          value={profileData.residenceType || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, residenceType: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Residence Type" />
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="RURAL">Rural</SelectItem>
-        <SelectItem value="URBAN">Urban</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
+            <div className="grid grid-cols-2 gap-4">
 
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">Own House</Label>
+                <Select value={profileData.ownHouse?.toString()}
+                  onValueChange={(v)=>{
+                    const status = v==="true";
+                    setProfileData({...profileData,ownHouse:status, houseType: status?profileData.houseType:undefined});
+                  }}>
+                  <SelectTrigger><SelectValue placeholder="Select"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="true">Yes</SelectItem>
+                    <SelectItem value="false">No</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        </div>
-        </div>
+              <div>
+                <Label className="text-xs text-slate-600">House Type</Label>
+                <Select key={profileData.ownHouse}
+                  disabled={!profileData.ownHouse}
+                  value={profileData.houseType || undefined}
+                  onValueChange={(v)=>setProfileData({...profileData,houseType:v})}>
+                  <SelectTrigger><SelectValue placeholder="Select Type"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="PUCCA">Pucca</SelectItem>
+                    <SelectItem value="KUTCHA">Kutcha</SelectItem>
+                    <SelectItem value="SEMI_PUCCA">Semi Pucca</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        {/* ECONOMIC */}
-        <div className="space-y-4">
+              <div>
+                <Label className="text-xs text-slate-600">Is Farmer</Label>
+                <Select value={profileData.isFarmer?.toString()}
+                  onValueChange={(v)=>{
+                    const status = v==="true";
+                    setProfileData({...profileData,isFarmer:status, landholding: status?profileData.landholding:undefined});
+                  }}>
+                  <SelectTrigger><SelectValue placeholder="Select"/></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="true">Yes</SelectItem>
+                    <SelectItem value="false">No</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-        <h3 className="text-sm font-semibold text-slate-700">
-        Socio-Economic Details
-        </h3>
+              <div>
+                <Label className="text-xs text-slate-600">Landholding (Acres)</Label>
+                <Input
+                  type="number"
+                  disabled={!profileData.isFarmer}
+                  value={profileData.landholding ?? ""}
+                  onChange={(e)=>setProfileData({...profileData, landholding:e.target.value?Number(e.target.value):undefined})}
+                />
+              </div>
 
-        <div className="grid grid-cols-2 gap-4">
-
-        <div>
-        <Label className="text-xs">Income (Annual)</Label>
-        <Input name="income" type="number"
-         value={profileData.income}
-         onChange={handleChange}
-        />
-        </div>
-
-        <div>
-        <Label className="text-xs">Caste</Label>
-        <Select name="caste"
-          value={profileData.caste || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, caste: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Caste"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="GENERAL">General</SelectItem>
-        <SelectItem value="OBC">OBC</SelectItem>
-        <SelectItem value="SC">SC</SelectItem>
-        <SelectItem value="ST">ST</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        <div>
-        <Label className="text-xs">Occupation</Label>
-        <Select name="occupation"
-          value={profileData.occupation || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, occupation: value })
-          }
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Occupation"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="FARMER">Farmer</SelectItem>
-        <SelectItem value="LABOURER">Labourer</SelectItem>
-        <SelectItem value="STUDENT">Student</SelectItem>
-        <SelectItem value="SELF_EMPLOYED">Self Employed</SelectItem>
-        <SelectItem value="GOVERNMENT_EMPLOYEE">Government Employee</SelectItem>
-        <SelectItem value="PRIVATE_EMPLOYEE">Private Employee</SelectItem>
-        <SelectItem value="UNEMPLOYED">Unemployed</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        <div>
-        <Label className="text-xs">BPL Status</Label>
-        <Select
-          name="bplStatus"
-          value={profileData.bplStatus?.toString()}
-          onValueChange={(value) => {
-            const status = value === "true";
-
-            setProfileData({
-              ...profileData,
-              bplStatus: status,
-            });
-          }}
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="true">Yes</SelectItem>
-        <SelectItem value="false">No</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        </div>
-        </div>
-
-
-        {/* HOUSING */}
-        <div className="space-y-4">
-
-        <h3 className="text-sm font-semibold text-slate-700">
-        Housing & Farming
-        </h3>
-
-        <div className="grid grid-cols-2 gap-4">
-
-        <div>
-        <Label className="text-xs">Own House</Label>
-        <Select name="ownHouse"
-         value={profileData.ownHouse?.toString()}
-         onValueChange={(value) =>{
-            const status = value === "true";
-
-            setProfileData({
-            ...profileData,
-            ownHouse: status,
-            houseType: status ? profileData.houseType : undefined
-            })
-        }}
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="true">Yes</SelectItem>
-        <SelectItem value="false">No</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        <div>
-        <Label className="text-xs">House Type</Label>
-        <Select name="houseType"
-          key={profileData.ownHouse}
-          disabled={!profileData.ownHouse}
-          value={profileData.houseType || undefined}
-          onValueChange={(value) =>
-            setProfileData({ ...profileData, houseType: value })
-          }
-         >
-        <SelectTrigger>
-        <SelectValue placeholder="Select Type"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="PUCCA">Pucca</SelectItem>
-        <SelectItem value="KUTCHA">Kutcha</SelectItem>
-        <SelectItem value="SEMI_PUCCA">Semi Pucca</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        <div>
-        <Label className="text-xs">Is Farmer</Label>
-        <Select name="isFarmer"
-         value={profileData.isFarmer?.toString()}
-         onValueChange={(value) =>{
-            const status = value === "true";
-
-            setProfileData({
-            ...profileData,
-            isFarmer: status,
-            landholding: status ? profileData.landholding : undefined
-            })
-        }}
-        >
-        <SelectTrigger>
-        <SelectValue placeholder="Select"/>
-        </SelectTrigger>
-        <SelectContent>
-        <SelectItem value="true">Yes</SelectItem>
-        <SelectItem value="false">No</SelectItem>
-        </SelectContent>
-        </Select>
-        </div>
-
-        <div>
-        <Label className="text-xs">Landholding (Acres)</Label>
-        <Input
-            name="landholding"
-            type="number"
-            key={profileData.isFarmer}
-            disabled={!profileData.isFarmer}
-            value={profileData.landholding ?? ""}
-            onChange={(e) =>
-                setProfileData({
-                ...profileData,
-                landholding: e.target.value ? Number(e.target.value) : undefined
-                })
-            }
-        />
-        </div>
-
-        </div>
-
-        </div>
-
+            </div>
+          </div>
 
         </CardContent>
 
-        <CardFooter className="border-t pt-5">
+        <CardFooter className="border-t pt-5 flex justify-between">
+          <p className="text-xs text-slate-500">Ensure all details are correct</p>
 
-        <Button className="w-full bg-blue-600 hover:bg-blue-700"
-         type="submit" 
-         onClick={handleProfile}
-         disabled={isDisabled}
-        >
-         Save Profile
-        </Button>
-
+          <Button onClick={handleProfile} disabled={isDisabled}>
+            Save Profile
+          </Button>
         </CardFooter>
 
-        </Card>
+      </Card>
 
-        </div>
-)
+    </div>
+  </div>
+);
 }
