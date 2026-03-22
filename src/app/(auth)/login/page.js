@@ -73,27 +73,27 @@ export default function Login(){
         }
     }
 
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-slate-100 px-4">
-      
-      <Card className="w-full max-w-md border border-slate-200 shadow-sm">
+return (
+  <div className="min-h-screen grid md:grid-cols-2 bg-slate-100">
 
-        <CardHeader className=" ">
-          <div className="space-y-1">
-            <CardTitle className="text-xl font-semibold text-slate-800 tracking-tight">
-              Login
-            </CardTitle>
+    {/* LEFT → FORM */}
+    <div className="flex items-center justify-center px-6 py-10 bg-white">
 
-            <CardDescription className="text-xs text-slate-500">
-              Enter your credentials to access your account.
-            </CardDescription>
-          </div>
+      <Card className="w-full max-w-sm border-none shadow-none">
+
+        <CardHeader>
+          <CardTitle className="text-2xl font-semibold text-slate-800 tracking-tight">
+            Login
+          </CardTitle>
+
+          <CardDescription className="text-sm text-slate-500">
+            Access your account to explore government schemes
+          </CardDescription>
         </CardHeader>
 
-        <CardContent className="">
+        <CardContent>
           <div className="grid gap-4 text-sm">
 
-            {/* Email */}
             <div>
               <Label className="text-xs text-slate-600">Email Address</Label>
               <Input
@@ -102,12 +102,10 @@ export default function Login(){
                 placeholder="Enter your email"
                 value={loginData.email}
                 onChange={handleChange1}
-                required
-                className="h-9 mt-1"
+                className="h-10 mt-1"
               />
             </div>
 
-            {/* Password */}
             <div>
               <Label className="text-xs text-slate-600">Password</Label>
               <Input
@@ -116,29 +114,29 @@ export default function Login(){
                 placeholder="Enter your password"
                 value={loginData.password}
                 onChange={handleChange1}
-                required
-                className="h-9 mt-1"
+                className="h-10 mt-1"
               />
             </div>
 
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-3 pt-5 border-t">
+        <CardFooter className="flex flex-col gap-4 pt-4">
 
           <Button
-            type="submit"
             onClick={handlelogin}
             disabled={isDisabled}
-            className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-medium"
+            className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white"
           >
             Login
           </Button>
 
           <p className="text-xs text-slate-500 text-center">
             Don’t have an account?
-            <Button variant="link" className="text-blue-600 text-xs px-1"
-             onClick={ ()=> router.push("/register") }
+            <Button
+              variant="link"
+              className="text-blue-600 text-xs px-1"
+              onClick={() => router.push("/register")}
             >
               Register here
             </Button>
@@ -149,5 +147,30 @@ export default function Login(){
       </Card>
 
     </div>
-  );
+
+    {/* RIGHT → DESIGN */}
+    <div className="hidden md:flex items-center justify-center bg-linear-to-br from-blue-600 to-indigo-600 text-white p-10">
+
+      <div className="max-w-md space-y-4">
+
+        <h2 className="text-3xl font-semibold leading-tight">
+          Access Government Benefits Easily
+        </h2>
+
+        <p className="text-sm text-blue-100">
+          Discover schemes tailored to your profile, check eligibility, and apply directly through official portals.
+        </p>
+
+        <div className="space-y-2 text-sm text-blue-100">
+          <p>✔ Personalized scheme recommendations</p>
+          <p>✔ Eligibility-based filtering</p>
+          <p>✔ Direct access to official applications</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+);
 }

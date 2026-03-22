@@ -70,66 +70,94 @@ export default function Verify(){
     }
 
 
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-slate-100 px-4">
+return (
+  <div className="min-h-screen grid md:grid-cols-2 bg-slate-100">
 
-        <Card className="w-full max-w-md border border-slate-200 shadow-sm">
+    {/* LEFT → FORM */}
+    <div className="flex items-center justify-center px-6 py-10 bg-white">
 
-          <CardHeader className=" ">
-            <div className="space-y-1">
-              <CardTitle className="text-xl font-semibold text-slate-800 tracking-tight">
-                Verify Your Account
-              </CardTitle>
+      <Card className="w-full max-w-sm border-none shadow-none">
 
-              <CardDescription className="text-xs text-slate-500">
-                Enter the verification code sent to your email
-              </CardDescription>
+        <CardHeader>
+          <CardTitle className="text-2xl font-semibold text-slate-800">
+            Verify Account
+          </CardTitle>
+
+          <CardDescription className="text-sm text-slate-500">
+            Enter the verification code sent to your email
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid gap-4 text-sm">
+
+            <div>
+              <Label className="text-xs text-slate-600">
+                Verification Code
+              </Label>
+
+              <Input
+                name="code"
+                placeholder="Enter code"
+                value={vDetails.code}
+                onChange={handleChange}
+                className="h-10 mt-1 text-center tracking-widest"
+              />
             </div>
-          </CardHeader>
 
-          <CardContent className=" ">
-            <div className="grid gap-4 text-sm">
+          </div>
+        </CardContent>
 
-              <div>
-                <Label className="text-xs text-slate-600">
-                  Verification Code
-                </Label>
+        <CardFooter className="flex flex-col gap-4 pt-4">
 
-                <Input
-                  name="code"
-                  placeholder="Enter verification code"
-                  value={vDetails.code}
-                  onChange={handleChange}
-                  required
-                  className="h-10 mt-1 text-center tracking-widest"
-                />
-              </div>
+          <Button
+            onClick={handleVerify}
+            disabled={isDisabled}
+            className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            Verify Account
+          </Button>
 
-            </div>
-          </CardContent>
-
-          <CardFooter className="flex flex-col gap-3 pt-5 border-t">
-
+          <p className="text-xs text-slate-500 text-center">
+            Didn’t receive the code?
             <Button
-              type="submit"
-              onClick={handleVerify}
-              disabled={isDisabled}
-              className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white font-medium"
+              variant="link"
+              className="text-blue-600 text-xs px-1"
+              onClick={() => router.push("/login")}
             >
-              Verify Account
+              Resend / Login
             </Button>
+          </p>
 
-            <p className="text-xs text-slate-500 text-center">
-              Didn’t receive the code?
-              <Button variant="link" className="text-blue-600 text-xs px-1">
-                Resend Code
-              </Button>
-            </p>
+        </CardFooter>
 
-          </CardFooter>
+      </Card>
 
-        </Card>
+    </div>
+
+    {/* RIGHT → DESIGN */}
+    <div className="hidden md:flex items-center justify-center bg-linear-to-br from-blue-600 to-indigo-600 text-white p-10">
+
+      <div className="max-w-md space-y-5">
+
+        <h2 className="text-3xl font-semibold leading-tight">
+          Secure Verification
+        </h2>
+
+        <p className="text-sm text-blue-100">
+          Enter the verification code sent to your email to activate your account and access services.
+        </p>
+
+        <div className="space-y-3 text-sm text-blue-100">
+          <p>✔ Secure account activation</p>
+          <p>✔ Protect your personal data</p>
+          <p>✔ Access government services safely</p>
+        </div>
 
       </div>
-    );
+
+    </div>
+
+  </div>
+);
  }
