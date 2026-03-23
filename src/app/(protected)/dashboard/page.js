@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -13,54 +12,8 @@ export default function Dashboard() {
     }
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("loggedInUser");
-    router.push("/login");
-  };
-
   return (
     <div className="min-h-screen flex bg-slate-100">
-
-      {/* 🔥 SIDEBAR */}
-      <div className="w-64 bg-white border-r hidden md:flex flex-col p-5">
-
-        <h2 className="text-lg font-semibold text-blue-600 mb-6">
-          SchemeSetu
-        </h2>
-
-        <div className="space-y-2 text-sm">
-
-          <button className="w-full text-left px-3 py-2 rounded-md bg-blue-50 text-blue-600">
-            Dashboard
-          </button>
-
-          <button
-            onClick={() => router.push("/schemes")}
-            className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-100"
-          >
-            Schemes
-          </button>
-
-          <button
-            onClick={() => router.push("/profile")}
-            className="w-full text-left px-3 py-2 rounded-md hover:bg-slate-100"
-          >
-            Profile
-          </button>
-
-        </div>
-
-        <div className="mt-auto">
-          <button
-            onClick={handleLogout}
-            className="w-full text-left px-3 py-2 rounded-md text-red-600 hover:bg-red-50"
-          >
-            Logout
-          </button>
-        </div>
-
-      </div>
 
       {/* 🔥 MAIN CONTENT */}
       <div className="flex-1 p-6">

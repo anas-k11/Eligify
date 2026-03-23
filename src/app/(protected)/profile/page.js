@@ -97,20 +97,23 @@ const cleanData = {
 };
 
 const [ isDisabled, setIsDisabled ] = useState(false);
+const [loading, setLoading] = useState(true);
 
 const router = useRouter();
 
 useEffect(()=>{
   const token = localStorage.getItem("token");
   if(!token){
-    router.replace("/")
+    router.replace("/login");
+    return;
   }
-  getProfile();
-},[]);
+    const fetchProfile = async () => {
+    await getProfile();
+    setLoading(false);
+  };
 
-useEffect(()=>{
-  console.log(profileData)
-},[profileData]);
+  fetchProfile();
+},[]);
 
 const handleUnauthorized = () => {
   toast.error("You’ve been logged out.");

@@ -15,6 +15,7 @@ const [search, setSearch] = useState("");
 const [category, setCategory] = useState("");
 const [stateFilter, setStateFilter] = useState("");
 const [sort, setSort] = useState("");
+const [loading, setLoading] = useState(true);
 
 
 const router = useRouter();
@@ -25,18 +26,19 @@ const handleUnauthorized = () => {
     router.replace("/login");
 };
 
-useEffect(() => {
-const token = localStorage.getItem("token");
-if(!token){
-    handleUnauthorized();
-}else{
-    fetchSchemes();
-}
-}, []);
+useEffect(()=>{
+  const token = localStorage.getItem("token");
+  if(!token){
+    router.replace("/login");
+    return;
+  }
+    const getSchemes = async () => {
+    await fetchSchemes();
+    setLoading(false);
+  };
 
-useEffect(() => {
-    console.log(schemes);
-}, [schemes]);
+  getSchemes();
+},[]);
 
 
   const checkEligibility = (scheme) => {
