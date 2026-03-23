@@ -2,7 +2,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Contact } from "lucide-react";
 
 export default function Schemes(){
 
@@ -84,8 +83,9 @@ const fetchSchemes = async () => {
     try {
         const token = localStorage.getItem("token");
 
-        if (!token) {
-            handleUnauthorized();
+        if(!token){
+          router.replace("/login");
+          return;
         }
 
         const response = await fetch(`${baseURL}/api/schemes`, {
@@ -169,10 +169,14 @@ const fetchSchemes = async () => {
         </div>
 
         {/* GRID */}
-        {filteredSchemes.length === 0 ? (
-          <div className="text-center text-slate-500 mt-20">
-            No schemes found
-          </div>
+       {loading ? (
+        <div className="text-center text-slate-500 mt-20">
+          Loading..
+        </div>
+      ) : filteredSchemes.length === 0 ? (
+        <div className="text-center text-slate-500 mt-20">
+          No schemes found
+        </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -229,7 +233,6 @@ const fetchSchemes = async () => {
 
                   </div>
 
-                  {/* CTA */}
                   <button className="mt-2 h-9 border border-blue-600 text-blue-600 rounded-md text-sm hover:bg-blue-600 hover:text-white transition"
                    onClick={ ()=> router.push(`/schemes/${scheme.id}`)}
                   >

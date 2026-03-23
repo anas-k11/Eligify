@@ -21,9 +21,9 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* 🔥 MOBILE TOP BAR */}
+      {/* MOBILE TOP BAR */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b">
-        <h2 className="text-sm font-semibold text-blue-600">
+        <h2 className="text-xl font-semibold text-blue-600">
           SchemeSetu
         </h2>
 
@@ -32,7 +32,7 @@ export default function Sidebar() {
         </button>
       </div>
 
-      {/* 🔥 OVERLAY */}
+      {/* OVERLAY */}
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -40,7 +40,7 @@ export default function Sidebar() {
         />
       )}
 
-      {/* 🔥 SIDEBAR */}
+      {/* SIDEBAR */}
       <div
         className={`fixed z-50 top-0 left-0 h-screen w-64 bg-white border-r p-5 flex flex-col transition-transform duration-300
         ${open ? "translate-x-0" : "-translate-x-full"}

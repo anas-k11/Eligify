@@ -207,6 +207,10 @@ const handleProfile = async (e) => {
       body:JSON.stringify(cleanData),
     });
 
+    if (response.status === 401) {
+        handleUnauthorized();
+    }
+
     const data = await response.json();
 
     if(data.success){
@@ -347,7 +351,7 @@ return (
               {/* Disability */}
               <div>
                 <Label className="text-xs text-slate-600">Disability</Label>
-                <Select value={profileData.disabilityStatus?.toString()}
+                <Select value={cleanData.disabilityStatus?.toString()}
                   onValueChange={(v)=>{
                     const status = v==="true";
                     setProfileData({...profileData, disabilityStatus:status, disability: status?profileData.disability:undefined});
@@ -485,7 +489,7 @@ return (
 
               <div>
                 <Label className="text-xs text-slate-600">Own House</Label>
-                <Select value={profileData.ownHouse?.toString()}
+                <Select value={cleanData.ownHouse?.toString()}
                   onValueChange={(v)=>{
                     const status = v==="true";
                     setProfileData({...profileData,ownHouse:status, houseType: status?profileData.houseType:undefined});
@@ -515,7 +519,7 @@ return (
 
               <div>
                 <Label className="text-xs text-slate-600">Is Farmer</Label>
-                <Select value={profileData.isFarmer?.toString()}
+                <Select value={cleanData.isFarmer?.toString()}
                   onValueChange={(v)=>{
                     const status = v==="true";
                     setProfileData({...profileData,isFarmer:status, landholding: status?profileData.landholding:undefined});

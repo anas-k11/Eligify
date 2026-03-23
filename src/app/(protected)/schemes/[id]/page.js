@@ -8,6 +8,7 @@ export default function Schemes(){
 
     const [scheme, setScheme] = useState([]);
     const [user, setUser] = useState();
+    const [loading, setLoading] = useState(true);
 
     const router = useRouter();
     
@@ -23,16 +24,28 @@ export default function Schemes(){
         fetchScheme(id);
     }, [id]);
 
-    useEffect(() => {
-        console.log(scheme);
-    }, [scheme]);
+    useEffect(()=>{
+      const token = localStorage.getItem("token");
+      if(!token){
+        router.replace("/login");
+        return;
+      }
+        const getScheme = async () => {
+        await fetchScheme(id);
+        setLoading(false);
+      };
+
+      getScheme();
+    },[id]);
 
     const fetchScheme = async (id) => {
 
     try{    
         const token = localStorage.getItem("token");
+        
         if(!token){
-            handleUnauthorized();
+          router.replace("/login");
+          return;
         }
 
         const response = await fetch(`${baseURL}/api/schemes/${id}`,{
@@ -64,6 +77,12 @@ export default function Schemes(){
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
+
+      {loading ? (
+        <div className="text-center text-slate-500 mt-20">
+          Loading..
+        </div>
+      ) : (
 
       <div className="max-w-4xl mx-auto space-y-6">
 
@@ -183,6 +202,7 @@ export default function Schemes(){
         )}
 
       </div>
+      )};
     </div>
   );
 }   

@@ -25,6 +25,14 @@ const validateSession = async (req) => {
 
     }catch(error){
         console.error("Session validation error:", error);
+
+        if (error.name === "TokenExpiredError") {
+            return {
+                status: 401,
+                success: false,
+                message: "Session expired. Please login again.",
+            };
+        }
         return { status: 401,success: false, message: "Invalid session" };
     }
 };

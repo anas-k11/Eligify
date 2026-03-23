@@ -18,7 +18,6 @@ export default function ProtectedLayout({ children }) {
     }
   }, [router]);
 
-  // 🔥 prevent flash
   if (loading) {
     return (
       <div className="h-screen flex items-center justify-center text-sm text-slate-500">
@@ -32,7 +31,6 @@ export default function ProtectedLayout({ children }) {
 
       <Sidebar />
 
-      {/* MAIN CONTENT */}
       <main className="md:ml-64 p-4 pt-6">
         {children}
       </main>
