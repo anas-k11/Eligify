@@ -26,6 +26,7 @@ import {
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { checkProfileCompletion } from "@/services/profileService";
 
 export default function Profile(){
 
@@ -98,6 +99,7 @@ const cleanData = {
 
 const [ isDisabled, setIsDisabled ] = useState(false);
 const [loading, setLoading] = useState(true);
+const [isComplete, setIsComplete] = useState(false);
 
 const router = useRouter();
 
@@ -186,6 +188,36 @@ const getProfile = async () => {
   
 }
 
+useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        router.replace("/");
+        return;
+    }
+
+    const getStatus = async () => {
+        try {
+            const data = await checkProfileCompletion(router);
+
+            if (!data) {
+                setIsComplete(false);
+                return;
+            }
+
+            setIsComplete(data.complete);
+
+        } catch (error) {
+            setIsComplete(false);
+            toast.error("Failed to load status.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    getStatus();
+}, [cleanData]);
+
 const handleChange = (e) =>{
     const { name,value } = e.target;
     setProfileData((prev) => ({...prev,[name]: value}))
@@ -245,7 +277,7 @@ return (
 
         <div className="text-right">
           <p className="text-xs text-slate-500">Profile Status</p>
-          <span className="text-sm text-blue-600 font-medium">Incomplete</span>
+          <span className="text-sm text-blue-600 font-medium">{isComplete? "Complete" : "Incomplete"}</span>
         </div>
       </div>
 
@@ -253,7 +285,7 @@ return (
       <div className="bg-white border rounded-xl p-4 shadow-sm">
         <p className="text-xs text-slate-500 mb-2">Profile Completion</p>
         <div className="w-full h-2 bg-slate-200 rounded-full">
-          <div className="h-full bg-blue-600 rounded-full" style={{ width: "60%" }} />
+          <div className="h-full bg-blue-600 rounded-full" style={{ width: isComplete? "100%" : "60%" }} />
         </div>
       </div>
 
@@ -551,7 +583,9 @@ return (
         <CardFooter className="border-t pt-5 flex justify-between">
           <p className="text-xs text-slate-500">Ensure all details are correct</p>
 
-          <Button onClick={handleProfile} disabled={isDisabled}>
+          <Button 
+            className="w-30 h-10 bg-blue-600 hover:bg-blue-700 text-white"
+            onClick={handleProfile} disabled={isDisabled}>
             Save Profile
           </Button>
         </CardFooter>
