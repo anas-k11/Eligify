@@ -22,6 +22,7 @@ export const fetchSchemes = async (router) => {
         if (response.status === 401) {
             localStorage.removeItem("token");
             localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("UserEmail");
             router.push("/");
             return [];
         }

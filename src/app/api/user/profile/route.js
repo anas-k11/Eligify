@@ -4,7 +4,7 @@ export async function GET(req) {
     try {
         const session = await validateSession(req);
 
-        if (!session) {
+        if (!session.success) {
             return Response.json(
                 {
                     success: false,
