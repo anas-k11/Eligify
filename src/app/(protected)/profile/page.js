@@ -100,6 +100,7 @@ const cleanData = {
 const [ isDisabled, setIsDisabled ] = useState(false);
 const [loading, setLoading] = useState(true);
 const [isComplete, setIsComplete] = useState(false);
+const [user, setUser] = useState({name:" ", email:" "});
 
 const router = useRouter();
 
@@ -116,6 +117,14 @@ useEffect(()=>{
 
   fetchProfile();
 },[]);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("loggedInUser");
+    const storedEmail = localStorage.getItem("UserEmail");
+    if (storedUser && storedEmail) {
+      setUser({name: storedUser, email: storedEmail});
+    }
+  }, []);
 
 const handleUnauthorized = () => {
   toast.error("You’ve been logged out.");
@@ -270,9 +279,9 @@ return (
       <div className="bg-white/80 backdrop-blur border rounded-2xl p-5 shadow-sm flex justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-800">
-            {profileData.name || "Your Profile"}
+            {user.name || "Your Profile"}
           </h2>
-          <p className="text-xs text-slate-500">{profileData.email}</p>
+          <p className="text-xs text-slate-500">{user.email}</p>
         </div>
 
         <div className="text-right">
