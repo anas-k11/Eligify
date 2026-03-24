@@ -104,7 +104,7 @@ const router = useRouter();
 useEffect(()=>{
   const token = localStorage.getItem("token");
   if(!token){
-    router.replace("/login");
+    router.replace("/");
     return;
   }
     const fetchProfile = async () => {
@@ -118,10 +118,11 @@ useEffect(()=>{
 const handleUnauthorized = () => {
   toast.error("You’ve been logged out.");
   localStorage.removeItem("token");
-  router.replace("/login");
+  localStorage.removeItem("loggedInUser");
+  localStorage.removeItem("UserEmail");
+  router.replace("/");
 };
   
-
 const getProfile = async () => {
 
   const token = localStorage.getItem("token");

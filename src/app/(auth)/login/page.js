@@ -55,6 +55,9 @@ export default function Login(){
 
             if(data.success){
                 localStorage.setItem("token", data.jwtToken);
+                localStorage.setItem("loggedInUser",data.user.name);
+                localStorage.setItem("UserEmail",data.user.email);
+
                 toast.success(data.message);
                 if(data.role == "ADMIN"){
                   router.push("/admin/dashboard");

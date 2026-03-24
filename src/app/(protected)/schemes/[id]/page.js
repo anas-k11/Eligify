@@ -15,7 +15,9 @@ export default function Schemes(){
     const handleUnauthorized = () => {
         toast.error("Session expired.");
         localStorage.removeItem("token");
-        router.replace("/login");
+        localStorage.removeItem("loggedInUser");
+        localStorage.removeItem("UserEmail");
+        router.replace("/");
     };
 
     const { id } = useParams();
@@ -27,7 +29,7 @@ export default function Schemes(){
     useEffect(()=>{
       const token = localStorage.getItem("token");
       if(!token){
-        router.replace("/login");
+        router.replace("/");
         return;
       }
         const getScheme = async () => {
@@ -44,7 +46,7 @@ export default function Schemes(){
         const token = localStorage.getItem("token");
         
         if(!token){
-          router.replace("/login");
+          router.replace("/");
           return;
         }
 

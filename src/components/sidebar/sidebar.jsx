@@ -1,16 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
 export default function Sidebar() {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState({name:" ", email:" "});
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("loggedInUser");
+    const storedEmail = localStorage.getItem("UserEmail");
+    if (storedUser && storedEmail) {
+      setUser({name: storedUser, email: storedEmail});
+    }
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    router.replace("/login");
+    localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("UserEmail");
+    router.replace("/");
   };
 
   const navItems = [
@@ -23,7 +34,7 @@ export default function Sidebar() {
     <>
       {/* MOBILE TOP BAR */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b">
-        <h2 className="text-xl font-semibold text-blue-600">
+        <h2 className="text-lg font-semibold text-blue-600">
           SchemeSetu
         </h2>
 
@@ -47,8 +58,7 @@ export default function Sidebar() {
         md:translate-x-0 md:flex`}
       >
 
-        {/* LOGO */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h2 className="text-xl font-semibold text-blue-600">
             SchemeSetu
           </h2>
@@ -57,8 +67,23 @@ export default function Sidebar() {
           </p>
         </div>
 
-        {/* NAV */}
+        {/* USER */}
+        <div className="mb-6 bg-slate-50 border rounded-xl p-3">
+          <p className="text-sm font-medium text-slate-800">
+            {user.name || "User"}
+          </p>
+          <p className="text-xs text-slate-500">
+            {user?.email || "user@email.com"}
+          </p>
+        </div>
+
+        <p className="text-[10px] text-slate-400 uppercase mb-2">
+          Navigation
+        </p>
+
+        {/* NAV ITEMS */}
         <div className="space-y-1 text-sm">
+
           {navItems.map((item) => {
             const isActive = pathname === item.path;
 
@@ -67,24 +92,33 @@ export default function Sidebar() {
                 key={item.path}
                 onClick={() => {
                   router.push(item.path);
-                  setOpen(false); // close on mobile
+                  setOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition
+                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition relative
+                
                 ${
                   isActive
                     ? "bg-blue-50 text-blue-600 font-medium"
                     : "text-slate-600 hover:bg-slate-100"
-                }`}
+                }
+                `}
               >
+
+                {/*  ACTIVE LEFT BORDER */}
+                {isActive && (
+                  <span className="absolute left-0 top-0 h-full w-1 bg-blue-600 rounded-r"></span>
+                )}
+
                 <span>{item.icon}</span>
                 {item.name}
               </button>
             );
           })}
+
         </div>
 
-        {/* FOOTER */}
         <div className="mt-auto pt-6 border-t">
+
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50"
@@ -92,6 +126,7 @@ export default function Sidebar() {
             <span>🚪</span>
             Logout
           </button>
+
         </div>
 
       </div>

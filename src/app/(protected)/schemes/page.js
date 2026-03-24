@@ -22,13 +22,15 @@ const router = useRouter();
 const handleUnauthorized = () => {
     toast.error("Session expired.");
     localStorage.removeItem("token");
-    router.replace("/login");
+    localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("UserEmail");
+    router.replace("/");
 };
 
 useEffect(()=>{
   const token = localStorage.getItem("token");
   if(!token){
-    router.replace("/login");
+    router.replace("/");
     return;
   }
     const getSchemes = async () => {
