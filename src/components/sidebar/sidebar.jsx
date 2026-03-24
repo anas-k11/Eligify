@@ -33,14 +33,27 @@ export default function Sidebar() {
   return (
     <>
       {/* MOBILE TOP BAR */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b">
-        <h2 className="text-lg font-semibold text-blue-600">
-          SchemeSetu
-        </h2>
+      <div className="md:hidden sticky top-0 z-50 
+        bg-linear-to-r from-blue-600/80 to-indigo-600/80 
+        backdrop-blur-md border-b border-white/10 shadow-sm">
 
-        <button onClick={() => setOpen(true)} className="text-xl">
-          ☰
-        </button>
+        <div className="flex items-center justify-between px-4 py-3 text-white">
+
+          {/* LOGO */}
+          <h2 className="text-lg font-semibold tracking-tight">
+            SchemeSetu
+          </h2>
+
+          {/* MENU BUTTON */}
+          <button
+            onClick={() => setOpen(true)}
+            className="p-2 rounded-lg hover:bg-white/10 active:scale-95 transition"
+          >
+            <span className="text-xl">☰</span>
+          </button>
+
+        </div>
+
       </div>
 
       {/* OVERLAY */}
