@@ -72,10 +72,10 @@ useEffect(()=>{
 
     // sort
     if (sort === "high") {
-      data.sort((a, b) => (b.benefitAmount || 0) - (a.benefitAmount || 0));
+      data.sort((a, b) => (b.benefitAmount || b.maxBenefit || 0) - (a.benefitAmount || a.maxBenefit || 0));
     }
     if (sort === "low") {
-      data.sort((a, b) => (a.benefitAmount || 0) - (b.benefitAmount || 0));
+      data.sort((a, b) => (a.benefitAmount || a.maxBenefit || 0) - (b.benefitAmount || b.maxBenefit || 0));
     }
 
     return data;
@@ -149,6 +149,12 @@ const fetchSchemes = async () => {
             <option value="">All Categories</option>
             <option value="AGRICULTURE">Agriculture</option>
             <option value="EDUCATION">Education</option>
+            <option value="HEALTH">Health</option>
+            <option value="EMPLOYMENT">Employment</option>
+            <option value="HOUSING">Housing</option>
+            <option value="PENSION">Pension</option>
+            <option value="WOMEN_EMPOWERMENT">Women-Empowerment</option>
+            <option value="SOCIAL_WELFARE">Social-Welfare</option>
           </select>
 
           <select
@@ -212,7 +218,7 @@ const fetchSchemes = async () => {
                     {/* Benefit */}
                     <div className="bg-green-50 border rounded-md px-3 py-2 mb-3">
                       <p className="text-sm font-semibold text-green-700">
-                        ₹ {scheme.benefitAmount || "Benefit Available"}
+                        ₹ {scheme.benefitAmount || scheme.maxBenefit || "Benefit Available"}
                       </p>
                       <p className="text-xs text-green-600">
                         {scheme.benefitType}
