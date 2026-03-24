@@ -77,20 +77,28 @@ export default function Verify(){
 
 
 return (
-  <div className="min-h-screen grid md:grid-cols-2 bg-slate-100">
+  <div className="min-h-screen flex flex-col md:grid md:grid-cols-2 bg-slate-100">
+
+    {/* MOBILE */}
+    <div className="md:hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-10 rounded-b-3xl shadow-md">
+      <h1 className="text-2xl font-bold">SchemeSetu</h1>
+      <p className="text-sm text-blue-100 mt-2">
+        Verify your account to continue
+      </p>
+    </div>
 
     {/* LEFT → FORM */}
-    <div className="flex items-center justify-center px-6 py-10 bg-white">
+    <div className="flex items-start md:items-center justify-center px-4 -mt-8 md:mt-0 py-6 md:py-10">
 
-      <Card className="w-full max-w-sm border-none shadow-none">
+      <Card className="w-full max-w-sm border rounded-xl shadow-lg bg-white">
 
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold text-slate-800">
-            Verify Account
+        <CardHeader className="space-y-1 text-center">
+          <CardTitle className="text-xl md:text-2xl font-semibold text-slate-800">
+            Enter Code 🔐
           </CardTitle>
 
-          <CardDescription className="text-sm text-slate-500">
-            Enter the verification code sent to your email
+          <CardDescription className="text-xs md:text-sm text-slate-500">
+            We sent a verification code to your email
           </CardDescription>
         </CardHeader>
 
@@ -104,22 +112,22 @@ return (
 
               <Input
                 name="code"
-                placeholder="Enter code"
+                placeholder="••••••"
                 value={vDetails.code}
                 onChange={handleChange}
-                className="h-10 mt-1 text-center tracking-widest"
+                className="h-11 mt-1 text-center tracking-[0.3em] text-lg font-medium"
               />
             </div>
 
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-4 pt-4">
+        <CardFooter className="flex flex-col gap-3 pt-4">
 
           <Button
             onClick={handleVerify}
             disabled={isDisabled}
-            className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white"
+            className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white"
           >
             Verify Account
           </Button>
@@ -141,7 +149,7 @@ return (
 
     </div>
 
-    {/* RIGHT → DESIGN */}
+    {/* RIGHT → DESKTOP */}
     <div className="hidden md:flex items-center justify-center bg-linear-to-br from-blue-600 to-indigo-600 text-white p-10">
 
       <div className="max-w-md space-y-5">
@@ -151,13 +159,13 @@ return (
         </h2>
 
         <p className="text-sm text-blue-100">
-          Enter the verification code sent to your email to activate your account and access services.
+          Enter the code sent to your email to activate your account.
         </p>
 
         <div className="space-y-3 text-sm text-blue-100">
           <p>✔ Secure account activation</p>
           <p>✔ Protect your personal data</p>
-          <p>✔ Access government services safely</p>
+          <p>✔ Safe access to services</p>
         </div>
 
       </div>

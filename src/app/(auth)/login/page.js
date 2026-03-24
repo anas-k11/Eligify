@@ -77,20 +77,28 @@ export default function Login(){
     }
 
 return (
-  <div className="min-h-screen grid md:grid-cols-2 bg-slate-100">
+  <div className="min-h-screen flex flex-col md:grid md:grid-cols-2 bg-slate-100">
+
+    {/* MOBILE */}
+    <div className="md:hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-10 rounded-b-3xl shadow-md">
+      <h1 className="text-2xl font-bold">SchemeSetu</h1>
+      <p className="text-sm text-blue-100 mt-2">
+        Find and apply for government schemes easily
+      </p>
+    </div>
 
     {/* LEFT → FORM */}
-    <div className="flex items-center justify-center px-6 py-10 bg-white">
+    <div className="flex items-start md:items-center justify-center px-4 -mt-8 md:mt-0 py-6 md:py-10">
 
-      <Card className="w-full max-w-sm border-none shadow-none">
+      <Card className="w-full max-w-sm border rounded-xl shadow-lg bg-white">
 
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold text-slate-800 tracking-tight">
-            Login
+        <CardHeader className="space-y-1">
+          <CardTitle className="text-xl font-semibold text-slate-800">
+            Welcome Back 👋
           </CardTitle>
 
-          <CardDescription className="text-sm text-slate-500">
-            Access your account to explore government schemes
+          <CardDescription className="text-xs text-slate-500">
+            Login to continue
           </CardDescription>
         </CardHeader>
 
@@ -98,7 +106,7 @@ return (
           <div className="grid gap-4 text-sm">
 
             <div>
-              <Label className="text-xs text-slate-600">Email Address</Label>
+              <Label className="text-xs text-slate-600">Email</Label>
               <Input
                 name="email"
                 type="email"
@@ -124,7 +132,7 @@ return (
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-4 pt-4">
+        <CardFooter className="flex flex-col gap-3 pt-4">
 
           <Button
             onClick={handlelogin}
@@ -141,7 +149,7 @@ return (
               className="text-blue-600 text-xs px-1"
               onClick={() => router.push("/register")}
             >
-              Register here
+              Register
             </Button>
           </p>
 
@@ -151,7 +159,7 @@ return (
 
     </div>
 
-    {/* RIGHT → DESIGN */}
+    {/* RIGHT → DESKTOP ONLY */}
     <div className="hidden md:flex items-center justify-center bg-linear-to-br from-blue-600 to-indigo-600 text-white p-10">
 
       <div className="max-w-md space-y-4">
@@ -161,13 +169,13 @@ return (
         </h2>
 
         <p className="text-sm text-blue-100">
-          Discover schemes tailored to your profile, check eligibility, and apply directly through official portals.
+          Discover schemes tailored to your profile, check eligibility, and apply directly.
         </p>
 
         <div className="space-y-2 text-sm text-blue-100">
-          <p>✔ Personalized scheme recommendations</p>
-          <p>✔ Eligibility-based filtering</p>
-          <p>✔ Direct access to official applications</p>
+          <p>✔ Personalized recommendations</p>
+          <p>✔ Eligibility filtering</p>
+          <p>✔ Direct official links</p>
         </div>
 
       </div>

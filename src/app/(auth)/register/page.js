@@ -66,27 +66,36 @@ export default function Login(){
     }
 
  return (
-  <div className="min-h-screen grid md:grid-cols-2 bg-slate-100">
+  <div className="min-h-screen flex flex-col md:grid md:grid-cols-2 bg-slate-100">
+
+    {/* MOBILE */}
+    <div className="md:hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-10 rounded-b-3xl shadow-md">
+      <h1 className="text-2xl font-bold">SchemeSetu</h1>
+      <p className="text-sm text-blue-100 mt-2">
+        Create your account and unlock government benefits
+      </p>
+    </div>
 
     {/* LEFT → FORM */}
-    <div className="flex items-center justify-center px-6 py-10 bg-white">
+    <div className="flex items-start md:items-center justify-center px-4 -mt-8 md:mt-0 py-6 md:py-10">
 
-      <Card className="w-full max-w-lg border-none shadow-none">
+      <Card className="w-full max-w-lg border rounded-xl shadow-lg bg-white">
 
-        <CardHeader>
-          <CardTitle className="text-2xl font-semibold text-slate-800 tracking-tight">
-            Citizen Registration
+        <CardHeader className="space-y-1">
+          <CardTitle className="text-xl md:text-2xl font-semibold text-slate-800">
+            Create Account ✨
           </CardTitle>
 
-          <CardDescription className="text-sm text-slate-500">
-            Create your account to discover schemes tailored for you
+          <CardDescription className="text-xs md:text-sm text-slate-500">
+            Fill in your details to get started
           </CardDescription>
         </CardHeader>
 
         <CardContent>
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          {/* ✅ MOBILE = single column, DESKTOP = 2 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 
-            <div className="col-span-2">
+            <div className="md:col-span-2">
               <Label className="text-xs text-slate-600">Full Name</Label>
               <Input
                 name="name"
@@ -97,7 +106,7 @@ export default function Login(){
               />
             </div>
 
-            <div className="col-span-2">
+            <div className="md:col-span-2">
               <Label className="text-xs text-slate-600">Email Address</Label>
               <Input
                 name="email"
@@ -109,7 +118,7 @@ export default function Login(){
               />
             </div>
 
-            <div className="col-span-2">
+            <div className="md:col-span-2">
               <Label className="text-xs text-slate-600">Password</Label>
               <Input
                 name="password"
@@ -143,7 +152,7 @@ export default function Login(){
               />
             </div>
 
-            <div className="col-span-2">
+            <div className="md:col-span-2">
               <Label className="text-xs text-slate-600">Village / Town</Label>
               <Input
                 name="village"
@@ -157,7 +166,7 @@ export default function Login(){
           </div>
         </CardContent>
 
-        <CardFooter className="flex flex-col gap-4 pt-4">
+        <CardFooter className="flex flex-col gap-3 pt-4">
 
           <Button
             onClick={handleSignup}
@@ -174,7 +183,7 @@ export default function Login(){
               className="text-blue-600 text-xs px-1"
               onClick={() => router.push("/login")}
             >
-              Login here
+              Login
             </Button>
           </p>
 
@@ -184,7 +193,7 @@ export default function Login(){
 
     </div>
 
-    {/* RIGHT → DESIGN */}
+    {/* RIGHT → DESKTOP */}
     <div className="hidden md:flex items-center justify-center bg-linear-to-br from-blue-600 to-indigo-600 text-white p-10">
 
       <div className="max-w-md space-y-5">
@@ -194,7 +203,7 @@ export default function Login(){
         </h2>
 
         <p className="text-sm text-blue-100">
-          Register to get personalized recommendations based on your profile and access benefits designed for you.
+          Register to get personalized recommendations based on your profile.
         </p>
 
         <div className="space-y-3 text-sm text-blue-100">
@@ -206,12 +215,12 @@ export default function Login(){
 
           <div className="flex items-center gap-2">
             <span>✔</span>
-            <p>Explore government schemes easily</p>
+            <p>Explore schemes easily</p>
           </div>
 
           <div className="flex items-center gap-2">
             <span>✔</span>
-            <p>Apply through official portals</p>
+            <p>Apply via official portals</p>
           </div>
 
         </div>
