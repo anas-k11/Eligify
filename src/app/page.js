@@ -29,30 +29,40 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 via-blue-50 to-slate-100">
 
-      {/* NAVBAR */}
-      <div className="sticky top-0 z-50 bg-white border-b px-6 py-3 flex justify-between items-center">
-        <h1 className="text-lg font-semibold text-blue-700">
+    {/* NAVBAR */}
+    <div className="sticky top-0 z-50 
+      bg-white/80 backdrop-blur-md 
+      border-b border-slate-200 shadow-sm">
+
+      <div className="px-6 py-3 flex justify-between items-center">
+
+        <h1 className="text-lg font-semibold tracking-tight text-blue-700">
           SchemeSetu
         </h1>
 
-        <div className="space-x-3">
+        {/* ACTIONS */}
+        <div className="flex items-center gap-3">
+
           <button
             onClick={() => router.push("/login")}
-            className="text-sm text-blue-600 hover:underline"
+            className="text-sm text-blue-600 hover:text-blue-700 transition"
           >
             Login
           </button>
 
           <button
             onClick={() => router.push("/register")}
-            className="text-sm bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-700"
+            className="text-sm bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-700 transition shadow-sm"
           >
             Register
           </button>
+
         </div>
+
       </div>
 
-      {/* 🔥 HERO */}
+    </div>
+      {/* HERO */}
       <div className="relative overflow-hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-20">
 
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">

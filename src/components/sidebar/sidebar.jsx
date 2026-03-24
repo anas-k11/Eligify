@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { LayoutDashboard, FileText, User, LogOut } from "lucide-react";
 
 export default function Sidebar() {
   const router = useRouter();
@@ -25,9 +26,9 @@ export default function Sidebar() {
   };
 
   const navItems = [
-    { name: "Dashboard", path: "/dashboard", icon: "🏠" },
-    { name: "Schemes", path: "/schemes", icon: "📄" },
-    { name: "Profile", path: "/profile", icon: "👤" },
+    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+    { name: "Schemes", path: "/schemes", icon: FileText },
+    { name: "Profile", path: "/profile", icon: User },
   ];
 
   return (
@@ -94,11 +95,12 @@ export default function Sidebar() {
           Navigation
         </p>
 
-        {/* NAV ITEMS */}
+      {/* NAV ITEMS */}
         <div className="space-y-1 text-sm">
 
           {navItems.map((item) => {
             const isActive = pathname === item.path;
+            const Icon = item.icon;
 
             return (
               <button
@@ -117,13 +119,19 @@ export default function Sidebar() {
                 `}
               >
 
-                {/*  ACTIVE LEFT BORDER */}
                 {isActive && (
                   <span className="absolute left-0 top-0 h-full w-1 bg-blue-600 rounded-r"></span>
                 )}
 
-                <span>{item.icon}</span>
-                {item.name}
+                <Icon
+                  size={18}
+                  className={`transition ${
+                    isActive ? "text-blue-600" : "text-slate-500"
+                  }`}
+                />
+
+                <span>{item.name}</span>
+
               </button>
             );
           })}
@@ -136,7 +144,7 @@ export default function Sidebar() {
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50"
           >
-            <span>🚪</span>
+            <span><LogOut/></span>
             Logout
           </button>
 
