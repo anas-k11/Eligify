@@ -96,7 +96,7 @@ export default function LandingPage() {
         AI-powered • Village-specific • 100% Free • No middlemen
       </div>
 
-      {/* FEATURES (HIGHLIGHT) */}
+      {/* FEATURES */}
       <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -183,7 +183,6 @@ export default function LandingPage() {
   {/* CTA */}
   <div className="relative bg-linear-to-r from-indigo-600 to-indigo-700 text-white py-24 px-6 text-center overflow-hidden">
 
-    {/* subtle background glow */}
     <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-100 h-100 bg-white/10 rounded-full blur-3xl"></div>
 
     <div className="relative max-w-2xl mx-auto">
