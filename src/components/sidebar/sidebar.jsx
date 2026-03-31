@@ -41,9 +41,11 @@ export default function Sidebar() {
         <div className="flex items-center justify-between px-4 py-3 text-white">
 
           {/* LOGO */}
-          <h2 className="text-lg font-semibold tracking-tight">
-            SchemeSetu
-          </h2>
+      <h1 className="text-xl font-bold">
+        <span className="text-white">Punjab</span>{" "}
+        <span className="text-yellow-300">Scheme</span>{" "}
+        <span className="text-white">Sahayak</span>
+      </h1>
 
           {/* MENU BUTTON */}
           <button
@@ -73,9 +75,11 @@ export default function Sidebar() {
       >
 
         <div className="mb-6">
-          <h2 className="text-xl font-semibold text-blue-600">
-            SchemeSetu
-          </h2>
+        <h1 className="text-lg font-bold">
+          <span className="text-slate-900">Punjab</span>{" "}
+          <span className="text-indigo-600">Scheme</span>{" "}
+          <span className="text-slate-900">Sahayak</span>
+        </h1>
           <p className="text-xs text-slate-400">
             Government Services
           </p>

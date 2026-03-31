@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
-import { use } from "react";
 
 export async function POST(req) {
     try{
