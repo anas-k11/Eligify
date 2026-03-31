@@ -16,13 +16,12 @@ export default function LandingPage() {
           onClick={() => router.push("/")}
           className="cursor-pointer"
         >
-          <h1 className="text-lg md:text-xl font-semibold tracking-tight">
+          <h1 className="text-lg md:text-xl font-bold tracking-tight">
             <span className="text-slate-900">Punjab</span>{" "}
             <span className="text-indigo-600">Scheme</span>{" "}
             <span className="text-slate-900">Sahayak</span>
           </h1>
         </div>
-
 
         <div className="flex items-center gap-3">
 
@@ -42,7 +41,7 @@ export default function LandingPage() {
 
           <button
             onClick={() => router.push("/register")}
-            className="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 shadow-sm"
+            className="hidden md:block bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 shadow-sm"
           >
             Get Started
           </button>
