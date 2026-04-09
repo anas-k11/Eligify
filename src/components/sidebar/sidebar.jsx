@@ -40,26 +40,23 @@ export default function Sidebar() {
 
         <div className="flex items-center justify-between px-4 py-3 text-white">
 
-          {/* LOGO */}
       <h1 className="text-xl font-bold">
         <span className="text-white">Punjab</span>{" "}
         <span className="text-yellow-300">Scheme</span>{" "}
         <span className="text-white">Sahayak</span>
       </h1>
 
-          {/* MENU BUTTON */}
-          <button
-            onClick={() => setOpen(true)}
-            className="p-2 rounded-lg hover:bg-white/10 active:scale-95 transition"
-          >
-            <span className="text-xl">☰</span>
-          </button>
+      <button
+        onClick={() => setOpen(true)}
+        className="p-2 rounded-lg hover:bg-white/10 active:scale-95 transition"
+      >
+        <span className="text-xl">☰</span>
+      </button>
 
         </div>
 
       </div>
 
-      {/* OVERLAY */}
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -99,7 +96,7 @@ export default function Sidebar() {
           Navigation
         </p>
 
-      {/* NAV ITEMS */}
+      {/* NAVBAR ITEMS */}
         <div className="space-y-1 text-sm">
 
           {navItems.map((item) => {

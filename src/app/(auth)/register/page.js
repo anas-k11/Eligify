@@ -80,7 +80,7 @@ export default function Login(){
       </p>
     </div>
 
-    {/* LEFT → FORM */}
+    {/* FORM */}
     <div className="flex items-start md:items-center justify-center px-4 -mt-8 md:mt-0 py-6 md:py-10">
 
       <Card className="w-full max-w-lg border rounded-xl shadow-lg bg-white">
@@ -96,7 +96,6 @@ export default function Login(){
         </CardHeader>
 
         <CardContent>
-          {/* ✅ MOBILE = single column, DESKTOP = 2 columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 
             <div className="md:col-span-2">
