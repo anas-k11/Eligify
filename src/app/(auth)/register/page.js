@@ -172,6 +172,27 @@ export default function Login(){
         <CardFooter className="flex flex-col gap-3 pt-4">
 
           <Button
+             onClick={() => {
+              window.location.href = "/api/auth/google/login";
+             }}
+            variant="outline"
+            className="w-full h-10 flex items-center justify-center gap-2 border-slate-300"
+          >
+            <img
+              src="/google.svg"
+              alt="google"
+              className="w-4 h-4"
+            />
+            Continue with Google
+          </Button>
+
+          <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex-1 h-px bg-slate-200"></div>
+            OR
+            <div className="flex-1 h-px bg-slate-200"></div>
+          </div>
+
+          <Button
             onClick={handleSignup}
             disabled={isDisabled}
             className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white"

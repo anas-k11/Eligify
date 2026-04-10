@@ -1,6 +1,7 @@
 "use client"
 import { useParams, useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export default function Schemes(){
 
@@ -204,7 +205,7 @@ export default function Schemes(){
         )}
 
       </div>
-      )};
+      )}
     </div>
   );
 }   
