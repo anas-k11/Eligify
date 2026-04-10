@@ -49,7 +49,7 @@
     );
 
     return Response.redirect(
-        `http://localhost:3000/auth-success?token=${jwtToken}`
+        `https://punjab-scheme-sahayak.vercel.app/auth-success?token=${jwtToken}`
     );
 
 
