@@ -183,7 +183,7 @@ export default function Login(){
               alt="google"
               className="w-4 h-4"
             />
-            Continue with Google
+            Sign Up with Google
           </Button>
 
           <div className="flex items-center gap-2 text-xs text-slate-400">
