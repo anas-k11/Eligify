@@ -8,20 +8,19 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#d6dadd] text-[#282727] font-sans">
 
-      {/* NAVBAR */}
-      <div className="sticky top-0 z-50 backdrop-blur bg-linear-to-r from-[#9dc3e6] to-[#cfdbe6] border-b shadow-sm">
+      <div className="sticky top-0 z-50 backdrop-blur bg-linear-to-r from-[#9dc3e6] to-[#cfdbe6] border-b border-black/10 shadow-sm">
         <div className="w-full px-6 md:px-12 py-3 flex justify-between items-center">
 
           <div
             onClick={() => router.push("/")}
             className="cursor-pointer flex items-center gap-2"
           >
-            <span className="text-lg md:text-xl font-semibold text-black">
+            <span className="text-lg md:text-xl font-semibold tracking-tight text-black">
               Punjab Scheme Sahayak
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
 
             <button
               onClick={() => router.push("/schemes")}
@@ -39,7 +38,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => router.push("/register")}
-              className="hidden md:block bg-linear-to-r from-[#1e4f7a] to-[#2e6da4] text-white px-4 py-2 rounded-lg text-sm shadow hover:scale-105 transition"
+              className="hidden md:block bg-linear-to-r from-[#1e4f7a] to-[#2e6da4] text-white px-4 py-2 rounded-lg text-sm shadow hover:scale-105 hover:shadow-md transition"
             >
               Get Started
             </button>
@@ -48,23 +47,22 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <div className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
 
         <img
           src="/gov1.png"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105"
         />
 
-        {/* UPDATED OVERLAY */}
         <div className="absolute inset-0 bg-linear-to-r from-[#071d34]/90 via-[#071d34]/60 to-transparent backdrop-blur-sm"></div>
 
         <div className="relative max-w-3xl px-6 text-white text-center">
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
             Find the Best Government Schemes — Instantly
           </h1>
 
-          <p className="text-white/90 mb-8 text-lg">
+          <p className="text-white/90 mb-8 text-lg leading-relaxed">
             Get personalized eligibility, benefit estimation, and AI-powered ranking
             for central and Punjab government schemes.
           </p>
@@ -72,14 +70,14 @@ export default function LandingPage() {
           <div className="flex justify-center gap-4 flex-wrap">
             <button
               onClick={() => router.push("/register")}
-              className="bg-amber-500 hover:bg-amber-600 px-6 py-3 rounded-lg font-semibold shadow-lg"
+              className="bg-amber-500 hover:bg-amber-600 px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition"
             >
               Get Started
             </button>
 
             <button
               onClick={() => router.push("/schemes")}
-              className="border border-white/40 px-6 py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black"
+              className="border border-white/40 px-6 py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black transition"
             >
               Browse Schemes
             </button>
@@ -88,7 +86,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm">
+      <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm font-medium">
         AI-powered • Village-specific • 100% Free • No middlemen
       </div>
 
@@ -112,10 +110,10 @@ export default function LandingPage() {
           ].map((item, i) => (
             <div
               key={i}
-              className="bg-white p-6 rounded-xl border border-[#dbe5ee] shadow hover:shadow-lg hover:-translate-y-1 transition"
+              className="bg-white p-6 rounded-2xl border border-[#dbe5ee] shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
             >
-              <h3 className="font-semibold mb-2 text-[#183b5b]">{item.title}</h3>
-              <p className="text-sm text-[#53697d]">{item.desc}</p>
+              <h3 className="font-semibold mb-2 text-[#183b5b] text-lg">{item.title}</h3>
+              <p className="text-sm text-[#53697d] leading-relaxed">{item.desc}</p>
             </div>
           ))}
 
@@ -126,7 +124,7 @@ export default function LandingPage() {
       <div className="bg-[#f4f8fc] py-20 px-6 md:px-12">
         <div className="max-w-6xl mx-auto text-center">
 
-          <h2 className="text-2xl font-semibold mb-10 text-[#163b63]">
+          <h2 className="text-2xl md:text-3xl font-semibold mb-10 text-[#163b63]">
             How It Works
           </h2>
 
@@ -140,7 +138,7 @@ export default function LandingPage() {
             ].map((step, i) => (
               <div
                 key={i}
-                className="bg-white border border-[#dbe5ee] rounded-lg p-5 shadow-sm"
+                className="bg-white border border-[#dbe5ee] rounded-xl p-5 shadow-sm hover:shadow-md transition"
               >
                 <p className="text-[#185286] font-semibold mb-1">
                   Step {i + 1}
@@ -156,14 +154,14 @@ export default function LandingPage() {
 
       <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
 
-        <h2 className="text-2xl font-semibold mb-8 text-center text-[#163b63]">
+        <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center text-[#163b63]">
           What Makes This System Powerful
         </h2>
 
         <div className="grid md:grid-cols-2 gap-6">
 
           {[
-            "Rule-based inference engine ",
+            "Rule-based inference engine",
             "Machine learning model for prediction",
             "State-specific filtering",
             "Document checklist generation",
@@ -172,7 +170,7 @@ export default function LandingPage() {
           ].map((item, i) => (
             <div
               key={i}
-              className="border border-[#dbe5ee] rounded-lg p-5 bg-white shadow-sm"
+              className="border border-[#dbe5ee] rounded-xl p-5 bg-white shadow-sm hover:shadow-md transition"
             >
               {item}
             </div>
@@ -192,7 +190,7 @@ export default function LandingPage() {
             Discover Schemes You Actually Qualify For
           </h3>
 
-          <p className="text-white/90 mb-8">
+          <p className="text-white/90 mb-8 leading-relaxed">
             Stop searching manually. Let AI find the best government benefits for you in seconds.
           </p>
 
@@ -200,14 +198,14 @@ export default function LandingPage() {
 
             <button
               onClick={() => router.push("/register")}
-              className="bg-white text-[#1e4f7a] px-6 py-3 rounded-md font-medium hover:bg-slate-100 shadow-md"
+              className="bg-white text-[#1e4f7a] px-6 py-3 rounded-md font-medium hover:bg-slate-100 shadow-md hover:shadow-lg transition"
             >
               Create Free Account
             </button>
 
             <button
               onClick={() => router.push("/schemes")}
-              className="border border-white px-6 py-3 rounded-md hover:bg-white/10"
+              className="border border-white px-6 py-3 rounded-md hover:bg-white/10 transition"
             >
               Explore Schemes
             </button>
