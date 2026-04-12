@@ -87,7 +87,7 @@ export default function LandingPage() {
       </div>
 
       <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm font-medium">
-        AI-powered • Village-specific • 100% Free • No middlemen
+        AI-powered • State-specific • 100% Free • No middlemen
       </div>
 
       <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
