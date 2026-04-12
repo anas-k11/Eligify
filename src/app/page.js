@@ -6,97 +6,92 @@ export default function LandingPage() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
+    <div className="min-h-screen bg-[#d6dadd] text-[#282727] font-sans">
 
-    {/* NAVBAR */}
-    <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-      <div className="w-full px-6 md:px-12 py-4 flex justify-between items-center">
+      {/* NAVBAR */}
+      <div className="sticky top-0 z-50 backdrop-blur bg-linear-to-r from-[#9dc3e6] to-[#cfdbe6] border-b shadow-sm">
+        <div className="w-full px-6 md:px-12 py-3 flex justify-between items-center">
 
-        <div
-          onClick={() => router.push("/")}
-          className="cursor-pointer"
-        >
-          <h1 className="text-lg md:text-xl font-bold tracking-tight">
-            <span className="text-slate-900">Punjab</span>{" "}
-            <span className="text-indigo-600">Scheme</span>{" "}
-            <span className="text-slate-900">Sahayak</span>
+          <div
+            onClick={() => router.push("/")}
+            className="cursor-pointer flex items-center gap-2"
+          >
+            <span className="text-lg md:text-xl font-semibold text-black">
+              Punjab Scheme Sahayak
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+
+            <button
+              onClick={() => router.push("/schemes")}
+              className="hidden md:block text-sm text-slate-700 hover:text-black transition"
+            >
+              Schemes
+            </button>
+
+            <button
+              onClick={() => router.push("/login")}
+              className="text-sm text-slate-700 hover:text-black transition"
+            >
+              Login
+            </button>
+
+            <button
+              onClick={() => router.push("/register")}
+              className="hidden md:block bg-linear-to-r from-[#1e4f7a] to-[#2e6da4] text-white px-4 py-2 rounded-lg text-sm shadow hover:scale-105 transition"
+            >
+              Get Started
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <div className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+
+        <img
+          src="/gov1.png"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* UPDATED OVERLAY */}
+        <div className="absolute inset-0 bg-linear-to-r from-[#071d34]/90 via-[#071d34]/60 to-transparent backdrop-blur-sm"></div>
+
+        <div className="relative max-w-3xl px-6 text-white text-center">
+
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+            Find the Best Government Schemes — Instantly
           </h1>
-        </div>
 
-        <div className="flex items-center gap-3">
+          <p className="text-white/90 mb-8 text-lg">
+            Get personalized eligibility, benefit estimation, and AI-powered ranking
+            for central and Punjab government schemes.
+          </p>
 
-          <button
-            onClick={() => router.push("/schemes")}
-            className="hidden md:block text-sm text-slate-600 hover:text-indigo-600 transition"
-          >
-            Schemes
-          </button>
+          <div className="flex justify-center gap-4 flex-wrap">
+            <button
+              onClick={() => router.push("/register")}
+              className="bg-amber-500 hover:bg-amber-600 px-6 py-3 rounded-lg font-semibold shadow-lg"
+            >
+              Get Started
+            </button>
 
-          <button
-            onClick={() => router.push("/login")}
-            className="text-sm text-slate-600 hover:text-indigo-600 transition"
-          >
-            Login
-          </button>
-
-          <button
-            onClick={() => router.push("/register")}
-            className="hidden md:block bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 shadow-sm"
-          >
-            Get Started
-          </button>
+            <button
+              onClick={() => router.push("/schemes")}
+              className="border border-white/40 px-6 py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black"
+            >
+              Browse Schemes
+            </button>
+          </div>
 
         </div>
-
       </div>
-    </div>
 
-    {/* HERO */}
-    <div className="relative h-130 flex items-center justify-center text-center overflow-hidden">
-
-      <img
-        src="/gov1.png"
-        className="absolute inset-0 w-full h-full object-cover object-center"
-      />
-
-      <div className="absolute inset-0 bg-black/60"></div>
-
-      <div className="relative max-w-3xl px-6 text-white">
-
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-          Find the Best Government Schemes — Instantly
-        </h1>
-
-        <p className="text-slate-200 mb-8 text-lg">
-          Get personalized eligibility, benefit estimation, and AI-powered ranking
-          for central and Punjab government schemes.
-        </p>
-
-        <div className="flex justify-center gap-4">
-          <button
-            onClick={() => router.push("/register")}
-            className="bg-indigo-600 px-6 py-2.5 rounded-md text-white hover:bg-indigo-700 shadow-md"
-          >
-            Get Started
-          </button>
-
-          <button
-            onClick={() => router.push("/schemes")}
-            className="border border-white px-6 py-2.5 rounded-md hover:bg-white/10"
-          >
-            Browse Schemes
-          </button>
-        </div>
-
-      </div>
-    </div>
-
-      {/* TRUST STRIP */}
-      <div className="bg-indigo-50 text-indigo-800 text-center py-3 text-sm">
+      <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm">
         AI-powered • Village-specific • 100% Free • No middlemen
       </div>
 
-      {/* FEATURES */}
       <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -115,9 +110,12 @@ export default function LandingPage() {
               desc: "Know how much financial benefit you can receive",
             },
           ].map((item, i) => (
-            <div key={i} className="p-6 border rounded-xl">
-              <h3 className="font-semibold mb-2">{item.title}</h3>
-              <p className="text-sm text-slate-600">{item.desc}</p>
+            <div
+              key={i}
+              className="bg-white p-6 rounded-xl border border-[#dbe5ee] shadow hover:shadow-lg hover:-translate-y-1 transition"
+            >
+              <h3 className="font-semibold mb-2 text-[#183b5b]">{item.title}</h3>
+              <p className="text-sm text-[#53697d]">{item.desc}</p>
             </div>
           ))}
 
@@ -125,11 +123,10 @@ export default function LandingPage() {
 
       </div>
 
-      {/* HOW IT WORKS */}
-      <div className="bg-slate-50 py-20 px-6 md:px-12">
+      <div className="bg-[#f4f8fc] py-20 px-6 md:px-12">
         <div className="max-w-6xl mx-auto text-center">
 
-          <h2 className="text-2xl font-semibold mb-10">
+          <h2 className="text-2xl font-semibold mb-10 text-[#163b63]">
             How It Works
           </h2>
 
@@ -141,11 +138,14 @@ export default function LandingPage() {
               "AI predicts approval",
               "Get ranked schemes",
             ].map((step, i) => (
-              <div key={i} className="bg-white border rounded-lg p-5">
-                <p className="text-indigo-600 font-semibold mb-1">
+              <div
+                key={i}
+                className="bg-white border border-[#dbe5ee] rounded-lg p-5 shadow-sm"
+              >
+                <p className="text-[#185286] font-semibold mb-1">
                   Step {i + 1}
                 </p>
-                <p className="text-sm">{step}</p>
+                <p className="text-sm text-[#53697d]">{step}</p>
               </div>
             ))}
 
@@ -154,24 +154,26 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* SYSTEM CAPABILITIES */}
       <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
 
-        <h2 className="text-2xl font-semibold mb-8 text-center">
+        <h2 className="text-2xl font-semibold mb-8 text-center text-[#163b63]">
           What Makes This System Powerful
         </h2>
 
         <div className="grid md:grid-cols-2 gap-6">
 
           {[
-            "Rule-based inference engine (IF–THEN logic)",
+            "Rule-based inference engine ",
             "Machine learning model for prediction",
-            "Village-specific filtering",
+            "State-specific filtering",
             "Document checklist generation",
             "Benefit calculation system",
             "Real-time ranking algorithm",
           ].map((item, i) => (
-            <div key={i} className="border rounded-lg p-5">
+            <div
+              key={i}
+              className="border border-[#dbe5ee] rounded-lg p-5 bg-white shadow-sm"
+            >
               {item}
             </div>
           ))}
@@ -180,43 +182,41 @@ export default function LandingPage() {
 
       </div>
 
-  {/* CTA */}
-  <div className="relative bg-linear-to-r from-indigo-600 to-indigo-700 text-white py-24 px-6 text-center overflow-hidden">
+      <div className="relative bg-linear-to-r from-[#1e4f7a] to-[#2e6da4] text-white py-24 px-6 text-center overflow-hidden">
 
-    <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-100 h-100 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-100 h-100 bg-white/10 rounded-full blur-3xl"></div>
 
-    <div className="relative max-w-2xl mx-auto">
+        <div className="relative max-w-2xl mx-auto">
 
-      <h3 className="text-3xl font-semibold mb-4">
-        Discover Schemes You Actually Qualify For
-      </h3>
+          <h3 className="text-3xl font-semibold mb-4">
+            Discover Schemes You Actually Qualify For
+          </h3>
 
-      <p className="text-indigo-100 mb-8">
-        Stop searching manually. Let AI find the best government benefits for you in seconds.
-      </p>
+          <p className="text-white/90 mb-8">
+            Stop searching manually. Let AI find the best government benefits for you in seconds.
+          </p>
 
-      <div className="flex justify-center gap-4 flex-wrap">
+          <div className="flex justify-center gap-4 flex-wrap">
 
-        <button
-          onClick={() => router.push("/register")}
-          className="bg-white text-indigo-700 px-6 py-3 rounded-md font-medium hover:bg-slate-100 shadow-md"
-        >
-          Create Free Account
-        </button>
+            <button
+              onClick={() => router.push("/register")}
+              className="bg-white text-[#1e4f7a] px-6 py-3 rounded-md font-medium hover:bg-slate-100 shadow-md"
+            >
+              Create Free Account
+            </button>
 
-        <button
-          onClick={() => router.push("/schemes")}
-          className="border border-white px-6 py-3 rounded-md hover:bg-white/10"
-        >
-          Explore Schemes
-        </button>
+            <button
+              onClick={() => router.push("/schemes")}
+              className="border border-white px-6 py-3 rounded-md hover:bg-white/10"
+            >
+              Explore Schemes
+            </button>
 
+          </div>
+
+        </div>
       </div>
 
-    </div>
-  </div>
-
-      {/* FOOTER */}
       <div className="text-center text-xs text-slate-500 py-6">
         © 2026 Punjab Scheme Sahayak
       </div>
