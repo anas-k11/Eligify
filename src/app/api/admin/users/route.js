@@ -15,7 +15,7 @@ export async function GET(req) {
             );
         }
 
-        const users = await prisma.users.findMany({
+        const users = await prisma.user.findMany({
             orderBy: {
                 createdAt: "desc"
             }

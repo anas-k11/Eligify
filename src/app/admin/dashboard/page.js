@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, Pencil, Trash2 } from "lucide-react";
 import { fetchSchemes } from "@/services/schemeService";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { fetchUsers } from "@/services/fetchUsers";
+import { fetchDocuments } from "@/services/fetchDocuments";
 
-export default function AdminDashboard() {
+export default function Dashboard() {
+
   const [view, setView] = useState("overview");
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [users, setUsers] = useState([]);
 
@@ -22,7 +27,7 @@ export default function AdminDashboard() {
   const activeSchemes = schemes.filter(s => s.isActive).length;
   const eligibleCount = results.filter(r => r.isEligible).length;
 
-  const router = useRouter;
+  const router = useRouter();
 
   useEffect(() => {
       const token = localStorage.getItem("token");
@@ -63,62 +68,59 @@ export default function AdminDashboard() {
           return;
       }
 
-      const getSchemes = async () => {
+      const getUsers = async () => {
           try {
-              const data = await fetchSchemes(router);
+              const data = await fetchUsers(router);
 
               if (!data || !Array.isArray(data)) {
                   setSchemes([]);
                   return;
               }
 
-              setSchemes(data);
+              setUsers(data);
 
           } catch (error) {
-              setSchemes([]);
+              setUsers([]);
               toast.error("Failed to load schemes.");
           } finally {
               setLoading(false);
           }
       };
 
-      getSchemes();
+      getUsers();
 
   }, []);
 
-  const fetchSchemes = async () => {
-    try {
-        const token = localStorage.getItem("token");
+  useEffect(() => {
+      const token = localStorage.getItem("token");
 
-        if(!token){
-          router.replace("/login");
+      if (!token) {
+          router.replace("/");
           return;
-        }
+      }
 
-        const response = await fetch(`${baseURL}/api/admin/users`, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
-            }
-        });
+      const getDocuments = async () => {
+          try {
+              const data = await fetchDocuments(router);
 
-        if (response.status === 401) {
-            handleUnauthorized();
-        }
+              if (!data || !Array.isArray(data)) {
+                  setDocuments([]);
+                  return;
+              }
 
-        const data = await response.json();
+              setDocuments(data);
 
-        if (data.success) {
-            setUsers(data.users || []);
-        } else {
-            toast.error(data.message || "Failed to load schemes.");
-        }
+          } catch (error) {
+              setUsers([]);
+              toast.error("Failed to load documents.");
+          } finally {
+              setLoading(false);
+          }
+      };
 
-    } catch (error) {
-        toast.error("Request failed.");
-    }
-};
+      getDocuments();
+
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-100">
