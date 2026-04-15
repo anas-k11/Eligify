@@ -2,35 +2,58 @@
 
 import { useState } from "react";
 import { Search, Pencil, Trash2 } from "lucide-react";
+import { fetchSchemes } from "@/services/schemeService";
+import { useRouter } from "next/navigation";
 
 export default function AdminDashboard() {
   const [view, setView] = useState("overview");
   const [search, setSearch] = useState("");
 
-  const [users] = useState([
-    { id: "1", email: "user@gmail.com", role: "USER", isVerified: true, profileCompleted: true },
-    { id: "2", email: "admin@gmail.com", role: "ADMIN", isVerified: true, profileCompleted: true },
-  ]);
+  const [users] = useState([]);
 
-  const [schemes] = useState([
-    { id: "1", name: "PM Kisan", category: "AGRICULTURE", benefitType: "CASH_TRANSFER", isActive: true },
-    { id: "2", name: "Scholarship", category: "EDUCATION", benefitType: "SCHOLARSHIP", isActive: false },
-  ]);
+  const [schemes, setSchemes] = useState([]);
 
-  const [documents] = useState([
-    { id: "1", name: "Aadhar Card" },
-    { id: "2", name: "Income Certificate" },
-  ]);
+  const [documents] = useState([]);
 
-  const [results] = useState([
-    { id: "1", eligibilityScore: 0.82, mlProbability: 0.75, isEligible: true },
-    { id: "2", eligibilityScore: 0.45, mlProbability: 0.5, isEligible: false },
-  ]);
+  const [results] = useState([]);
 
   const verifiedUsers = users.filter(u => u.isVerified).length;
   const completedProfiles = users.filter(u => u.profileCompleted).length;
   const activeSchemes = schemes.filter(s => s.isActive).length;
   const eligibleCount = results.filter(r => r.isEligible).length;
+
+  const router = useRouter;
+
+  useEffect(() => {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+          router.replace("/");
+          return;
+      }
+
+      const getSchemes = async () => {
+          try {
+              const data = await fetchSchemes(router);
+
+              if (!data || !Array.isArray(data)) {
+                  setSchemes([]);
+                  return;
+              }
+
+              setSchemes(data);
+
+          } catch (error) {
+              setSchemes([]);
+              toast.error("Failed to load schemes.");
+          } finally {
+              setLoading(false);
+          }
+      };
+
+      getSchemes();
+
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-100">
