@@ -179,11 +179,6 @@ export default function Dashboard() {
                 <p className="text-xs text-slate-500">Documents</p>
                 <p className="text-lg font-semibold">{documents.length}</p>
               </div>
-
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Eligible Users</p>
-                <p className="text-lg font-semibold">{eligibleCount}</p>
-              </div>
             </div>
           </>
         )}
