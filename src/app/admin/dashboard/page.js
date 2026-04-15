@@ -9,11 +9,11 @@ export default function AdminDashboard() {
   const [view, setView] = useState("overview");
   const [search, setSearch] = useState("");
 
-  const [users] = useState([]);
+  const [users, setUsers] = useState([]);
 
   const [schemes, setSchemes] = useState([]);
 
-  const [documents] = useState([]);
+  const [documents, setDocuments] = useState([]);
 
   const [results] = useState([]);
 
@@ -54,6 +54,71 @@ export default function AdminDashboard() {
       getSchemes();
 
   }, []);
+
+  useEffect(() => {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+          router.replace("/");
+          return;
+      }
+
+      const getSchemes = async () => {
+          try {
+              const data = await fetchSchemes(router);
+
+              if (!data || !Array.isArray(data)) {
+                  setSchemes([]);
+                  return;
+              }
+
+              setSchemes(data);
+
+          } catch (error) {
+              setSchemes([]);
+              toast.error("Failed to load schemes.");
+          } finally {
+              setLoading(false);
+          }
+      };
+
+      getSchemes();
+
+  }, []);
+
+  const fetchSchemes = async () => {
+    try {
+        const token = localStorage.getItem("token");
+
+        if(!token){
+          router.replace("/login");
+          return;
+        }
+
+        const response = await fetch(`${baseURL}/api/admin/users`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+            handleUnauthorized();
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            setUsers(data.users || []);
+        } else {
+            toast.error(data.message || "Failed to load schemes.");
+        }
+
+    } catch (error) {
+        toast.error("Request failed.");
+    }
+};
 
   return (
     <div className="min-h-screen bg-slate-100">
