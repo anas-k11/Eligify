@@ -22,6 +22,9 @@ export default function Dashboard() {
 
   const [results] = useState([]);
 
+  const [editingScheme, setEditingScheme] = useState(null);
+  const [formData, setFormData] = useState({});
+
   const verifiedUsers = users.filter(u => u.isVerified).length;
   const completedProfiles = users.filter(u => u.profileCompleted).length;
   const activeSchemes = schemes.filter(s => s.isActive).length;
@@ -122,6 +125,39 @@ export default function Dashboard() {
 
   }, []);
 
+  const handleUpdateScheme = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const res = await fetch(`${baseURL}/api/admin/schemes/${editingScheme.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        toast.success("Scheme updated");
+
+        // update UI without refetch
+        setSchemes(prev =>
+          prev.map(s => s.id === editingScheme.id ? data.scheme : s)
+        );
+
+        setEditingScheme(null);
+      } else {
+        toast.error(data.message);
+      }
+
+    } catch (err) {
+      toast.error("Update failed");
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-100">
 
@@ -217,7 +253,14 @@ export default function Dashboard() {
                     </div>
 
                     <div className="flex gap-3">
-                      <Pencil size={14} className="text-slate-500" />
+                      <Pencil
+                        size={14}
+                        className="text-slate-500 cursor-pointer"
+                        onClick={() => {
+                          setEditingScheme(s);
+                          setFormData(s);
+                        }}
+                      />
                       <Trash2 size={14} className="text-red-500" />
                     </div>
                   </div>
@@ -226,6 +269,221 @@ export default function Dashboard() {
 
           </div>
         )}
+
+      {editingScheme && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+          <div className="bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl p-6 shadow-lg">
+
+            <h2 className="text-xl font-semibold mb-6">Edit Scheme</h2>
+
+            <div className="mb-6">
+              <h3 className="text-sm font-semibold text-slate-500 mb-3">Basic Info</h3>
+              <div className="grid grid-cols-2 gap-4">
+
+                <input
+                  placeholder="Scheme Name"
+                  value={formData.name || ""}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="border p-2 rounded"
+                />
+
+                <select
+                  value={formData.category || ""}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  className="border p-2 rounded"
+                >
+                  <option value="">Select Category</option>
+                  <option value="AGRICULTURE">Agriculture</option>
+                  <option value="EDUCATION">Education</option>
+                  <option value="HEALTH">Health</option>
+                  <option value="PENSION">Pension</option>
+                </select>
+
+                <input
+                  placeholder="State"
+                  value={formData.state || ""}
+                  onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                  className="border p-2 rounded"
+                />
+
+                <input
+                  placeholder="District"
+                  value={formData.district || ""}
+                  onChange={(e) => setFormData({ ...formData, district: e.target.value })}
+                  className="border p-2 rounded"
+                />
+
+                <textarea
+                  placeholder="Description"
+                  value={formData.description || ""}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  className="border p-2 rounded col-span-2"
+                />
+
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <h3 className="text-sm font-semibold text-slate-500 mb-3">Benefits</h3>
+              <div className="grid grid-cols-2 gap-4">
+
+                <select
+                  value={formData.benefitType || ""}
+                  onChange={(e) => setFormData({ ...formData, benefitType: e.target.value })}
+                  className="border p-2 rounded"
+                >
+                  <option value="">Benefit Type</option>
+                  <option value="CASH_TRANSFER">Cash Transfer</option>
+                  <option value="SUBSIDY">Subsidy</option>
+                  <option value="PENSION">Pension</option>
+                  <option value="SCHOLARSHIP">Scholarship</option>
+                </select>
+
+                <input
+                  type="number"
+                  placeholder="Benefit Amount"
+                  value={formData.benefitAmount || ""}
+                  onChange={(e) => setFormData({ ...formData, benefitAmount: parseFloat(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+                <input
+                  type="number"
+                  placeholder="Max Benefit"
+                  value={formData.maxBenefit || ""}
+                  onChange={(e) => setFormData({ ...formData, maxBenefit: parseFloat(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+                <input
+                  placeholder="Application Link"
+                  value={formData.applicationLink || ""}
+                  onChange={(e) => setFormData({ ...formData, applicationLink: e.target.value })}
+                  className="border p-2 rounded"
+                />
+
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <h3 className="text-sm font-semibold text-slate-500 mb-3">Eligibility</h3>
+              <div className="grid grid-cols-2 gap-4">
+
+                <input
+                  type="number"
+                  placeholder="Min Age"
+                  value={formData.minAge || ""}
+                  onChange={(e) => setFormData({ ...formData, minAge: parseInt(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+                <input
+                  type="number"
+                  placeholder="Max Age"
+                  value={formData.maxAge || ""}
+                  onChange={(e) => setFormData({ ...formData, maxAge: parseInt(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+                <input
+                  type="number"
+                  placeholder="Max Income"
+                  value={formData.maxIncome || ""}
+                  onChange={(e) => setFormData({ ...formData, maxIncome: parseFloat(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+                <select
+                  value={formData.allowedGender || ""}
+                  onChange={(e) => setFormData({ ...formData, allowedGender: e.target.value })}
+                  className="border p-2 rounded"
+                >
+                  <option value="">Gender</option>
+                  <option value="MALE">Male</option>
+                  <option value="FEMALE">Female</option>
+                </select>
+
+                <select
+                  value={formData.allowedCaste || ""}
+                  onChange={(e) => setFormData({ ...formData, allowedCaste: e.target.value })}
+                  className="border p-2 rounded"
+                >
+                  <option value="">Caste</option>
+                  <option value="GENERAL">General</option>
+                  <option value="OBC">OBC</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                </select>
+
+                <select
+                  value={formData.residenceType || ""}
+                  onChange={(e) => setFormData({ ...formData, residenceType: e.target.value })}
+                  className="border p-2 rounded"
+                >
+                  <option value="">Residence</option>
+                  <option value="RURAL">Rural</option>
+                  <option value="URBAN">Urban</option>
+                </select>
+
+                <input
+                  type="number"
+                  placeholder="Landholding Limit"
+                  value={formData.landholdingLimit || ""}
+                  onChange={(e) => setFormData({ ...formData, landholdingLimit: parseFloat(e.target.value) })}
+                  className="border p-2 rounded"
+                />
+
+              </div>
+
+              <div className="flex gap-6 mt-4 flex-wrap">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={formData.farmerOnly || false}
+                    onChange={(e) => setFormData({ ...formData, farmerOnly: e.target.checked })}
+                  />
+                  Farmer Only
+                </label>
+
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={formData.widowOnly || false}
+                    onChange={(e) => setFormData({ ...formData, widowOnly: e.target.checked })}
+                  />
+                  Widow Only
+                </label>
+
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={formData.disabilityRequired || false}
+                    onChange={(e) => setFormData({ ...formData, disabilityRequired: e.target.checked })}
+                  />
+                  Disability Required
+                </label>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={() => setEditingScheme(null)}
+                className="px-4 py-2 border rounded"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleUpdateScheme}
+                className="px-4 py-2 bg-blue-600 text-white rounded"
+              >
+                Save Changes
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
         {view === "users" && (
           <div className="bg-white border rounded-lg p-5">
