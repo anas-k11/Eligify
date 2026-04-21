@@ -144,7 +144,6 @@ export default function Dashboard() {
       if (data.success) {
         toast.success("Scheme updated");
 
-        // update UI without refetch
         setSchemes(prev =>
           prev.map(s => s.id === editingScheme.id ? data.scheme : s)
         );
