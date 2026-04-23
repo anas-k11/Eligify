@@ -20,7 +20,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#d6dadd] text-[#282727] font-sans">
 
-    <div className="sticky top-0 z-50 bg-gradient-to-r from-[#eef5fb] to-[#e6f0fa] backdrop-blur-md border-b border-[#e2e8f0] shadow-sm">
+    <div className="sticky top-0 z-50 bg-linear-to-r from-[#eef5fb] to-[#e6f0fa] backdrop-blur-md border-b border-[#e2e8f0] shadow-sm">
 
       <div className="px-4 md:px-12 py-3 flex items-center gap-3">
 
