@@ -428,75 +428,7 @@ export default function LandingPage() {
 
       </div>
 
-      
-
-      <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
-
-        <h2 className="text-2xl md:text-3xl font-semibold mb-12 text-center text-[#163b63]">
-          What Makes This System Powerful
-        </h2>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
-
-          {[
-            {
-              title: "Smart Rule Engine",
-              desc: "Evaluates eligibility instantly using structured government criteria.",
-              icon: Cpu,
-            },
-            {
-              title: "AI Predictions",
-              desc: "Estimates approval chances using machine learning models.",
-              icon: Brain,
-            },
-            {
-              title: "Location Filtering",
-              desc: "Shows only schemes relevant to your state and district.",
-              icon: MapPin,
-            },
-            {
-              title: "Document Guidance",
-              desc: "Generates required documents list for each scheme.",
-              icon: FileText,
-            },
-            {
-              title: "Benefit Insights",
-              desc: "Calculates expected financial benefit for users.",
-              icon: IndianRupee,
-            },
-            {
-              title: "Real-time Ranking",
-              desc: "Ranks schemes based on eligibility and usefulness.",
-              icon: BarChart3,
-            },
-          ].map((item, i) => {
-            const Icon = item.icon;
-
-            return (
-              <div key={i} className="flex items-start gap-4">
-
-                <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-white shadow-sm border">
-                  <Icon size={18} className="text-[#185286]" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-[#183b5b] mb-1">
-                    {item.title}
-                  </p>
-                  <p className="text-sm text-[#53697d] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-
-              </div>
-            );
-          })}
-
-        </div>
-
-      </div>
-
-    <div className="bg-[#f4f8fc] py-16 px-5 md:px-12">
+      <div className=" py-16 px-5 md:px-12">
         <div className="max-w-5xl mx-auto">
 
           <h2 className="text-2xl md:text-3xl font-semibold text-center text-[#163b63] mb-14">
@@ -584,6 +516,74 @@ export default function LandingPage() {
 
         </div>
       </div>
+
+      <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto bg-[#f4f8fc]">
+
+        <h2 className="text-2xl md:text-3xl font-semibold mb-12 text-center text-[#163b63]">
+          What Makes This System Powerful
+        </h2>
+
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+
+          {[
+            {
+              title: "Smart Rule Engine",
+              desc: "Evaluates eligibility instantly using structured government criteria.",
+              icon: Cpu,
+            },
+            {
+              title: "AI Predictions",
+              desc: "Estimates approval chances using machine learning models.",
+              icon: Brain,
+            },
+            {
+              title: "Location Filtering",
+              desc: "Shows only schemes relevant to your state and district.",
+              icon: MapPin,
+            },
+            {
+              title: "Document Guidance",
+              desc: "Generates required documents list for each scheme.",
+              icon: FileText,
+            },
+            {
+              title: "Benefit Insights",
+              desc: "Calculates expected financial benefit for users.",
+              icon: IndianRupee,
+            },
+            {
+              title: "Real-time Ranking",
+              desc: "Ranks schemes based on eligibility and usefulness.",
+              icon: BarChart3,
+            },
+          ].map((item, i) => {
+            const Icon = item.icon;
+
+            return (
+              <div key={i} className="flex items-start gap-4">
+
+                <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-white shadow-sm border">
+                  <Icon size={18} className="text-[#185286]" />
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-[#183b5b] mb-1">
+                    {item.title}
+                  </p>
+                  <p className="text-sm text-[#53697d] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+      </div>
+
+
 
       <div className="relative bg-[#e2e8f0] ">
 
