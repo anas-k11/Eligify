@@ -24,7 +24,6 @@ export default function Search({ schemes = [] }) {
   return (
     <div className="min-h-screen bg-[#f4f8fc] px-6 md:px-12 py-10">
 
-      {/* HEADER */}
       <div className="mb-8 text-center">
         <h1 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-2">
           Explore Schemes
@@ -34,7 +33,6 @@ export default function Search({ schemes = [] }) {
         </p>
       </div>
 
-      {/* SEARCH */}
       <div className="max-w-md mx-auto mb-10">
         <input
           placeholder="Search schemes..."
@@ -47,7 +45,6 @@ export default function Search({ schemes = [] }) {
         />
       </div>
 
-      {/* LIST */}
       <div className="max-w-3xl mx-auto space-y-4">
 
         {paginatedSchemes.length === 0 ? (
@@ -79,7 +76,6 @@ export default function Search({ schemes = [] }) {
 
       </div>
 
-      {/* PAGINATION */}
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-2 mt-10 text-sm">
 
