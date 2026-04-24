@@ -242,7 +242,7 @@ export default function LandingPage() {
 
           <p className="text-white/90 mb-8 text-lg leading-relaxed">
             Get personalized eligibility, benefit estimation, and AI-powered ranking
-            for central and Punjab government schemes.
+            for central and state government schemes.
           </p>
 
           <div className="flex justify-center gap-4 flex-wrap">
