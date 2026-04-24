@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 
+import { useState } from "react";
+
 import {
   Search,
   Cpu,
@@ -12,71 +14,216 @@ import {
   BarChart3,
 } from "lucide-react";
 
-import { Gauge, Sparkles } from "lucide-react";
+import {
+  Sprout,
+  GraduationCap,
+  HeartPulse,
+  Briefcase,
+  Home,
+  Wallet,
+  Users,
+  HandHeart,
+} from "lucide-react";
+
+import { Gauge, Sparkles, Menu, X, ChevronDown } from "lucide-react";
 
 export default function LandingPage() {
   const router = useRouter();
 
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const categories = [
+  { name: "Agriculture", icon: Sprout },
+  { name: "Education", icon: GraduationCap },
+  { name: "Health", icon: HeartPulse },
+  { name: "Employment", icon: Briefcase },
+  { name: "Housing", icon: Home },
+  { name: "Pension", icon: Wallet },
+  { name: "Women Empowerment", icon: Users },
+  { name: "Social Welfare", icon: HandHeart },
+];
+
+  const faqs = [
+    {
+      q: "How does YojanaSetu find schemes for me?",
+      a: "We analyze your profile details like age, income, location, and category, then match them with government scheme criteria using rule-based filtering and AI models.",
+    },
+    {
+      q: "Is this platform free to use?",
+      a: "Yes, YojanaSetu is completely free for users. There are no hidden charges or middlemen involved.",
+    },
+    {
+      q: "How accurate are the eligibility results?",
+      a: "Eligibility is calculated using structured rules and enhanced with machine learning predictions, giving you highly reliable results.",
+    },
+    {
+      q: "Can I apply for schemes directly from here?",
+      a: "We provide direct links to official application portals so you can apply safely without intermediaries.",
+    },
+    {
+      q: "Do I need to upload documents?",
+      a: "Not necessarily. We guide you on required documents, but you only submit them on official government portals.",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#d6dadd] text-[#282727] font-sans">
 
-    <div className="sticky top-0 z-50 bg-linear-to-r from-[#eef5fb] to-[#e6f0fa] backdrop-blur-md border-b border-[#e2e8f0] shadow-sm">
+    <>
+      <div className="sticky top-0 z-50 bg-linear-to-r from-[#eef5fb] to-[#e6f0fa] backdrop-blur-md border-b border-[#e2e8f0] shadow-sm">
 
-      <div className="px-4 md:px-12 py-3 flex items-center gap-3">
+        <div className="px-4 md:px-12 py-3.5 flex items-center justify-between">
 
-        <div
-          onClick={() => router.push("/")}
-          className="cursor-pointer text-base md:text-xl font-semibold text-[#163b63] whitespace-nowrap"
-        >
-          YojanaSetu
-        </div>
+          <div
+            onClick={() => router.push("/")}
+            className="cursor-pointer text-lg font-semibold text-[#163b63]"
+          >
+            YojanaSetu
+          </div>
 
-        <div className="flex-1 flex justify-center">
+          <div className="hidden md:flex flex-1 justify-center">
+            <div className="flex items-center w-full max-w-md bg-white border rounded-lg px-3 py-2 shadow-sm">
+              <Search size={16} className="text-slate-500 mr-2" />
+              <input
+                placeholder="Search schemes"
+                className="bg-transparent w-full text-sm outline-none"
+              />
+            </div>
+          </div>
 
-          <div className="flex items-center w-full max-w-md bg-[#f1f5f9] rounded-lg px-2 md:px-3 py-1.5 md:py-2">
+          <div className="flex items-center gap-3">
 
-            <Search size={14} className="text-slate-400 mr-1 md:mr-2" />
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="md:hidden p-2 rounded-md hover:bg-black/5"
+            >
+              <Search size={18} />
+            </button>
 
-            <input
-              placeholder="Search"
-              className="bg-transparent w-full text-xs md:text-sm outline-none placeholder:text-slate-400"
-            />
+            <button
+              onClick={() => router.push("/login")}
+              className="hidden md:block text-sm text-slate-600 hover:text-black"
+            >
+              Login
+            </button>
+
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="md:hidden p-2 rounded-md hover:bg-black/5"
+            >
+              <Menu size={20} />
+            </button>
+
+            <button
+              onClick={() => router.push("/register")}
+              className="hidden md:block bg-[#1e4f7a] text-white px-4 py-2 rounded-md text-sm"
+            >
+              Get Started
+            </button>
 
           </div>
 
         </div>
-
-        <div className="flex items-center gap-2 md:gap-4 text-sm whitespace-nowrap">
-
-          <button
-            onClick={() => {
-              const section = document.getElementById("schemes-section");
-              section?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="hidden md:block text-slate-600 hover:text-black"
-          >
-            Schemes
-          </button>
-
-          <button
-            onClick={() => router.push("/login")}
-            className="text-slate-600 hover:text-black text-xs md:text-sm"
-          >
-            Login
-          </button>
-
-          <button
-            onClick={() => router.push("/register")}
-            className="hidden sm:block bg-[#1e4f7a] text-white px-3 md:px-4 py-1.5 md:py-2 rounded-md text-xs md:text-sm"
-          >
-            Get Started
-          </button>
-
-        </div>
-
       </div>
 
-    </div>
+      {searchOpen && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-start justify-center pt-20 px-4">
+
+          <div className="bg-white w-full max-w-md rounded-xl shadow-lg p-4">
+
+            <div className="flex items-center gap-2">
+
+              <Search size={16} className="text-slate-400" />
+
+              <input
+                autoFocus
+                placeholder="Search schemes..."
+                className="w-full outline-none text-sm"
+              />
+
+              <button onClick={() => setSearchOpen(false)}>
+                <X size={18} />
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
+      {menuOpen && (
+        <div className="fixed inset-0 z-50">
+
+          <div
+            className="absolute inset-0"
+            onClick={() => setMenuOpen(false)}
+          />
+
+          <div className="absolute top-16 right-4 w-56 bg-white rounded-xl shadow-lg border border-[#e2e8f0] p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-sm font-medium text-[#163b63]">
+                Menu
+              </span>
+              <button onClick={() => setMenuOpen(false)}>
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-3 text-sm">
+
+              <button
+                onClick={() => {
+                  router.push("/");
+                  setMenuOpen(false);
+                }}
+                className="text-left hover:text-black text-slate-600"
+              >
+                Home
+              </button>
+
+              <button
+                onClick={() => {
+                  router.push("/schemes");
+                  setMenuOpen(false);
+                }}
+                className="text-left hover:text-black text-slate-600"
+              >
+                Schemes
+              </button>
+
+              <button
+                onClick={() => {
+                  router.push("/login");
+                  setMenuOpen(false);
+                }}
+                className="text-left hover:text-black text-slate-600"
+              >
+                Login
+              </button>
+
+              <button
+                onClick={() => {
+                  router.push("/register");
+                  setMenuOpen(false);
+                }}
+                className="bg-[#1e4f7a] text-white px-3 py-2 rounded-md text-sm mt-2"
+              >
+                Get Started
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
+    </>
+
 
       <div className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
 
@@ -118,41 +265,6 @@ export default function LandingPage() {
           </div>
 
         </div>
-      </div>
-
-      <div id="schemes-section" className="px-6 md:px-12 py-20 max-w-6xl mx-auto scroll-mt-24">
-
-        <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center text-[#163b63]">
-          Explore Schemes
-        </h2>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div
-              key={i}
-              className="bg-white border border-[#dbe5ee] rounded-xl p-5 shadow-sm hover:shadow-lg transition"
-            >
-              <h3 className="text-sm font-semibold text-[#183b5b] mb-2">
-                Scheme Name
-              </h3>
-
-              <p className="text-xs text-[#53697d] mb-3">
-                Short description of the scheme goes here.
-              </p>
-
-              <button className="text-blue-600 text-xs hover:underline">
-                View Details
-              </button>
-            </div>
-          ))}
-
-        </div>
-
-      </div>
-
-      <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm font-medium">
-        AI-powered • State-specific • 100% Free • No middlemen
       </div>
 
       <div className="px-6 md:px-12 py-24 max-w-6xl mx-auto space-y-24">
@@ -268,7 +380,123 @@ export default function LandingPage() {
 
       </div>
 
-      <div className="bg-[#f4f8fc] py-16 px-5 md:px-12">
+      <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm font-medium">
+        AI-powered • State-specific • 100% Free • No middlemen
+      </div>
+
+      <div className="bg-[#f4f8fc] py-20 px-6 md:px-12">
+
+        <div className="max-w-6xl mx-auto">
+
+          <div className="text-center mb-14">
+            <h2 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-3">
+              Find Schemes by Category
+            </h2>
+            <p className="text-sm text-[#53697d] max-w-xl mx-auto">
+              Explore government schemes tailored to your needs by selecting a category.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-y-12 gap-x-6">
+
+            {categories.map((cat, i) => {
+              const Icon = cat.icon;
+
+              return (
+                <button
+                  key={i}
+                  className="group flex flex-col items-center text-center gap-4 transition"
+                >
+
+                  <div className="w-18 h-18 flex items-center justify-center rounded-2xl bg-white shadow-sm group-hover:shadow-md group-hover:scale-105 transition">
+
+                    <Icon size={28} className="text-[#185286]" />
+
+                  </div>
+
+                  <p className="text-sm font-medium text-[#183b5b] group-hover:text-black">
+                    {cat.name}
+                  </p>
+
+                </button>
+              );
+            })}
+
+          </div>
+
+        </div>
+
+      </div>
+
+      
+
+      <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
+
+        <h2 className="text-2xl md:text-3xl font-semibold mb-12 text-center text-[#163b63]">
+          What Makes This System Powerful
+        </h2>
+
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+
+          {[
+            {
+              title: "Smart Rule Engine",
+              desc: "Evaluates eligibility instantly using structured government criteria.",
+              icon: Cpu,
+            },
+            {
+              title: "AI Predictions",
+              desc: "Estimates approval chances using machine learning models.",
+              icon: Brain,
+            },
+            {
+              title: "Location Filtering",
+              desc: "Shows only schemes relevant to your state and district.",
+              icon: MapPin,
+            },
+            {
+              title: "Document Guidance",
+              desc: "Generates required documents list for each scheme.",
+              icon: FileText,
+            },
+            {
+              title: "Benefit Insights",
+              desc: "Calculates expected financial benefit for users.",
+              icon: IndianRupee,
+            },
+            {
+              title: "Real-time Ranking",
+              desc: "Ranks schemes based on eligibility and usefulness.",
+              icon: BarChart3,
+            },
+          ].map((item, i) => {
+            const Icon = item.icon;
+
+            return (
+              <div key={i} className="flex items-start gap-4">
+
+                <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-white shadow-sm border">
+                  <Icon size={18} className="text-[#185286]" />
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold text-[#183b5b] mb-1">
+                    {item.title}
+                  </p>
+                  <p className="text-sm text-[#53697d] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+      </div>
+
+    <div className="bg-[#f4f8fc] py-16 px-5 md:px-12">
         <div className="max-w-5xl mx-auto">
 
           <h2 className="text-2xl md:text-3xl font-semibold text-center text-[#163b63] mb-14">
@@ -357,109 +585,80 @@ export default function LandingPage() {
         </div>
       </div>
 
+      <div className="relative bg-[#e2e8f0] ">
 
-      <div className="px-6 md:px-12 py-20 max-w-6xl mx-auto">
+        <div className="absolute top-0 left-0 w-full h-20 bg-[#e2e8f0] -skew-y-2 origin-top-left"></div>
 
-        <h2 className="text-2xl md:text-3xl font-semibold mb-12 text-center text-[#163b63]">
-          What Makes This System Powerful
-        </h2>
+        <div className="relative px-6 md:px-12 py-24 max-w-6xl mx-auto">
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-2 gap-16 items-start">
 
-          {[
-            {
-              title: "Smart Rule Engine",
-              desc: "Evaluates eligibility instantly using structured government criteria.",
-              icon: Cpu,
-            },
-            {
-              title: "AI Predictions",
-              desc: "Estimates approval chances using machine learning models.",
-              icon: Brain,
-            },
-            {
-              title: "Location Filtering",
-              desc: "Shows only schemes relevant to your state and district.",
-              icon: MapPin,
-            },
-            {
-              title: "Document Guidance",
-              desc: "Generates required documents list for each scheme.",
-              icon: FileText,
-            },
-            {
-              title: "Benefit Insights",
-              desc: "Calculates expected financial benefit for users.",
-              icon: IndianRupee,
-            },
-            {
-              title: "Real-time Ranking",
-              desc: "Ranks schemes based on eligibility and usefulness.",
-              icon: BarChart3,
-            },
-          ].map((item, i) => {
-            const Icon = item.icon;
+            <div>
 
-            return (
-              <div key={i} className="flex items-start gap-4">
-
-                <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-white shadow-sm border">
-                  <Icon size={18} className="text-[#185286]" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-[#183b5b] mb-1">
-                    {item.title}
-                  </p>
-                  <p className="text-sm text-[#53697d] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-
+              <div className="mb-12">
+                <h2 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-3">
+                  Frequently Asked Questions
+                </h2>
+                <p className="text-sm text-[#53697d]">
+                  Everything you need to know about using YojanaSetu
+                </p>
               </div>
-            );
-          })}
 
-        </div>
+              <div className="space-y-4">
+                {faqs.map((item, i) => {
+                  const isOpen = openIndex === i;
 
-      </div>
+                  return (
+                    <div
+                      key={i}
+                      className="rounded-xl bg-white/80 backdrop-blur border border-[#e2e8f0]/70 shadow-sm hover:shadow-md transition"
+                    >
+                      <button
+                        onClick={() => setOpenIndex(isOpen ? null : i)}
+                        className="w-full flex justify-between items-center px-5 py-4 text-left"
+                      >
+                        <span className="text-sm font-medium text-[#183b5b]">
+                          {item.q}
+                        </span>
 
-      <div className="mt-20 px-6 md:px-12">
+                        <ChevronDown
+                          size={18}
+                          className={`transition-transform duration-300 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
 
-        <div className="max-w-5xl mx-auto relative rounded-3xl overflow-hidden">
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ${
+                          isOpen ? "max-h-40 px-5 pb-4" : "max-h-0 px-5"
+                        }`}
+                      >
+                        <p className="text-sm text-[#53697d] leading-relaxed">
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
 
-          <div className="absolute inset-0 bg-linear-to-br from-[#1e4f7a] via-[#2e6da4] to-[#3b82f6]"></div>
+              <div className="mt-10 text-sm text-[#53697d]">
+                Still have questions?{" "}
+                <button className="text-blue-600 hover:underline font-medium">
+                  Contact support
+                </button>
+              </div>
 
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-125 h-75 bg-white/10 blur-3xl rounded-full"></div>
+            </div>
 
-          <div className="relative px-8 md:px-14 py-16 md:py-20 text-center text-white">
+            <div className="hidden md:flex items-center justify-center relative">
 
-            <h3 className="text-3xl md:text-4xl font-semibold mb-4 leading-tight">
-              Discover Schemes You Actually Qualify For
-            </h3>
+              <div className="absolute w-72 h-72 bg-blue-200/30 blur-3xl rounded-full animate-pulse"></div>
 
-            <p className="text-white/90 mb-10 text-lg leading-relaxed max-w-2xl mx-auto">
-              Let AI match you with the most beneficial government schemes based on your profile — instantly and accurately.
-            </p>
-
-            <div className="flex justify-center gap-4 flex-wrap mb-8">
-
-              <button
-                onClick={() => router.push("/register")}
-                className="bg-white text-[#1e4f7a] px-7 py-3.5 rounded-lg font-medium shadow-lg hover:shadow-xl hover:scale-[1.03] transition"
-              >
-                Create Free Account
-              </button>
-
-              <button
-                onClick={() => {
-                  const section = document.getElementById("schemes-section");
-                  section?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="border border-white/40 px-7 py-3.5 rounded-lg hover:bg-white/10 transition"
-              >
-                Explore Schemes
-              </button>
+              <div className="relative text-[350px] font-bold text-[#e6eef6] animate-[floatSmooth_3s_linear_infinite] select-none">
+                ?
+              </div>
 
             </div>
 
@@ -467,9 +666,18 @@ export default function LandingPage() {
 
         </div>
 
+        <style jsx>{`
+          @keyframes floatSmooth {
+            0%   { transform: translateY(0px); }
+            50%  { transform: translateY(-14px); }
+            100% { transform: translateY(0px); }
+          }
+        `}</style>
+
       </div>
 
-      <div className="mt-24 relative">
+
+      <div className="relative">
 
         <div className="absolute top-0 left-0 w-full h-16 bg-white -rotate-2 origin-top-left"></div>
 
