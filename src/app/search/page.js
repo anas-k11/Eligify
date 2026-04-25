@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
 
 export default function SchemesPage() {
   const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -22,6 +23,8 @@ export default function SchemesPage() {
       try {
         const res = await fetch(`${baseURL}/api/scheme's`);
         const data = await res.json();
+
+        console.log(data.schemes);
 
         if (data.success) {
           setSchemes(data.schemes || []);
@@ -75,12 +78,36 @@ export default function SchemesPage() {
     page * ITEMS_PER_PAGE
   );
 
+  const getSchemeRegion = (scheme) => {
+    return scheme.state ?? "Pan India";
+  };
+
+  const getBenefitText = (scheme) => {
+    if (scheme.benefitAmount || scheme.maxBenefit) {
+      return `₹ ${scheme.benefitAmount || scheme.maxBenefit}`;
+    }
+
+    switch (scheme.benefitType) {
+      case "CASH_TRANSFER":
+        return "Financial Assistance";
+      case "SUBSIDY":
+        return "Subsidy Available";
+      case "SCHOLARSHIP":
+        return "Scholarship Support";
+      case "PENSION":
+        return "Monthly Pension";
+      case "LOAN_SUBSIDY":
+        return "Loan Subsidy";
+      default:
+        return "Benefit Available";
+    }
+  };
+
  return (
   <div className="min-h-screen bg-[#f4f8fc] px-6 md:px-12 py-10">
 
     <div className="max-w-5xl mx-auto">
 
-      {/* HEADER */}
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-1">
           Explore Government Schemes
@@ -90,18 +117,24 @@ export default function SchemesPage() {
         </p>
       </div>
 
-      {/* SEARCH + FILTER */}
       <div className="flex flex-col md:flex-row gap-3 mb-8">
 
-        <input
-          placeholder="Search schemes..."
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-          className="flex-1 h-10 px-4 rounded-lg border bg-white text-sm outline-none"
-        />
+        <div className="flex items-center bg-white border rounded-lg px-4 h-10 md:h-10">
+
+          <Search size={16} className="text-slate-400 mr-2" />
+
+          <input
+            placeholder="Search schemes..."
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            className="w-157 bg-transparent outline-none text-base md:text-sm"
+          />
+          
+
+        </div>
 
         <select
           onChange={(e) => {
@@ -135,7 +168,6 @@ export default function SchemesPage() {
 
       </div>
 
-      {/* LIST */}
       {loading ? (
         <p className="text-center text-sm text-[#53697d] mt-20">
           Loading...
@@ -148,64 +180,108 @@ export default function SchemesPage() {
         <div className="space-y-4">
 
           {paginatedSchemes.map((scheme) => (
-            <div
-              key={scheme.id}
-              className="bg-white rounded-xl border border-[#e2e8f0] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:shadow-md transition"
-            >
+          <div
+            key={scheme.id}
+            className="bg-white rounded-xl border border-[#e2e8f0] p-4 md:p-5 flex flex-col gap-4 hover:shadow-md transition"
+          >
 
-              {/* LEFT */}
-              <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2">
 
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-600 rounded">
-                    {scheme.category}
-                  </span>
-                </div>
+              <span className="text-[11px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded">
+                {scheme.category}
+              </span>
 
-                <h2 className="text-sm font-semibold text-[#183b5b]">
-                  {scheme.name}
-                </h2>
+              <span className="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                {getSchemeRegion(scheme)}
+              </span>
 
-                <p className="text-xs text-[#53697d] mt-1 line-clamp-2">
-                  {scheme.description}
+            </div>
+
+            <h2 className="text-sm md:text-base font-semibold text-[#183b5b] leading-snug">
+              {scheme.name}
+            </h2>
+
+            <p className="text-xs md:text-sm text-[#53697d] line-clamp-2">
+              {scheme.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2 text-[11px]">
+
+              {scheme.minAge && (
+                <span className="bg-slate-100 px-2 py-1 rounded">
+                  Age {scheme.minAge}+
+                </span>
+              )}
+
+              {scheme.maxIncome && (
+                <span className="bg-slate-100 px-2 py-1 rounded">
+                  ≤ ₹{scheme.maxIncome}
+                </span>
+              )}
+
+              {scheme.allowedGender && (
+                <span className="bg-slate-100 px-2 py-1 rounded">
+                  {scheme.allowedGender}
+                </span>
+              )}
+
+              {scheme.farmerOnly && (
+                <span className="bg-green-50 text-green-700 px-2 py-1 rounded">
+                  Farmer
+                </span>
+              )}
+
+              {scheme.widowOnly && (
+                <span className="bg-pink-50 text-pink-700 px-2 py-1 rounded">
+                  Widow
+                </span>
+              )}
+
+              {scheme.disabilityRequired && (
+                <span className="bg-purple-50 text-purple-700 px-2 py-1 rounded">
+                  Disability
+                </span>
+              )}
+
+            </div>
+
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+
+              <div>
+                <p className="text-sm font-semibold text-green-600">
+                  {getBenefitText(scheme)}
                 </p>
-
+                <p className="text-[11px] text-[#64748b]">
+                  {scheme.benefitType}
+                </p>
               </div>
 
-              {/* RIGHT */}
-              <div className="flex flex-col md:items-end gap-2">
+              <div className="flex gap-2 w-full sm:w-auto">
 
-                <div className="text-sm font-semibold text-green-600">
-                  ₹ {scheme.benefitAmount || scheme.maxBenefit || "--"}
-                </div>
+                <button
+                  onClick={() => router.push(`/schemes/${scheme.id}`)}
+                  className="flex-1 sm:flex-none text-xs px-3 py-2 border rounded-md hover:bg-slate-50"
+                >
+                  Details
+                </button>
 
-                <div className="flex gap-2">
-
-                  <button
-                    onClick={() => router.push(`/schemes/${scheme.id}`)}
-                    className="text-xs px-3 py-1.5 border rounded-md hover:bg-slate-50"
-                  >
-                    Details
-                  </button>
-
-                  <button
-                    onClick={() => router.push("/register")}
-                    className="text-xs px-3 py-1.5 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-                  >
-                    Check Eligibility
-                  </button>
-
-                </div>
+                <button
+                  onClick={() => router.push("/register")}
+                  className="flex-1 sm:flex-none text-xs px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                >
+                  Check Eligibility
+                </button>
 
               </div>
 
             </div>
+
+          </div>
           ))}
 
         </div>
       )}
 
-      {/* PAGINATION */}
       <div className="flex justify-center items-center gap-3 mt-10 text-sm">
 
         <button
