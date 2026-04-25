@@ -49,28 +49,23 @@ useEffect(()=>{
     return "yes";
   };
 
-  //  Filter + Search + Sort
   const filteredSchemes = useMemo(() => {
     let data = [...schemes];
 
-    // search
     if (search) {
       data = data.filter((s) =>
         s.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
-    // category
     if (category) {
       data = data.filter((s) => s.category === category);
     }
 
-    // state
     if (stateFilter) {
       data = data.filter((s) => s.state === stateFilter);
     }
 
-    // sort
     if (sort === "high") {
       data.sort((a, b) => (b.benefitAmount || b.maxBenefit || 0) - (a.benefitAmount || a.maxBenefit || 0));
     }
@@ -121,7 +116,6 @@ const fetchSchemes = async () => {
 
       <div className="max-w-6xl mx-auto">
 
-        {/* HEADER */}
         <div className="mb-6">
           <h1 className="text-2xl font-semibold text-slate-800">
             Government Schemes
@@ -131,7 +125,6 @@ const fetchSchemes = async () => {
           </p>
         </div>
 
-        {/* SEARCH + FILTERS */}
         <div className="bg-white/80 backdrop-blur border rounded-xl p-4 mb-6 grid md:grid-cols-4 gap-3">
 
           <input
@@ -176,7 +169,6 @@ const fetchSchemes = async () => {
 
         </div>
 
-        {/* GRID */}
        {loading ? (
         <div className="text-center text-slate-500 mt-20">
           Loading..
@@ -210,12 +202,10 @@ const fetchSchemes = async () => {
                       </span>
                     </div>
 
-                    {/* Description */}
                     <p className="text-xs text-slate-600 mb-3 line-clamp-3">
                       {scheme.description}
                     </p>
 
-                    {/* Benefit */}
                     <div className="bg-green-50 border rounded-md px-3 py-2 mb-3">
                       <p className="text-sm font-semibold text-green-700">
                         ₹ {scheme.benefitAmount || scheme.maxBenefit || "Benefit Available"}
@@ -225,7 +215,6 @@ const fetchSchemes = async () => {
                       </p>
                     </div>
 
-                    {/* Eligibility Badge */}
                     <div className="mb-3">
                       {eligibility === "yes" && (
                         <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded">
