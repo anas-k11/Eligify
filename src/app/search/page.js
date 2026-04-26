@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
+import Navbar from "@/components/navbar/navbar";
 
 export default function SchemesPage() {
   const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
@@ -104,6 +105,11 @@ export default function SchemesPage() {
   };
 
  return (
+
+  <>
+  
+  <Navbar showSearch={false}/>
+
   <div className="min-h-screen bg-[#f4f8fc] px-6 md:px-12 py-10">
 
     <div className="max-w-5xl mx-auto">
@@ -308,5 +314,6 @@ export default function SchemesPage() {
 
     </div>
   </div>
+  </>
 );
 }
