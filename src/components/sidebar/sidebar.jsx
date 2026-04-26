@@ -33,7 +33,6 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* MOBILE TOP BAR */}
       <div className="md:hidden sticky top-0 z-50 
         bg-linear-to-r from-blue-600/80 to-indigo-600/80 
         backdrop-blur-md border-b border-white/10 shadow-sm">
@@ -41,9 +40,8 @@ export default function Sidebar() {
         <div className="flex items-center justify-between px-4 py-3 text-white">
 
       <h1 className="text-xl font-bold">
-        <span className="text-white">Punjab</span>{" "}
-        <span className="text-yellow-300">Scheme</span>{" "}
-        <span className="text-white">Sahayak</span>
+        <span className="text-white">Yojana</span>
+        <span className="text-yellow-300">Setu</span>
       </h1>
 
       <button
@@ -73,9 +71,8 @@ export default function Sidebar() {
 
         <div className="mb-6">
         <h1 className="text-lg font-bold">
-          <span className="text-slate-900">Punjab</span>{" "}
-          <span className="text-indigo-600">Scheme</span>{" "}
-          <span className="text-slate-900">Sahayak</span>
+          <span className="text-slate-900">Yojana</span>
+          <span className="text-indigo-600">Setu</span>
         </h1>
           <p className="text-xs text-slate-400">
             Government Services

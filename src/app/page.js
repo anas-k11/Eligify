@@ -80,7 +80,10 @@ export default function LandingPage() {
             onClick={() => router.push("/")}
             className="cursor-pointer text-lg font-semibold text-[#163b63]"
           >
-            YojanaSetu
+            <h1 className="text-2xl font-bold">
+              <span className="text-[#163b63]">Yojana</span>
+              <span className="text-yellow-300">Setu</span>
+            </h1>
           </div>
 
           <div className="hidden md:flex flex-1 justify-center">
@@ -140,6 +143,7 @@ export default function LandingPage() {
               <input
                 autoFocus
                 placeholder="Search schemes..."
+                onChange={() => router.push("/search")}
                 className="w-full outline-none text-sm"
               />
 
@@ -187,7 +191,7 @@ export default function LandingPage() {
 
               <button
                 onClick={() => {
-                  router.push("/schemes");
+                  router.push("/search");
                   setMenuOpen(false);
                 }}
                 className="text-left hover:text-black text-slate-600"
@@ -255,8 +259,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => {
-                const section = document.getElementById("schemes-section");
-                section?.scrollIntoView({ behavior: "smooth" });
+               router.push("/search")
               }}
               className="border border-white/40 px-6 py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black transition"
             >
@@ -437,7 +440,7 @@ export default function LandingPage() {
 
           <div className="flex flex-col gap-16 md:relative">
 
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-[#dbe5ee] -translate-x-1/2"></div>
+            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-white -translate-x-1/2"></div>
 
             {[
               {

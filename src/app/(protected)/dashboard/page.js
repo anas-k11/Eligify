@@ -28,7 +28,7 @@ export default function Dashboard() {
     currentIndex + 3
   );
 
-  // loop edge case
+  // edge 
   if (visibleSchemes.length < 3) {
     visibleSchemes.push(
       ...schemes.slice(0, 3 - visibleSchemes.length)
@@ -103,7 +103,6 @@ export default function Dashboard() {
 
     <div className="flex-1 p-6 max-w-6xl mx-auto">
 
-      {/* WELCOME */}
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-slate-800">
           Welcome back 👋
@@ -113,7 +112,6 @@ export default function Dashboard() {
         </p>
       </div>
 
-      {/* HIGHLIGHT CARD */}
       <div className="bg-blue-600 text-white rounded-xl p-5 mb-6 shadow-sm">
         <h2 className="text-lg font-semibold">
           You may be eligible for 12 schemes
@@ -123,7 +121,6 @@ export default function Dashboard() {
         </p>
       </div>
 
-      {/* STATS */}
       <div className="grid md:grid-cols-3 gap-4 mb-6">
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
@@ -187,7 +184,6 @@ export default function Dashboard() {
           </div>
       )}
 
-      {/* QUICK ACTIONS */}
       <div className="bg-white border rounded-xl p-5 shadow-sm mb-6">
 
         <h3 className="text-sm font-semibold text-slate-700 mb-4">
@@ -214,7 +210,6 @@ export default function Dashboard() {
 
       </div>
 
-      {/* SCHEMES FEED */}
       <div>
 
         <div className="flex justify-between items-center mb-4">
