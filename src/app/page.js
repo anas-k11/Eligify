@@ -72,50 +72,50 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#d6dadd] text-[#282727] font-sans">
 
-   <Navbar/>
+     <Navbar/>
 
-      <div className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+     <div className="relative h-[70vh] md:min-h-[92vh] flex items-center justify-center overflow-hidden">
 
-        <img
-          src="/gov1.png"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-105"
-        />
-
-        <div className="absolute inset-0 bg-linear-to-r from-[#071d34]/90 via-[#071d34]/60 to-transparent backdrop-blur-sm"></div>
+      <img
+        src="/gov1.png"
+        className="absolute inset-0 w-full h-full object-cover md:scale-105 scale-100 blur-sm md:blur-0"
+      />
+        <div className="absolute inset-0 bg-linear-to-r from-[#071d34]/90 via-[#071d34]/60 to-transparent md:backdrop-blur-sm"></div>
 
         <div className="relative max-w-3xl px-6 text-white text-center">
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-bold mb-5 leading-tight tracking-tight">
             Find the Best Government Schemes — Instantly
           </h1>
 
-          <p className="text-white/90 mb-8 text-lg leading-relaxed">
+          <p className="text-white/90 mb-6 text-base md:text-lg leading-relaxed">
             Get personalized eligibility, benefit estimation, and AI-powered ranking
             for central and state government schemes.
           </p>
 
-          <div className="flex justify-center gap-4 flex-wrap">
+          <div className="flex justify-center gap-3 md:gap-4 flex-wrap">
+
             <button
               onClick={() => router.push("/register")}
-              className="bg-amber-500 hover:bg-amber-600 px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition"
+              className="bg-amber-500 hover:bg-amber-600 px-5 md:px-6 py-2.5 md:py-3 rounded-lg font-semibold shadow-lg transition"
             >
               Get Started
             </button>
 
             <button
-              onClick={() => {
-               router.push("/search")
-              }}
-              className="border border-white/40 px-6 py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black transition"
+              onClick={() => router.push("/search")}
+              className="border border-white/40 px-5 md:px-6 py-2.5 md:py-3 rounded-lg backdrop-blur hover:bg-white hover:text-black transition"
             >
               Browse Schemes
             </button>
+
           </div>
 
         </div>
+
       </div>
 
-      <div className="px-6 md:px-12 py-24 max-w-6xl mx-auto space-y-24">
+      <div className="px-6 md:px-12 py-10 max-w-6xl mx-auto space-y-24">
 
         <div className="grid md:grid-cols-2 gap-14 items-center">
 
