@@ -67,6 +67,6 @@ export async function GET(req) {
   );
 
   return Response.redirect(
-    `https://punjab-scheme-sahayak.vercel.app/auth-success?token=${jwtToken}`
+    `https://punjab-scheme-sahayak.vercel.app/auth-success?token=${jwtToken}&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}`
   );
 }

@@ -9,9 +9,13 @@ export default function AuthSuccess() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const token = params.get("token");
+    const email = params.get("email");
+    const name = params.get("name");
 
     if (token) {
       localStorage.setItem("token", token);
+      localStorage.setItem("loggedInUser",name);
+      localStorage.setItem("UserEmail",email);
       setTimeout(() => router.replace("/dashboard"), 1200);
     } else {
       router.push("/login");
