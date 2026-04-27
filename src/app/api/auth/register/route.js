@@ -7,7 +7,7 @@ export async function POST(req) {
     try{
         const body = await req.json();
         console.log(body);
-        const { name, email, password, state, district, village} = body;
+        const { name, email, password } = body;
 
         const existingUser = await prisma.user.findUnique({
             where: { email: email},
@@ -25,7 +25,6 @@ export async function POST(req) {
                 where: {email: email},
                 data: { name,
                         password: await bcrypt.hash(password,10),
-                        state, district, village,
                         otp: confirmationCode,
                         otpExpiry: codeExpireAt,
                     },
@@ -47,7 +46,6 @@ export async function POST(req) {
             data: { name,
                     email,
                     password: await bcrypt.hash(password,10),
-                    state, district, village,
                     otp: confirmationCode,
                     otpExpiry: codeExpireAt,
                 },

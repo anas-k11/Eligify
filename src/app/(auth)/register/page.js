@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 
 export default function Login(){
 
-    const [signupData, setSignupData] = useState({name:"",email:"",password:"",state:"",district:"",village:""});
+    const [signupData, setSignupData] = useState({name:"",email:"",password:""});
     const [isDisabled, setIsDisabled] = useState(false);
 
     const router = useRouter();
@@ -35,9 +35,9 @@ export default function Login(){
 
         setIsDisabled(true);
 
-        const {name,email,password,state,district,village} = signupData;
+        const {name,email,password} = signupData;
 
-        if (!name || !email || !password || !state || !district || !village) {
+        if (!name || !email || !password ) {
           setIsDisabled(false);
           return toast.warning("Fill all fields.");
         }
@@ -127,39 +127,6 @@ export default function Login(){
                 type="password"
                 placeholder="Create password"
                 value={signupData.password}
-                onChange={handleChange1}
-                className="h-10 mt-1"
-              />
-            </div>
-
-            <div>
-              <Label className="text-xs text-slate-600">State</Label>
-              <Input
-                name="state"
-                placeholder="State"
-                value={signupData.state}
-                onChange={handleChange1}
-                className="h-10 mt-1"
-              />
-            </div>
-
-            <div>
-              <Label className="text-xs text-slate-600">District</Label>
-              <Input
-                name="district"
-                placeholder="District"
-                value={signupData.district}
-                onChange={handleChange1}
-                className="h-10 mt-1"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <Label className="text-xs text-slate-600">Village / Town</Label>
-              <Input
-                name="village"
-                placeholder="Village or Town"
-                value={signupData.village}
                 onChange={handleChange1}
                 className="h-10 mt-1"
               />
