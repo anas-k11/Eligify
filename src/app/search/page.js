@@ -1,23 +1,32 @@
-"use client";
-
+"use client"
 import { useEffect, useState, useMemo } from "react";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
 import Navbar from "@/components/navbar/navbar";
 
-export default function SchemesPage() {
+export default function Schemes(){
+
   const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
-  const router = useRouter();
 
   const [schemes, setSchemes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
+  const [benefit, setBenefit] = useState("");  
+  const [stateFilter, setStateFilter] = useState("");
   const [sort, setSort] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  const [page, setPage] = useState(1);
-  const ITEMS_PER_PAGE = 10;
+
+  const router = useRouter();
+
+  const states = [
+    "Punjab","Haryana","Delhi","Uttar Pradesh","Rajasthan","Maharashtra",
+    "Gujarat","Bihar","West Bengal","Madhya Pradesh","Tamil Nadu","Kerala",
+    "Karnataka","Andhra Pradesh","Telangana","Odisha","Assam","Jharkhand",
+    "Chhattisgarh","Himachal Pradesh","Uttarakhand","Goa","Tripura","Meghalaya"
+  ];
 
   useEffect(() => {
     const fetchSchemes = async () => {
@@ -40,6 +49,7 @@ export default function SchemesPage() {
     fetchSchemes();
   }, []);
 
+
   const filteredSchemes = useMemo(() => {
     let data = [...schemes];
 
@@ -53,35 +63,34 @@ export default function SchemesPage() {
       data = data.filter((s) => s.category === category);
     }
 
-    if (sort === "high") {
-      data.sort(
-        (a, b) =>
-          (b.benefitAmount || b.maxBenefit || 0) -
-          (a.benefitAmount || a.maxBenefit || 0)
-      );
+    if (benefit) {
+      data = data.filter((s) => s.benefitType === benefit);
+    }    
+
+    if (stateFilter) {
+      data = data.filter((s) => s.state === stateFilter);
     }
 
+    if (sort === "high") {
+      data.sort((a, b) => (b.benefitAmount || b.maxBenefit || 0) - (a.benefitAmount || a.maxBenefit || 0));
+    }
     if (sort === "low") {
-      data.sort(
-        (a, b) =>
-          (a.benefitAmount || a.maxBenefit || 0) -
-          (b.benefitAmount || b.maxBenefit || 0)
-      );
+      data.sort((a, b) => (a.benefitAmount || a.maxBenefit || 0) - (b.benefitAmount || b.maxBenefit || 0));
     }
 
     return data;
-  }, [schemes, search, category, sort]);
+  }, [schemes, search, category, benefit, stateFilter, sort]);
 
-  const totalPages = Math.ceil(filteredSchemes.length / ITEMS_PER_PAGE);
 
-  const paginatedSchemes = filteredSchemes.slice(
+ const [page, setPage] = useState(1);
+ const ITEMS_PER_PAGE = 10;
+
+ const totalPages = Math.ceil(filteredSchemes.length / ITEMS_PER_PAGE);
+
+ const paginatedSchemes = filteredSchemes.slice(
     (page - 1) * ITEMS_PER_PAGE,
     page * ITEMS_PER_PAGE
   );
-
-  const getSchemeRegion = (scheme) => {
-    return scheme.state ?? "Pan India";
-  };
 
   const getBenefitText = (scheme) => {
     if (scheme.benefitAmount || scheme.maxBenefit) {
@@ -107,12 +116,11 @@ export default function SchemesPage() {
  return (
 
   <>
-  
-  <Navbar showSearch={false}/>
+    <Navbar showSearch={false}/>
 
-  <div className="min-h-screen bg-[#f4f8fc] px-6 md:px-12 py-10">
+    <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
 
-    <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
 
       <div className="mb-8">
         <h1 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-1">
@@ -123,56 +131,88 @@ export default function SchemesPage() {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-3 mb-8">
+    <div className="bg-white/80 backdrop-blur border rounded-2xl p-4 mb-6 shadow-sm">
 
-        <div className="flex items-center bg-white border rounded-lg px-4 h-10 md:h-10">
+      <div className="flex gap-2 overflow-x-auto pb-3 no-scrollbar">
 
-          <Search size={16} className="text-slate-400 mr-2" />
-
-          <input
-            placeholder="Search schemes..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
+        {[
+          "AGRICULTURE",
+          "EDUCATION",
+          "HEALTH",
+          "EMPLOYMENT",
+          "HOUSING",
+          "PENSION",
+          "WOMEN_EMPOWERMENT",
+          "SOCIAL_WELFARE",
+        ].map((cat) => (
+          <button
+            key={cat}
+            onClick={() => {
+              setCategory(category === cat ? "" : cat);
               setPage(1);
             }}
-            className="w-157 bg-transparent outline-none text-base md:text-sm"
-          />
-          
+            className={`px-4 py-2 rounded-full text-xs whitespace-nowrap transition border shrink-0
+            ${
+              category === cat
+                ? "bg-blue-600 border-blue-600 text-white shadow-sm"
+                : "bg-white border-[#dbe4ee] text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            {cat
+              .toLowerCase()
+              .replaceAll("_", " ")
+              .replace(/\b\w/g, (c) => c.toUpperCase())}
+          </button>
+        ))}
 
-        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+        <input
+          type="text"
+          placeholder="Search schemes..."
+          className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm outline-none focus:ring-2 focus:ring-blue-500/20"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
         <select
-          onChange={(e) => {
-            setCategory(e.target.value);
-            setPage(1);
-          }}
-          className="h-10 px-3 rounded-lg border bg-white text-sm"
+          className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm bg-white"
+          onChange={(e) => setBenefit(e.target.value)}
         >
-          <option value="">All Categories</option>
-          <option value="AGRICULTURE">Agriculture</option>
-          <option value="EDUCATION">Education</option>
-          <option value="HEALTH">Health</option>
-          <option value="EMPLOYMENT">Employment</option>
-          <option value="HOUSING">Housing</option>
+          <option value="">All Benefits</option>
+          <option value="CASH_TRANSFER">Cash Transfer</option>
+          <option value="SUBSIDY">Subsidy</option>
+          <option value="LOAN_SUBSIDY">Loan Subsidy</option>
+          <option value="SCHOLARSHIP">Scholarship</option>
           <option value="PENSION">Pension</option>
-          <option value="WOMEN_EMPOWERMENT">Women Empowerment</option>
-          <option value="SOCIAL_WELFARE">Social Welfare</option>
         </select>
 
         <select
-          onChange={(e) => {
-            setSort(e.target.value);
-            setPage(1);
-          }}
-          className="h-10 px-3 rounded-lg border bg-white text-sm"
+          className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm bg-white"
+          onChange={(e) => setStateFilter(e.target.value)}
+        >
+          <option value="">All States</option>
+          <option value="Pan India">Pan India</option>
+
+          {states.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+
+        <select
+          className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm bg-white"
+          onChange={(e) => setSort(e.target.value)}
         >
           <option value="">Sort</option>
-          <option value="high">High → Low</option>
-          <option value="low">Low → High</option>
+          <option value="high">Benefit: High → Low</option>
+          <option value="low">Benefit: Low → High</option>
         </select>
 
       </div>
+
+    </div>
 
       {loading ? (
         <p className="text-center text-sm text-[#53697d] mt-20">
@@ -198,7 +238,7 @@ export default function SchemesPage() {
               </span>
 
               <span className="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
-                {getSchemeRegion(scheme)}
+                {scheme.state}
               </span>
 
             </div>
@@ -265,7 +305,7 @@ export default function SchemesPage() {
               <div className="flex gap-2 w-full sm:w-auto">
 
                 <button
-                  onClick={() => router.push(`/schemes/${scheme.id}`)}
+                  onClick={() => router.push(`/register`)}
                   className="flex-1 sm:flex-none text-xs px-3 py-2 border rounded-md hover:bg-slate-50"
                 >
                   Details
@@ -288,7 +328,7 @@ export default function SchemesPage() {
         </div>
       )}
 
-      <div className="flex justify-center items-center gap-3 mt-10 text-sm">
+     <div className="flex justify-center items-center gap-3 mt-10 text-sm">
 
         <button
           disabled={page === 1}
@@ -312,8 +352,8 @@ export default function SchemesPage() {
 
       </div>
 
+      </div>
     </div>
-  </div>
-  </>
-);
+    </>
+  );
 }
