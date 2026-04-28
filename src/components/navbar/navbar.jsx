@@ -103,51 +103,138 @@ export default function Navbar({ showSearch = true }) {
         </div>
       )}
 
-      {menuOpen && (
-        <div className="fixed inset-0 z-50">
+    {menuOpen && (
+      
+      <div className="fixed inset-0 z-50">
 
-          <div
-            className="absolute inset-0"
-            onClick={() => setMenuOpen(false)}
-          />
+        <div
+          className="absolute inset-0 bg-black/20 backdrop-blur-sm"
+          onClick={() => setMenuOpen(false)}
+        />
 
-          <div className="absolute top-16 right-4 w-56 bg-white rounded-xl shadow-lg border p-4">
+        <div className="absolute top-4 right-4 w-[88%] max-w-xs overflow-hidden rounded-3xl border border-white/40 bg-white/80 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.18)] animate-in slide-in-from-top-3 fade-in duration-300">
 
-            <div className="flex justify-between items-center mb-3">
-              <span className="text-sm font-medium text-[#163b63]">
-                Menu
-              </span>
-              <button onClick={() => setMenuOpen(false)}>
-                <X size={16} />
-              </button>
-            </div>
+          <div className="relative p-5 border-b border-slate-200/70">
 
-            <div className="flex flex-col gap-3 text-sm">
+            <div className="absolute top-0 right-0 w-28 h-28 bg-blue-100 rounded-full blur-3xl opacity-60"></div>
 
-              <button onClick={() => router.push("/")}>Home</button>
+            <div className="relative flex items-center justify-between">
 
-              <button onClick={() => router.push("/search")}>
-                Schemes
-              </button>
+              <div>
+                <p className="text-lg font-semibold text-[#183b5b]">
+                  YojanaSetu
+                </p>
 
-              <button onClick={() => router.push("/login")}>
-                Login
-              </button>
+                <p className="text-xs text-slate-500 mt-1">
+                  Explore schemes smarter
+                </p>
+              </div>
 
               <button
-                onClick={() => router.push("/register")}
-                className="bg-[#1e4f7a] text-white px-3 py-2 rounded-md mt-2"
+                onClick={() => setMenuOpen(false)}
+                className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition"
               >
-                Get Started
+                <X size={16} className="text-slate-600" />
               </button>
 
             </div>
 
           </div>
 
-        </div>
-      )}
+          <div className="p-4 space-y-2">
 
+            <button
+              onClick={() => {
+                router.push("/");
+                setMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/70 transition group"
+            >
+
+              <div className="flex flex-col items-start">
+                <span className="text-sm font-medium text-[#183b5b]">
+                  Home
+                </span>
+
+                <span className="text-[11px] text-slate-500">
+                  Return to homepage
+                </span>
+              </div>
+
+              <span className="text-slate-400 group-hover:translate-x-1 transition">
+                →
+              </span>
+
+            </button>
+
+            <button
+              onClick={() => {
+                router.push("/search");
+                setMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/70 transition group"
+            >
+
+              <div className="flex flex-col items-start">
+                <span className="text-sm font-medium text-[#183b5b]">
+                  Schemes
+                </span>
+
+                <span className="text-[11px] text-slate-500">
+                  Browse available schemes
+                </span>
+              </div>
+
+              <span className="text-slate-400 group-hover:translate-x-1 transition">
+                →
+              </span>
+
+            </button>
+
+            <button
+              onClick={() => {
+                router.push("/login");
+                setMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/70 transition group"
+            >
+
+              <div className="flex flex-col items-start">
+                <span className="text-sm font-medium text-[#183b5b]">
+                  Login
+                </span>
+
+                <span className="text-[11px] text-slate-500">
+                  Access your account
+                </span>
+              </div>
+
+              <span className="text-slate-400 group-hover:translate-x-1 transition">
+                →
+              </span>
+
+            </button>
+
+          </div>
+
+          <div className="p-4 pt-0">
+
+            <button
+              onClick={() => {
+                router.push("/register");
+                setMenuOpen(false);
+              }}
+              className="w-full rounded-2xl bg-linear-to-r from-[#1e4f7a] to-[#2e6da4] text-white py-3 text-sm font-medium shadow-lg hover:scale-[1.01] transition"
+            >
+              Get Started
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    )}
     </>
   );
 }
