@@ -275,7 +275,6 @@ return (
 
     <div className="max-w-4xl mx-auto space-y-6">
 
-      {/* HEADER */}
       <div className="bg-white/80 backdrop-blur border rounded-2xl p-5 shadow-sm flex justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-800">
@@ -290,7 +289,6 @@ return (
         </div>
       </div>
 
-      {/* PROGRESS */}
       <div className="bg-white border rounded-xl p-4 shadow-sm">
         <p className="text-xs text-slate-500 mb-2">Profile Completion</p>
         <div className="w-full h-2 bg-slate-200 rounded-full">
@@ -311,7 +309,6 @@ return (
 
         <CardContent className="space-y-6">
 
-          {/* ACCOUNT */}
           <div className="bg-white border rounded-xl p-4 space-y-4">
             <h3 className="text-sm font-semibold text-slate-700">Account Information</h3>
 
@@ -336,7 +333,6 @@ return (
             </div>
           </div>
 
-          {/* PERSONAL */}
           <div className="bg-white border rounded-xl p-4 space-y-4">
             <h3 className="text-sm font-semibold text-slate-700">Personal Information</h3>
 
@@ -390,7 +386,6 @@ return (
                 </Select>
               </div>
 
-              {/* Disability */}
               <div>
                 <Label className="text-xs text-slate-600">Disability</Label>
                 <Select value={cleanData.disabilityStatus?.toString()}
@@ -425,7 +420,6 @@ return (
             </div>
           </div>
 
-          {/* LOCATION */}
           <div className="bg-white border rounded-xl p-4 space-y-4">
             <h3 className="text-sm font-semibold text-slate-700">Location Details</h3>
 
@@ -466,7 +460,6 @@ return (
             </div>
           </div>
 
-          {/* ECONOMIC */}
           <div className="bg-white border rounded-xl p-4 space-y-4">
             <h3 className="text-sm font-semibold text-slate-700">Socio-Economic</h3>
 
@@ -523,7 +516,6 @@ return (
             </div>
           </div>
 
-          {/* HOUSING */}
           <div className="bg-white border rounded-xl p-4 space-y-4">
             <h3 className="text-sm font-semibold text-slate-700">Housing & Farming</h3>
 

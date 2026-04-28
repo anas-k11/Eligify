@@ -89,7 +89,6 @@ export default function Schemes(){
 
       <div className="max-w-4xl mx-auto space-y-6">
 
-        {/* HEADER */}
         <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
           <div className="flex justify-between items-start mb-3">
@@ -107,7 +106,6 @@ export default function Schemes(){
           </p>
         </div>
 
-        {/* BENEFITS */}
         <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
           <h2 className="text-sm font-semibold text-slate-800 mb-4">
@@ -135,7 +133,6 @@ export default function Schemes(){
           </div>
         </div>
 
-        {/* ELIGIBILITY REQUIREMENTS */}
         <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
           <h2 className="text-sm font-semibold text-slate-800 mb-4">
@@ -162,7 +159,6 @@ export default function Schemes(){
 
         </div>
 
-        {/* LOCATION */}
         {(scheme.state || scheme.district) && (
           <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
@@ -178,7 +174,6 @@ export default function Schemes(){
           </div>
         )}
 
-        {/* DOCUMENTS */}
         {scheme.documents?.length > 0 && (
           <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
@@ -195,7 +190,6 @@ export default function Schemes(){
           </div>
         )}
 
-        {/* APPLY BUTTON */}
         {scheme.applicationLink && (
           <a href={scheme.applicationLink} target="_blank">
             <button className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">
