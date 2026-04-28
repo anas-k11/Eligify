@@ -158,193 +158,389 @@ export default function Dashboard() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-slate-100">
+return (
+  <div className="min-h-screen bg-[#f4f8fc]">
 
-      <div className="bg-white border-b px-6 py-4 flex justify-between items-center">
-        <h1 className="text-lg font-semibold text-slate-800">Admin Dashboard</h1>
+    {/* TOPBAR */}
+    <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200">
 
-        <div className="flex gap-2 text-sm">
-          {["overview","schemes","users","documents","analytics"].map((item) => (
+      <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+        <div>
+          <h1 className="text-2xl font-semibold text-[#183b5b]">
+            Admin Dashboard
+          </h1>
+
+          <p className="text-sm text-slate-500 mt-1">
+            Manage schemes, users and analytics
+          </p>
+        </div>
+
+        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+
+          {[
+            "overview",
+            "schemes",
+            "users",
+            "documents",
+            "analytics",
+          ].map((item) => (
             <button
               key={item}
               onClick={() => setView(item)}
-              className={`px-3 py-1.5 rounded-md ${
-                view === item ? "bg-blue-600 text-white" : "text-slate-600"
+              className={`px-4 py-2 rounded-xl text-sm whitespace-nowrap transition
+              ${
+                view === item
+                  ? "bg-[#163b5b] text-white shadow-sm"
+                  : "bg-white border text-slate-600 hover:bg-slate-50"
               }`}
             >
-              {item}
+              {item.charAt(0).toUpperCase() + item.slice(1)}
             </button>
           ))}
+
         </div>
+
       </div>
 
-      <div className="p-6 max-w-6xl mx-auto space-y-6">
+    </div>
 
-        {view === "overview" && (
-          <>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Users</p>
-                <p className="text-lg font-semibold">{users.length}</p>
+    <div className="max-w-7xl mx-auto p-6 space-y-6">
+
+      {view === "overview" && (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+
+            {[
+              {
+                title: "Total Users",
+                value: users.length,
+                color: "bg-blue-50 text-blue-600",
+              },
+              {
+                title: "Verified Users",
+                value: verifiedUsers,
+                color: "bg-green-50 text-green-600",
+              },
+              {
+                title: "Total Schemes",
+                value: schemes.length,
+                color: "bg-violet-50 text-violet-600",
+              },
+              {
+                title: "Active Schemes",
+                value: activeSchemes,
+                color: "bg-orange-50 text-orange-600",
+              },
+            ].map((card, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition"
+              >
+
+                <div className={`w-fit px-3 py-1 rounded-full text-xs font-medium mb-4 ${card.color}`}>
+                  {card.title}
+                </div>
+
+                <p className="text-3xl font-semibold text-[#183b5b]">
+                  {card.value}
+                </p>
+
+              </div>
+            ))}
+
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-6">
+
+            <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+
+              <div className="flex justify-between items-center mb-6">
+
+                <div>
+                  <h2 className="text-lg font-semibold text-[#183b5b]">
+                    Platform Insights
+                  </h2>
+
+                  <p className="text-sm text-slate-500 mt-1">
+                    Overall system statistics
+                  </p>
+                </div>
+
               </div>
 
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Verified</p>
-                <p className="text-lg font-semibold">{verifiedUsers}</p>
+              <div className="grid sm:grid-cols-2 gap-4">
+
+                <div className="rounded-2xl bg-[#f8fafc] p-5">
+                  <p className="text-xs text-slate-500">
+                    Completed Profiles
+                  </p>
+
+                  <p className="text-2xl font-semibold text-[#183b5b] mt-2">
+                    {completedProfiles}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-[#f8fafc] p-5">
+                  <p className="text-xs text-slate-500">
+                    Documents Uploaded
+                  </p>
+
+                  <p className="text-2xl font-semibold text-[#183b5b] mt-2">
+                    {documents.length}
+                  </p>
+                </div>
+
               </div>
 
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Schemes</p>
-                <p className="text-lg font-semibold">{schemes.length}</p>
-              </div>
-
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Active</p>
-                <p className="text-lg font-semibold">{activeSchemes}</p>
-              </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Profiles Completed</p>
-                <p className="text-lg font-semibold">{completedProfiles}</p>
-              </div>
+            <div className="bg-[#163b5b] rounded-3xl p-6 text-white shadow-sm">
 
-              <div className="bg-white border rounded-lg p-4">
-                <p className="text-xs text-slate-500">Documents</p>
-                <p className="text-lg font-semibold">{documents.length}</p>
-              </div>
-            </div>
-          </>
-        )}
+              <p className="text-sm text-white/70 mb-2">
+                ML Eligibility
+              </p>
 
-        {view === "schemes" && (
-          <div className="bg-white border rounded-lg p-5">
+              <h2 className="text-4xl font-semibold mb-3">
+                {eligibleCount}
+              </h2>
 
-            <div className="flex flex-col md:flex-row md:justify-between gap-3 mb-4">
-              <div className="relative w-full md:w-1/3">
-                <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
-                <input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search schemes"
-                  className="w-full border pl-8 pr-3 py-2 rounded-md text-sm"
-                />
-              </div>
+              <p className="text-sm text-white/80 leading-relaxed">
+                users are predicted eligible for at least one government scheme.
+              </p>
 
-              <button className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm">
-                Add Scheme
-              </button>
             </div>
 
-            <div className="divide-y">
-              {schemes
-                .filter((s) =>
-                  s.name.toLowerCase().includes(search.toLowerCase())
-                )
-                .map((s) => (
-                  <div key={s.id} className="flex justify-between items-center py-3">
-                    <div>
-                      <p className="text-sm font-medium">{s.name}</p>
-                      <p className="text-xs text-slate-500">
-                        {s.category} • {s.benefitType} • {s.isActive ? "Active" : "Inactive"}
-                      </p>
-                    </div>
+          </div>
+        </>
+      )}
+
+      {view === "schemes" && (
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+
+          <div className="flex flex-col md:flex-row md:justify-between gap-3 mb-6">
+
+            <div className="relative w-full md:w-80">
+
+              <Search
+                size={15}
+                className="absolute left-3 top-3 text-slate-400"
+              />
+
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search schemes..."
+                className="w-full h-11 border rounded-xl pl-9 pr-4 text-sm outline-none"
+              />
+
+            </div>
+
+            <button className="bg-[#163b5b] text-white px-5 py-2 rounded-xl text-sm">
+              Add Scheme
+            </button>
+
+          </div>
+
+          <div className="space-y-3">
+
+            {schemes
+              .filter((s) =>
+                s.name.toLowerCase().includes(search.toLowerCase())
+              )
+              .map((s) => (
+                <div
+                  key={s.id}
+                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 border rounded-2xl p-4 hover:bg-slate-50 transition"
+                >
+
+                  <div>
+
+                    <h3 className="font-medium text-[#183b5b]">
+                      {s.name}
+                    </h3>
+
+                    <p className="text-xs text-slate-500 mt-1">
+                      {s.category} • {s.benefitType}
+                    </p>
+
+                  </div>
+
+                  <div className="flex items-center gap-4">
+
+                    <span
+                      className={`text-xs px-3 py-1 rounded-full
+                      ${
+                        s.isActive
+                          ? "bg-green-50 text-green-600"
+                          : "bg-red-50 text-red-500"
+                      }`}
+                    >
+                      {s.isActive ? "Active" : "Inactive"}
+                    </span>
 
                     <div className="flex gap-3">
+
                       <Pencil
-                        size={14}
+                        size={15}
                         className="text-slate-500 cursor-pointer"
                         onClick={() => {
                           setEditingScheme(s);
                           setFormData(s);
                         }}
                       />
-                      <Trash2 size={14} className="text-red-500" />
+
+                      <Trash2
+                        size={15}
+                        className="text-red-500 cursor-pointer"
+                      />
+
                     </div>
+
                   </div>
-                ))}
-            </div>
+
+                </div>
+              ))}
 
           </div>
-        )}
+
+        </div>
+      )}
+
+      {view === "users" && (
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+
+          <h2 className="text-lg font-semibold text-[#183b5b] mb-6">
+            Users
+          </h2>
+
+          <div className="space-y-3">
+
+            {users.map((u) => (
+              <div
+                key={u.id}
+                className="flex flex-col md:flex-row md:items-center justify-between gap-3 border rounded-2xl p-4"
+              >
+
+                <div>
+                  <p className="font-medium text-[#183b5b]">
+                    {u.email}
+                  </p>
+
+                  <p className="text-xs text-slate-500 mt-1">
+                    {u.role} • {u.isVerified ? "Verified" : "Unverified"}
+                  </p>
+                </div>
+
+                <span
+                  className={`text-xs px-3 py-1 rounded-full w-fit
+                  ${
+                    u.profileCompleted
+                      ? "bg-green-50 text-green-600"
+                      : "bg-orange-50 text-orange-600"
+                  }`}
+                >
+                  {u.profileCompleted ? "Profile Complete" : "Incomplete"}
+                </span>
+
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+      )}
+
+      {view === "documents" && (
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+
+          <h2 className="text-lg font-semibold text-[#183b5b] mb-6">
+            Documents
+          </h2>
+
+          <div className="space-y-3">
+
+            {documents.map((d) => (
+              <div
+                key={d.id}
+                className="flex justify-between items-center border rounded-2xl p-4"
+              >
+
+                <p className="text-sm font-medium text-[#183b5b]">
+                  {d.name}
+                </p>
+
+                <Trash2
+                  size={15}
+                  className="text-red-500 cursor-pointer"
+                />
+
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+      )}
+
+      {view === "analytics" && (
+        <div className="grid md:grid-cols-3 gap-5">
+
+          <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <p className="text-xs text-slate-500 mb-2">
+              Avg Eligibility
+            </p>
+
+            <p className="text-3xl font-semibold text-[#183b5b]">
+              {Math.round(
+                results.reduce((a, b) => a + b.eligibilityScore, 0) /
+                  results.length *
+                  100
+              )}%
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <p className="text-xs text-slate-500 mb-2">
+              ML Confidence
+            </p>
+
+            <p className="text-3xl font-semibold text-[#183b5b]">
+              {Math.round(
+                results.reduce((a, b) => a + b.mlProbability, 0) /
+                  results.length *
+                  100
+              )}%
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <p className="text-xs text-slate-500 mb-2">
+              Eligible Users
+            </p>
+
+            <p className="text-3xl font-semibold text-[#183b5b]">
+              {eligibleCount}
+            </p>
+          </div>
+
+        </div>
+      )}
 
       {editingScheme && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+
           <SchemeForm
             initialData={editingScheme}
             onCancel={() => setEditingScheme(null)}
             onSubmit={handleUpdateScheme}
           />
+
         </div>
       )}
 
-        {view === "users" && (
-          <div className="bg-white border rounded-lg p-5">
-
-            <div className="divide-y">
-              {users.map((u) => (
-                <div key={u.id} className="flex justify-between items-center py-3">
-                  <div>
-                    <p className="text-sm font-medium">{u.email}</p>
-                    <p className="text-xs text-slate-500">
-                      {u.role} • {u.isVerified ? "Verified" : "Unverified"}
-                    </p>
-                  </div>
-
-                  <span className="text-xs bg-slate-100 px-2 py-1 rounded">
-                    {u.profileCompleted ? "Complete" : "Incomplete"}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-          </div>
-        )}
-
-        {view === "documents" && (
-          <div className="bg-white border rounded-lg p-5">
-
-            <div className="divide-y">
-              {documents.map((d) => (
-                <div key={d.id} className="flex justify-between items-center py-3">
-                  <p className="text-sm">{d.name}</p>
-                  <Trash2 size={14} className="text-red-500" />
-                </div>
-              ))}
-            </div>
-
-          </div>
-        )}
-
-        {view === "analytics" && (
-          <div className="grid md:grid-cols-3 gap-4">
-
-            <div className="bg-white border rounded-lg p-4">
-              <p className="text-xs text-slate-500">Avg Eligibility</p>
-              <p className="text-lg font-semibold">
-                {Math.round(results.reduce((a,b)=>a+b.eligibilityScore,0)/results.length*100)}%
-              </p>
-            </div>
-
-            <div className="bg-white border rounded-lg p-4">
-              <p className="text-xs text-slate-500">ML Confidence</p>
-              <p className="text-lg font-semibold">
-                {Math.round(results.reduce((a,b)=>a+b.mlProbability,0)/results.length*100)}%
-              </p>
-            </div>
-
-            <div className="bg-white border rounded-lg p-4">
-              <p className="text-xs text-slate-500">Eligible Users</p>
-              <p className="text-lg font-semibold">{eligibleCount}</p>
-            </div>
-
-          </div>
-        )}
-
-      </div>
-
     </div>
-  );
+
+  </div>
+);
 }
