@@ -510,7 +510,7 @@ return (
                         className="text-slate-500 cursor-pointer"
                         onClick={() => {
                           setEditingScheme(s);
-                           setFormData(s);
+                          setFormData(s);
                         }}
                       />
 
