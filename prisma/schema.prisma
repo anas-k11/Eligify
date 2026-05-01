@@ -60,14 +60,14 @@ model Scheme {
   description        String
   category           SchemeCategory
 
-  state              String?
+  state              String
   district           String?
 
   benefitType        BenefitType
   benefitAmount      Float?
   maxBenefit         Float?
 
-  applicationLink    String?
+  applicationLink    String
 
   // Eligibility-Requirements
 

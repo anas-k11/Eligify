@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Search, Pencil, Trash2 } from "lucide-react";
-import { fetchSchemes } from "@/services/schemeService";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { fetchUsers } from "@/services/fetchUsers";
@@ -25,6 +24,7 @@ export default function Dashboard() {
 
   const [editingScheme, setEditingScheme] = useState(null);
   const [formData, setFormData] = useState({});
+  const [creating, setCreating] = useState(false);
 
   const verifiedUsers = users.filter(u => u.isVerified).length;
   const completedProfiles = users.filter(u => u.profileCompleted).length;
@@ -43,7 +43,7 @@ export default function Dashboard() {
 
       const getSchemes = async () => {
           try {
-              const data = await fetchSchemes(router);
+              const data = await fetchSchemes();
 
               if (!data || !Array.isArray(data)) {
                   setSchemes([]);
@@ -63,6 +63,48 @@ export default function Dashboard() {
       getSchemes();
 
   }, []);
+
+  const fetchSchemes = async () => {
+    const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+
+    try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            router.replace("/login");
+            return [];
+        }
+
+        const response = await fetch(`${baseURL}/api/admin/schemes`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("UserEmail");
+            router.push("/");
+            return [];
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            return data.schemes || [];
+        }
+
+        toast.error(data.message || "Failed to load schemes.");
+        return [];
+
+    } catch (error) {
+        toast.error("Request failed.");
+        return [];
+    }
+};
 
   useEffect(() => {
       const token = localStorage.getItem("token");
@@ -158,10 +200,89 @@ export default function Dashboard() {
     }
   };
 
+   const handleDelScheme = async (id) => {
+    try {
+
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        router.replace("/login");
+        return;
+      }
+
+      const res = await fetch(`${baseURL}/api/admin/schemes/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+
+        toast.success("Scheme deleted successfully");
+
+        setSchemes(prev =>
+          prev.filter(s => s.id !== id)
+        );
+
+      } else {
+        toast.error(data.message || "Failed to delete scheme");
+      }
+
+    } catch (error) {
+
+      toast.error("Delete request failed");
+
+    }
+  };
+
+  const handleCreateScheme = async (formData) => {
+  try {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.replace("/login");
+      return;
+    }
+
+    const res = await fetch(`${baseURL}/api/admin/schemes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+
+      toast.success("Scheme created successfully");
+
+      setSchemes(prev => [data.scheme, ...prev]);
+
+      setCreating(false);
+
+    } else {
+
+      toast.error(data.message || "Failed to create scheme");
+
+    }
+
+  } catch (error) {
+
+    toast.error("Create request failed");
+
+  }
+};
+
 return (
   <div className="min-h-screen bg-[#f4f8fc]">
 
-    {/* TOPBAR */}
     <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200">
 
       <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -336,7 +457,10 @@ return (
 
             </div>
 
-            <button className="bg-[#163b5b] text-white px-5 py-2 rounded-xl text-sm">
+            <button 
+             className="bg-[#163b5b] text-white px-5 py-2 rounded-xl text-sm"
+             onClick={() => setCreating(true)}
+            >
               Add Scheme
             </button>
 
@@ -386,13 +510,14 @@ return (
                         className="text-slate-500 cursor-pointer"
                         onClick={() => {
                           setEditingScheme(s);
-                          setFormData(s);
+                           setFormData(s);
                         }}
                       />
 
                       <Trash2
                         size={15}
                         className="text-red-500 cursor-pointer"
+                        onClick={() => handleDelScheme(s.id)}
                       />
 
                     </div>
@@ -403,6 +528,17 @@ return (
               ))}
 
           </div>
+
+        </div>
+      )}
+
+      {creating && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+
+          <SchemeForm
+            onCancel={() => setCreating(false)}
+            onSubmit={handleCreateScheme}
+          />
 
         </div>
       )}

@@ -3,6 +3,7 @@ import validateSession from "@/middlewares/validateSession";
 
 export async function GET(req) {
     try {
+
         const session = await validateSession(req);
 
         if (!session.success) {
@@ -18,6 +19,14 @@ export async function GET(req) {
         const schemes = await prisma.scheme.findMany({
             orderBy: {
                 createdAt: "desc"
+            },
+
+            include: {
+                documents: {
+                    select: {
+                     documentId: true
+                    }
+                }
             }
         });
 
@@ -31,6 +40,7 @@ export async function GET(req) {
         );
 
     } catch (error) {
+
         return Response.json(
             {
                 success: false,
@@ -38,6 +48,7 @@ export async function GET(req) {
             },
             { status: 500 }
         );
+
     }
 }
 
@@ -109,7 +120,6 @@ export async function DELETE(req, { params }) {
     }
 }
 
-
 export async function POST(req) {
     try {
 
@@ -131,46 +141,32 @@ export async function POST(req) {
             name,
             description,
             category,
-
             state,
             district,
-
             benefitType,
             benefitAmount,
             maxBenefit,
-
             applicationLink,
-
             minAge,
             maxAge,
             maxIncome,
-
             allowedGender,
             allowedCaste,
-
             residenceType,
             educationRequired,
-
+            maritalStatus,
+            occupation,
+            houseType,
+            disabilityType,
+            landholdingLimit,
             farmerOnly,
             widowOnly,
             disabilityRequired,
-
-            landholdingLimit,
-
             isActive,
 
             documentIds
         } = body;
 
-        if (!name || !category || !benefitType) {
-            return Response.json(
-                {
-                    success: false,
-                    message: "Name, category and benefit type are required."
-                },
-                { status: 400 }
-            );
-        }
 
         const existingScheme = await prisma.scheme.findFirst({
             where: {
@@ -196,32 +192,27 @@ export async function POST(req) {
                 name,
                 description,
                 category,
-
                 state,
                 district,
-
                 benefitType,
                 benefitAmount,
                 maxBenefit,
-
                 applicationLink,
-
                 minAge,
                 maxAge,
                 maxIncome,
-
                 allowedGender,
                 allowedCaste,
-
                 residenceType,
                 educationRequired,
-
+                maritalStatus,
+                occupation,
+                houseType,
+                disabilityType,
+                landholdingLimit,
                 farmerOnly,
                 widowOnly,
                 disabilityRequired,
-
-                landholdingLimit,
-
                 isActive,
 
                 documents: documentIds?.length
