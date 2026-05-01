@@ -170,7 +170,7 @@ export default function Dashboard() {
 
   }, []);
 
-  const handleUpdateScheme = async () => {
+  const handleUpdateScheme = async (formData) => {
     try {
       const token = localStorage.getItem("token");
 
