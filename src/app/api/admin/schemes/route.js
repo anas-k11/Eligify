@@ -52,74 +52,6 @@ export async function GET(req) {
     }
 }
 
-export async function DELETE(req, { params }) {
-    try {
-
-        const session = await validateSession(req);
-
-        if (!session.success) {
-            return Response.json(
-                {
-                    success: false,
-                    message: "Session invalid."
-                },
-                { status: 401 }
-            );
-        }
-
-        const { id } = params;
-
-        const existingScheme = await prisma.scheme.findUnique({
-            where: { id }
-        });
-
-        if (!existingScheme) {
-            return Response.json(
-                {
-                    success: false,
-                    message: "Scheme not found."
-                },
-                { status: 404 }
-            );
-        }
-
-        await prisma.eligibilityResult.deleteMany({
-            where: {
-                schemeId: id
-            }
-        });
-
-        await prisma.schemeDocument.deleteMany({
-            where: {
-                schemeId: id
-            }
-        });
-
-        await prisma.scheme.delete({
-            where: { id }
-        });
-
-        return Response.json(
-            {
-                success: true,
-                message: "Scheme deleted successfully."
-            },
-            { status: 200 }
-        );
-
-    } catch (error) {
-
-        return Response.json(
-            {
-                success: false,
-                message: "Failed to delete scheme."
-            },
-            { status: 500 }
-        );
-
-    }
-}
-
 export async function POST(req) {
     try {
 
@@ -164,9 +96,8 @@ export async function POST(req) {
             disabilityRequired,
             isActive,
 
-            documentIds
+            documents
         } = body;
-
 
         const existingScheme = await prisma.scheme.findFirst({
             where: {
@@ -193,33 +124,51 @@ export async function POST(req) {
                 description,
                 category,
                 state,
-                district,
+                district: district || null,
                 benefitType,
-                benefitAmount,
-                maxBenefit,
+                benefitAmount: benefitAmount
+                    ? parseFloat(benefitAmount)
+                    : null,
+
+                maxBenefit: maxBenefit
+                    ? parseFloat(maxBenefit)
+                    : null,
+
                 applicationLink,
-                minAge,
-                maxAge,
-                maxIncome,
-                allowedGender,
-                allowedCaste,
-                residenceType,
-                educationRequired,
-                maritalStatus,
-                occupation,
-                houseType,
-                disabilityType,
-                landholdingLimit,
+
+                minAge: minAge
+                    ? parseInt(minAge)
+                    : null,
+
+                maxAge: maxAge
+                    ? parseInt(maxAge)
+                    : null,
+
+                maxIncome: maxIncome
+                    ? parseFloat(maxIncome)
+                    : null,
+
+                allowedGender: allowedGender || null,
+                allowedCaste: allowedCaste || null,
+                residenceType: residenceType || null,
+                educationRequired: educationRequired || null,
+
+                landholdingLimit: landholdingLimit
+                    ? parseFloat(landholdingLimit)
+                    : null,
+
                 farmerOnly,
                 widowOnly,
                 disabilityRequired,
                 isActive,
 
-                documents: documentIds?.length
+                documents: documents?.length
                     ? {
-                        create: documentIds.map((documentId) => ({
+                        create: documents.map((doc) => ({
                             document: {
-                                connect: { id: documentId }
+                                connect: {
+                                    id: doc.documentId
+                                }
                             }
                         }))
                     }
@@ -227,7 +176,11 @@ export async function POST(req) {
             },
 
             include: {
-                documents: true
+                documents: {
+                    include: {
+                        document: true
+                    }
+                }
             }
         });
 
@@ -241,8 +194,6 @@ export async function POST(req) {
         );
 
     } catch (error) {
-
-        console.log(error);
 
         return Response.json(
             {

@@ -10,6 +10,8 @@ import SchemeForm from "@/components/form/schemeForm";
 
 export default function Dashboard() {
 
+  const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+
   const [view, setView] = useState("overview");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -274,6 +276,8 @@ export default function Dashboard() {
     }
 
   } catch (error) {
+
+    console.log(error);
 
     toast.error("Create request failed");
 

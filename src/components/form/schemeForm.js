@@ -2,8 +2,55 @@
 
 import { fetchDocuments } from "@/services/fetchDocuments";
 import { useRouter } from "next/navigation";
-import { useState, useEffect, use } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
+
+const Input = ({ value, onChange, className = "", ...props }) => (
+  <input
+    {...props}
+    value={value || ""}
+    onChange={(e) => onChange(e.target.value)}
+    className={`w-full h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
+  />
+);
+
+const Textarea = ({ value, onChange, className = "", ...props }) => (
+  <textarea
+    {...props}
+    value={value || ""}
+    onChange={(e) => onChange(e.target.value)}
+    className={`w-full min-h-36 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none resize-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
+  />
+);
+
+const Select = ({ value, onChange, options, className = "", ...props }) => (
+  <select
+    {...props}
+    value={value || ""}
+    onChange={(e) => onChange(e.target.value)}
+    className={`w-full h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
+  >
+    <option value="">Select</option>
+
+    {options.map((o) => (
+      <option key={o} value={o}>
+        {o
+          .toLowerCase()
+          .replaceAll("_", " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase())}
+      </option>
+    ))}
+  </select>
+);
+
+const Checkbox = ({ checked, onChange }) => (
+  <input
+    type="checkbox"
+    checked={checked}
+    onChange={(e) => onChange(e.target.checked)}
+    className="w-4 h-4 rounded border-slate-300 accent-blue-600"
+  />
+);
 
 export default function SchemeForm({
   initialData = {},
@@ -122,54 +169,6 @@ export default function SchemeForm({
       "HEARING",
       "INTELLECTUAL",
     ];
-
-
-    const Input = ({ value, onChange, className = "", ...props }) => (
-      <input
-        {...props}
-        value={value || ""}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
-      />
-    );
-
-    const Textarea = ({ value, onChange, className = "", ...props }) => (
-      <textarea
-        {...props}
-        value={value || ""}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full min-h-36 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none resize-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
-      />
-    );
-
-    const Select = ({ value, onChange, options, className = "", ...props }) => (
-      <select
-        {...props}
-        value={value || ""}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition ${className}`}
-      >
-        <option value="">Select</option>
-
-        {options.map((o) => (
-          <option key={o} value={o}>
-            {o
-              .toLowerCase()
-              .replaceAll("_", " ")
-              .replace(/\b\w/g, (c) => c.toUpperCase())}
-          </option>
-        ))}
-      </select>
-    );
-
-    const Checkbox = ({ checked, onChange }) => (
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="w-4 h-4 rounded border-slate-300 accent-blue-600"
-      />
-    );
 
   return (
   <div className="bg-white w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl px-6 md:px-10 py-8 shadow-xl">
