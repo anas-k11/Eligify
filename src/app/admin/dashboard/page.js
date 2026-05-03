@@ -335,6 +335,44 @@ export default function Dashboard() {
   }
 };
 
+  const handleDelDoc = async (id) => {
+  try {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.replace("/login");
+      return;
+    }
+
+    const res = await fetch(`${baseURL}/api/admin/documents/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+
+      toast.success("Document deleted successfully");
+
+      setDocuments(prev =>
+        prev.filter(s => s.id !== id)
+      );
+
+    } else {
+      toast.error(data.message || "Failed to delete doc");
+    }
+
+  } catch (error) {
+
+    toast.error("Delete request failed");
+
+  }
+};
+
 return (
   <div className="min-h-screen bg-[#f4f8fc]">
 
@@ -691,6 +729,7 @@ return (
                 <Trash2
                   size={15}
                   className="text-red-500 cursor-pointer"
+                  onClick={() => handleDelDoc(d.id)}
                 />
 
               </div>
