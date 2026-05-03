@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { fetchUsers } from "@/services/fetchUsers";
 import { fetchDocuments } from "@/services/fetchDocuments";
 import SchemeForm from "@/components/form/schemeForm";
+import DocumentForm from "@/components/form/docForm";
 
 export default function Dashboard() {
 
@@ -26,8 +27,13 @@ export default function Dashboard() {
   const [results] = useState([]);
 
   const [editingScheme, setEditingScheme] = useState(null);
+
   const [formData, setFormData] = useState({});
+  const [docData, setDocData] = useState({});
+
+
   const [creating, setCreating] = useState(false);
+  const [creatingDocument, setCreatingDocument] = useState(false);
 
   const verifiedUsers = users.filter(u => u.isVerified).length;
   const completedProfiles = users.filter(u => u.profileCompleted).length;
@@ -273,6 +279,50 @@ export default function Dashboard() {
     } else {
 
       toast.error(data.message || "Failed to create scheme");
+
+    }
+
+  } catch (error) {
+
+    console.log(error);
+
+    toast.error("Create request failed");
+
+  }
+};
+
+  const handleCreateDocument = async (docData) => {
+  try {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.replace("/login");
+      return;
+    }
+
+    const res = await fetch(`${baseURL}/api/admin/documents`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(docData)
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+
+      toast.success("Document created successfully");
+
+      setDocuments(prev => [data.document, ...prev]);
+
+      setCreatingDocument(false);
+
+    } else {
+
+      toast.error(data.message || "Failed to create document");
 
     }
 
@@ -615,7 +665,7 @@ return (
 
             <button 
              className="bg-[#163b5b] text-white px-5 py-2 rounded-xl text-sm"
-             onClick={() => setCreating(true)}
+             onClick={() => setCreatingDocument(true)}
             >
               Add Document
             </button>
@@ -647,6 +697,17 @@ return (
             ))}
 
           </div>
+
+        </div>
+      )}
+
+      {creatingDocument && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+
+          <DocumentForm
+            onCancel={() => setCreatingDocument(false)}
+            onSubmit={handleCreateDocument}
+          />
 
         </div>
       )}
