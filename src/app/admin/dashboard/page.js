@@ -14,6 +14,7 @@ export default function Dashboard() {
 
   const [view, setView] = useState("overview");
   const [search, setSearch] = useState("");
+  const [docSearch, setDocSearch] = useState("");
   const [loading, setLoading] = useState(false);
 
   const [users, setUsers] = useState([]);
@@ -594,13 +595,40 @@ return (
       {view === "documents" && (
         <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
 
-          <h2 className="text-lg font-semibold text-[#183b5b] mb-6">
-            Documents
-          </h2>
+          <div className="flex flex-col md:flex-row md:justify-between gap-3 mb-6">
+
+            <div className="relative w-full md:w-80">
+
+              <Search
+                size={15}
+                className="absolute left-3 top-3 text-slate-400"
+              />
+
+              <input
+                value={docSearch}
+                onChange={(e) => setDocSearch(e.target.value)}
+                placeholder="Search documents..."
+                className="w-full h-11 border rounded-xl pl-9 pr-4 text-sm outline-none"
+              />
+
+            </div>
+
+            <button 
+             className="bg-[#163b5b] text-white px-5 py-2 rounded-xl text-sm"
+             onClick={() => setCreating(true)}
+            >
+              Add Document
+            </button>
+
+          </div>
 
           <div className="space-y-3">
 
-            {documents.map((d) => (
+            {documents
+                .filter((s) =>
+                s.name.toLowerCase().includes(docSearch.toLowerCase())
+              )
+            .map((d) => (
               <div
                 key={d.id}
                 className="flex justify-between items-center border rounded-2xl p-4"
