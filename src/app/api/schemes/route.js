@@ -16,9 +16,13 @@ export async function GET(req) {
         }
 
         const schemes = await prisma.scheme.findMany({
-            orderBy: {
-                createdAt: "desc"
-            }
+        include: {
+            eligibilityResults: {
+            where: {
+                userId: session.user.id, 
+            },
+            },
+        },
         });
 
         return Response.json(

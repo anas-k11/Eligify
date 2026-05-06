@@ -123,11 +123,9 @@ model EligibilityResult {
   schemeId            String   @db.ObjectId
 
   eligibilityScore    Float
-  mlProbability       Float
-  benefitEstimation   Float
-  finalRankScore      Float
-
   isEligible          Boolean
+
+  reason              String 
 
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt

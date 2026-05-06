@@ -257,105 +257,140 @@ const fetchSchemes = async () => {
       ) : (
         <div className="space-y-4">
 
-          {paginatedSchemes.map((scheme) => (
-          <div
-            key={scheme.id}
-            className="bg-white rounded-xl border border-[#e2e8f0] p-4 md:p-5 flex flex-col gap-4 hover:shadow-md transition"
-          >
+        {paginatedSchemes.map((scheme) => {
 
-            <div className="flex flex-wrap items-center gap-2">
+          const eligibility = scheme.eligibilityResults?.[0];
 
-              <span className="text-[11px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded">
-                {scheme.category}
-              </span>
+          return (
+            <div
+              key={scheme.id}
+              className="bg-white rounded-xl border border-[#e2e8f0] p-4 md:p-5 flex flex-col gap-4 hover:shadow-md transition"
+            >
 
-              <span className="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
-                {scheme.state}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
 
-            </div>
-
-            <h2 className="text-sm md:text-base font-semibold text-[#183b5b] leading-snug">
-              {scheme.name}
-            </h2>
-
-            <p className="text-xs md:text-sm text-[#53697d] line-clamp-2">
-              {scheme.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 text-[11px]">
-
-              {scheme.minAge && (
-                <span className="bg-slate-100 px-2 py-1 rounded">
-                  Age {scheme.minAge}+
+                <span className="text-[11px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded">
+                  {scheme.category}
                 </span>
-              )}
 
-              {scheme.maxIncome && (
-                <span className="bg-slate-100 px-2 py-1 rounded">
-                  ≤ ₹{scheme.maxIncome}
+                <span className="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                  {scheme.state}
                 </span>
-              )}
 
-              {scheme.allowedGender && (
-                <span className="bg-slate-100 px-2 py-1 rounded">
-                  {scheme.allowedGender}
-                </span>
-              )}
-
-              {scheme.farmerOnly && (
-                <span className="bg-green-50 text-green-700 px-2 py-1 rounded">
-                  Farmer
-                </span>
-              )}
-
-              {scheme.widowOnly && (
-                <span className="bg-pink-50 text-pink-700 px-2 py-1 rounded">
-                  Widow
-                </span>
-              )}
-
-              {scheme.disabilityRequired && (
-                <span className="bg-purple-50 text-purple-700 px-2 py-1 rounded">
-                  Disability
-                </span>
-              )}
-
-            </div>
-
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-
-              <div>
-                <p className="text-sm font-semibold text-green-600">
-                  {getBenefitText(scheme)}
-                </p>
-                <p className="text-[11px] text-[#64748b]">
-                  {scheme.benefitType}
-                </p>
-              </div>
-
-              <div className="flex gap-2 w-full sm:w-auto">
-
-                <button
-                  onClick={() => router.push(`/schemes/${scheme.id}`)}
-                  className="flex-1 sm:flex-none text-xs px-3 py-2 border rounded-md hover:bg-slate-50"
-                >
-                  Details
-                </button>
-
-                <button
-                  onClick={() => router.push("/register")}
-                  className="flex-1 sm:flex-none text-xs px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-                >
-                  Check Eligibility
-                </button>
+                {eligibility && (
+                  <span
+                    className={`text-[11px] px-2 py-0.5 rounded font-medium
+                    ${
+                      eligibility.isEligible
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-700"
+                    }`}
+                  >
+                    {eligibility.isEligible
+                      ? "Eligible"
+                      : "Not Eligible"}
+                  </span>
+                )}
 
               </div>
 
-            </div>
+              <h2 className="text-sm md:text-base font-semibold text-[#183b5b] leading-snug">
+                {scheme.name}
+              </h2>
 
-          </div>
-          ))}
+              <p className="text-xs md:text-sm text-[#53697d] line-clamp-2">
+                {scheme.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2 text-[11px]">
+
+                {scheme.minAge && (
+                  <span className="bg-slate-100 px-2 py-1 rounded">
+                    Age {scheme.minAge}+
+                  </span>
+                )}
+
+                {scheme.maxIncome && (
+                  <span className="bg-slate-100 px-2 py-1 rounded">
+                    ≤ ₹{scheme.maxIncome}
+                  </span>
+                )}
+
+                {scheme.allowedGender && (
+                  <span className="bg-slate-100 px-2 py-1 rounded">
+                    {scheme.allowedGender}
+                  </span>
+                )}
+
+                {scheme.farmerOnly && (
+                  <span className="bg-green-50 text-green-700 px-2 py-1 rounded">
+                    Farmer
+                  </span>
+                )}
+
+                {scheme.widowOnly && (
+                  <span className="bg-pink-50 text-pink-700 px-2 py-1 rounded">
+                    Widow
+                  </span>
+                )}
+
+                {scheme.disabilityRequired && (
+                  <span className="bg-purple-50 text-purple-700 px-2 py-1 rounded">
+                    Disability
+                  </span>
+                )}
+
+              </div>
+
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+
+                <div>
+                  <p className="text-sm font-semibold text-green-600">
+                    {getBenefitText(scheme)}
+                  </p>
+
+                  <p className="text-[11px] text-[#64748b]">
+                    {scheme.benefitType}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4">
+
+                  {eligibility && (
+                    <div className="text-right">
+
+                      <p
+                        className={`text-lg font-bold
+                        ${
+                          eligibility.isEligible
+                            ? "text-green-600"
+                            : "text-red-500"
+                        }`}
+                      >
+                        {(eligibility.eligibilityScore * 100).toFixed(0)}%
+                      </p>
+
+                      <p className="text-[11px] text-slate-500">
+                        Match Score
+                      </p>
+
+                    </div>
+                  )}
+
+                  <button
+                    onClick={() => router.push(`/schemes/${scheme.id}`)}
+                    className="text-xs px-3 py-2 border rounded-md hover:bg-slate-50"
+                  >
+                    View Details
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+          );
+        })}
 
         </div>
       )}

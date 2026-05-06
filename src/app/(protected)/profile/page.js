@@ -23,10 +23,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { checkProfileCompletion } from "@/services/profileService";
+import { fetchSchemes } from "@/services/schemeService";
 
 export default function Profile(){
 
@@ -61,7 +62,41 @@ const [ profileData, setProfileData] = useState({
 
     isFarmer: null,
     landholding: ""
-})
+});
+
+const formatUser = (user) => ({
+  name: user.name || "",
+  email: user.email || "",
+  password: user.password || "",
+
+  state: user.state || "",
+  district: user.district || "",
+  block: user.block || "",
+  village: user.village || "",
+  residenceType: user.residenceType || "",
+
+  age: user.age || "",
+  gender: user.gender || "",
+  maritalStatus: user.maritalStatus || "",
+
+  income: user.income || "",
+  bplStatus: user.bplStatus ?? null,
+
+  caste: user.caste || "",
+  occupation: user.occupation || "",
+  education: user.education || "",
+
+  disabilityStatus: user.disabilityStatus ?? null,
+  disability: user.disability || "",
+
+  ownHouse: user.ownHouse ?? null,
+  houseType: user.houseType || "",
+
+  isFarmer: user.isFarmer ?? null,
+  landholding: user.landholding || ""
+});
+
+const [originalProfile, setOriginalProfile] = useState({});
 
 const cleanData = {
   name: profileData.name || null,
@@ -101,8 +136,42 @@ const [ isDisabled, setIsDisabled ] = useState(false);
 const [loading, setLoading] = useState(true);
 const [isComplete, setIsComplete] = useState(false);
 const [user, setUser] = useState({name:" ", email:" "});
+const [schemes, setSchemes] = useState([]);
 
 const router = useRouter();
+
+const hasFetched = useRef(false);
+
+useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        router.replace("/");
+        return;
+    }
+
+    const getSchemes = async () => {
+        try {
+            const data = await fetchSchemes(router);
+
+            if (!data || !Array.isArray(data)) {
+                setSchemes([]);
+                return;
+            }
+
+            setSchemes(data);
+
+        } catch (error) {
+            setSchemes([]);
+            toast.error("Failed to load schemes.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    getSchemes();
+
+}, []);
 
 useEffect(()=>{
   const token = localStorage.getItem("token");
@@ -111,8 +180,13 @@ useEffect(()=>{
     return;
   }
     const fetchProfile = async () => {
-    await getProfile();
-    setLoading(false);
+      if( !hasFetched.current){
+        hasFetched.current = true;
+        await getProfile();
+        setLoading(false);
+        await getStatus();
+      }
+
   };
 
   fetchProfile();
@@ -156,37 +230,9 @@ const getProfile = async () => {
   if (data.success) {
       console.log("userr:", data.user);
 
-      setProfileData({
-          name: data.user.name || "",
-          email: data.user.email || "",
-          password: data.user.password,
-
-          state: data.user.state || "",
-          district: data.user.district || "",
-          block: data.user.block || "",
-          village: data.user.village || "",
-          residenceType: data.user.residenceType || "",
-
-          age: data.user.age || "",
-          gender: data.user.gender || "",
-          maritalStatus: data.user.maritalStatus || "",
-
-          income: data.user.income || "",
-          bplStatus: data.user.bplStatus ,
-          caste: data.user.caste || "",
-          occupation: data.user.occupation || "",
-          education: data.user.education || "",
-
-          disabilityStatus: data.user.disabilityStatus || null ,
-          disability: data.user.disability || "",
-
-          ownHouse: data.user.ownHouse || null ,
-          houseType: data.user.houseType || "",
-
-          isFarmer: data.user.isFarmer || null ,
-          landholding: data.user.landholding || ""
-      });
-
+      setProfileData(formatUser(data.user));
+      setOriginalProfile(formatUser(data.user));
+      
   } else {
       toast.error(data.message);
   }
@@ -195,37 +241,36 @@ const getProfile = async () => {
     toast.error("Request failed. Try again.");
   }
   
-}
+};
 
-useEffect(() => {
-    const token = localStorage.getItem("token");
+const isChanged =
+  JSON.stringify(profileData) !== JSON.stringify(originalProfile);
 
-    if (!token) {
-        router.replace("/");
-        return;
-    }
+const getStatus = async () => {
+    try {
+        const token = localStorage.getItem("token");
 
-    const getStatus = async () => {
-        try {
-            const data = await checkProfileCompletion(router);
-
-            if (!data) {
-                setIsComplete(false);
-                return;
-            }
-
-            setIsComplete(data.complete);
-
-        } catch (error) {
-            setIsComplete(false);
-            toast.error("Failed to load status.");
-        } finally {
-            setLoading(false);
+        if (!token) {
+            router.replace("/");
+            return;
         }
-    };
+        const data = await checkProfileCompletion(router);
 
-    getStatus();
-}, [cleanData]);
+        if (!data) {
+            setIsComplete(false);
+            return;
+        }
+
+        setIsComplete(data.complete);
+
+    } catch (error) {
+      console.log(error);
+        setIsComplete(false);
+        toast.error("Failed to load status.");
+    } finally {
+        setLoading(false);
+    }
+};
 
 const handleChange = (e) =>{
     const { name,value } = e.target;
@@ -240,7 +285,7 @@ const handleProfile = async (e) => {
   const token = localStorage.getItem("token");
 
   try{
-    const response = await fetch(`${baseURL}/api//user/update-profile`,{
+    const response = await fetch(`${baseURL}/api/user/update-profile`,{
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -254,10 +299,30 @@ const handleProfile = async (e) => {
     }
 
     const data = await response.json();
+    console.log(data);
 
-    if(data.success){
+    if (data.success) {
       toast.success(data.message);
+
       await getProfile();
+
+      const status = await checkProfileCompletion(router);
+
+      console.log(status);
+
+      if (status.complete) {
+        await fetch("/api/eligibility", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            profile: cleanData,
+            schemes: schemes,
+            userId: data.userId
+          }),
+        });
+      }
       setIsDisabled(false);
     }else{
       toast.error(data.message);
@@ -586,7 +651,7 @@ return (
 
           <Button 
             className="w-30 h-10 bg-blue-600 hover:bg-blue-700 text-white"
-            onClick={handleProfile} disabled={isDisabled}>
+            onClick={handleProfile} disabled={!isChanged || isDisabled}>
             Save Profile
           </Button>
         </CardFooter>

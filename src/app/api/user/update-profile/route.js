@@ -65,7 +65,8 @@ export async function POST(req) {
         return Response.json(
             {
                 success: true,
-                message: "Profile updated."
+                message: "Profile updated.",
+                userId: session.user.id,
             },
             { status: 200 }
         );
