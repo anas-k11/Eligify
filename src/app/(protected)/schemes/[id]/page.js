@@ -1,7 +1,6 @@
 "use client"
 import { useParams, useRouter } from "next/navigation";
-import {  useEffect, useState } from "react";
-import { toast } from "sonner";
+import { useEffect, useState } from "react";
 
 export default function Schemes(){
 
@@ -77,129 +76,352 @@ export default function Schemes(){
     }
     };
 
+    const CompactRow = ({ label, value }) => (
+  <div className="border rounded-lg px-3 py-2 bg-slate-50">
 
-  return (
-    <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
+    <p className="text-[11px] text-slate-500">
+      {label}
+    </p>
 
-      {loading ? (
-        <div className="text-center text-slate-500 mt-20">
-          Loading..
-        </div>
-      ) : (
+    <p className="font-medium text-slate-700 mt-0.5">
+      {value}
+    </p>
 
-      <div className="max-w-4xl mx-auto space-y-6">
+  </div>
+);
 
-        <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
 
-          <div className="flex justify-between items-start mb-3">
-            <h1 className="text-xl font-semibold text-slate-800">
-              {scheme.name}
-            </h1>
+ return (
+  <div className="min-h-screen bg-[#f8fafc] px-4 py-8">
 
-            <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-md">
-              {scheme.category}
-            </span>
-          </div>
+    {loading ? (
 
-          <p className="text-sm text-slate-600 leading-relaxed">
-            {scheme.description}
-          </p>
-        </div>
+      <div className="text-center text-slate-500 mt-20">
+        Loading...
+      </div>
 
-        <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
+    ) : (
 
-          <h2 className="text-sm font-semibold text-slate-800 mb-4">
-            Benefits
-          </h2>
+      <div className="max-w-5xl mx-auto space-y-5">
 
-          <div className="bg-green-50 border border-green-100 rounded-lg px-4 py-3">
+        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
-            {scheme.benefitAmount && (
-              <p className="text-lg font-semibold text-green-700">
-                ₹ {scheme.benefitAmount}
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+
+            <div className="flex-1">
+
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+
+                <span className="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium">
+                  {scheme.category}
+                </span>
+
+                <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px]">
+                  {scheme.state || "Pan India"}
+                </span>
+
+                {scheme.eligibilityResults?.[0] && (
+                  <span
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium
+                    ${
+                      scheme.eligibilityResults[0].isEligible
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-600"
+                    }`}
+                  >
+                    {scheme.eligibilityResults[0].isEligible
+                      ? "Eligible"
+                      : "Not Eligible"}
+                  </span>
+                )}
+
+              </div>
+
+              <h1 className="text-2xl font-semibold text-slate-800 leading-tight">
+                {scheme.name}
+              </h1>
+
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                {scheme.description}
               </p>
+
+            </div>
+
+            {scheme.eligibilityResults?.[0] && (
+              <div className="min-w-27.5 border rounded-xl p-4 bg-slate-50 text-center">
+
+                <p
+                  className={`text-3xl font-bold
+                  ${
+                    scheme.eligibilityResults[0].isEligible
+                      ? "text-green-600"
+                      : "text-red-500"
+                  }`}
+                >
+                   {(scheme.eligibilityResults[0].eligibilityScore * 100).toFixed(0)}%
+                </p>
+
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Match Score
+                </p>
+
+              </div>
             )}
 
-            {scheme.maxBenefit && (
-              <p className="text-sm text-green-700">
-                Up to ₹ {scheme.maxBenefit}
-              </p>
-            )}
-
-            <p className="text-xs text-green-600 mt-1">
-              {scheme.benefitType?.replaceAll("_", " ")}
-            </p>
-
           </div>
+
         </div>
 
-        <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
+        <div className="grid md:grid-cols-2 gap-5">
+
+          {/* BENEFITS */}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+
+            <div className="flex items-center justify-between mb-4">
+
+              <h2 className="text-sm font-semibold text-slate-800">
+                Benefits
+              </h2>
+
+              <span className="text-[11px] px-2 py-1 rounded bg-green-100 text-green-700">
+                {scheme.benefitType?.replaceAll("_", " ")}
+              </span>
+
+            </div>
+
+            <div className="space-y-3">
+
+              {scheme.benefitAmount && (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-500">
+                    Benefit Amount
+                  </span>
+
+                  <span className="font-semibold text-slate-800">
+                    ₹ {scheme.benefitAmount}
+                  </span>
+                </div>
+              )}
+
+              {scheme.maxBenefit && (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-slate-500">
+                    Maximum Benefit
+                  </span>
+
+                  <span className="font-semibold text-slate-800">
+                    ₹ {scheme.maxBenefit}
+                  </span>
+                </div>
+              )}
+
+            </div>
+
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+
+            <h2 className="text-sm font-semibold text-slate-800 mb-4">
+              Applicable Region
+            </h2>
+
+            <div className="space-y-3">
+
+              <div className="flex items-center justify-between text-sm">
+
+                <span className="text-slate-500">
+                  State
+                </span>
+
+                <span className="font-medium text-slate-700">
+                 📍 {scheme.state || "Pan India"}
+                </span>
+
+              </div>
+
+              {scheme.district && (
+                <div className="flex items-center justify-between text-sm">
+
+                  <span className="text-slate-500">
+                    District
+                  </span>
+
+                  <span className="font-medium text-slate-700">
+                    {scheme.district}
+                  </span>
+
+                </div>
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
           <h2 className="text-sm font-semibold text-slate-800 mb-4">
             Eligibility Requirements
           </h2>
 
-          <div className="grid sm:grid-cols-2 gap-3 text-sm text-slate-600">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
 
-            {scheme.minAge && <p>• Minimum Age: {scheme.minAge}</p>}
-            {scheme.maxAge && <p>• Maximum Age: {scheme.maxAge}</p>}
-            {scheme.maxIncome && <p>• Income ≤ ₹ {scheme.maxIncome}</p>}
-            {scheme.allowedGender && <p>• Gender: {scheme.allowedGender}</p>}
-            {scheme.allowedCaste && <p>• Caste: {scheme.allowedCaste}</p>}
-            {scheme.residenceType && <p>• Residence: {scheme.residenceType}</p>}
-            {scheme.educationRequired && <p>• Education: {scheme.educationRequired}</p>}
-            {scheme.farmerOnly && <p>• Only for Farmers</p>}
-            {scheme.widowOnly && <p>• Only for Widows</p>}
-            {scheme.disabilityRequired && <p>• Disability Required</p>}
+            {scheme.minAge && (
+              <CompactRow
+                label="Minimum Age"
+                value={`${scheme.minAge} Years`}
+              />
+            )}
+
+            {scheme.maxAge && (
+              <CompactRow
+                label="Maximum Age"
+                value={`${scheme.maxAge} Years`}
+              />
+            )}
+
+            {scheme.maxIncome && (
+              <CompactRow
+                label="Income Limit"
+                value={`₹ ${scheme.maxIncome}`}
+              />
+            )}
+
+            {scheme.allowedGender && (
+              <CompactRow
+                label="Gender"
+                value={scheme.allowedGender}
+              />
+            )}
+
+            {scheme.allowedCaste && (
+              <CompactRow
+                label="Caste"
+                value={scheme.allowedCaste}
+              />
+            )}
+
+            {scheme.educationRequired && (
+              <CompactRow
+                label="Education"
+                value={scheme.educationRequired}
+              />
+            )}
+
+            {scheme.residenceType && (
+              <CompactRow
+                label="Residence"
+                value={scheme.residenceType}
+              />
+            )}
+
             {scheme.landholdingLimit && (
-              <p>• Landholding ≤ {scheme.landholdingLimit} acres</p>
+              <CompactRow
+                label="Landholding"
+                value={`${scheme.landholdingLimit} Acres`}
+              />
+            )}
+
+            {scheme.farmerOnly && (
+              <CompactRow
+                label="Farmer Only"
+                value="Yes"
+              />
+            )}
+
+            {scheme.widowOnly && (
+              <CompactRow
+                label="Widow Only"
+                value="Yes"
+              />
+            )}
+
+            {scheme.disabilityRequired && (
+              <CompactRow
+                label="Disability Required"
+                value="Yes"
+              />
             )}
 
           </div>
 
         </div>
 
-        {(scheme.state || scheme.district) && (
-          <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
+        {scheme.documents?.length > 0 && (
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
-            <h2 className="text-sm font-semibold text-slate-800 mb-3">
-              Applicable Location
+            <h2 className="text-sm font-semibold text-slate-800 mb-4">
+              Required Documents
             </h2>
 
-            <p className="text-sm text-slate-600">
-              📍 {scheme.district ? scheme.district + ", " : ""}
-              {scheme.state || "All India"}
-            </p>
+            <div className="flex flex-wrap gap-2">
+
+              {scheme.documents?.map((doc, index) => (
+                <div
+                  key={index}
+                  className="px-3 py-2 rounded-lg bg-slate-100 text-sm text-slate-700"
+                >
+                  {doc}
+                </div>
+              ))}
+
+            </div>
 
           </div>
         )}
 
-        {scheme.documents?.length > 0 && (
-          <div className="bg-white/80 backdrop-blur border rounded-2xl p-6 shadow-sm">
+        {scheme.eligibilityResults?.[0]?.reason && (
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
-            <h2 className="text-sm font-semibold text-slate-800 mb-3">
-              Required Documents
-            </h2>
+            <div className="flex items-center justify-between mb-3">
 
-            <ul className="list-disc pl-5 text-sm text-slate-600 space-y-1">
-              {scheme.documents.map((doc, index) => (
-                <li key={index}>{doc}</li>
-              ))}
-            </ul>
+              <h2 className="text-sm font-semibold text-slate-800">
+                Eligibility Result
+              </h2>
+
+              <span
+                className={`text-[11px] px-2 py-1 rounded-md font-medium
+                ${
+                  scheme.eligibilityResults[0].isEligible
+                    ? "bg-green-100 text-green-700"
+                    : "bg-red-100 text-red-600"
+                }`}
+              >
+                {scheme.eligibilityResults[0].isEligible
+                  ? "Eligible"
+                  : "Not Eligible"}
+              </span>
+
+            </div>
+
+            <div className="rounded-lg bg-slate-50 border px-4 py-3">
+
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {scheme.eligibilityResults[0].reason}
+              </p>
+
+            </div>
 
           </div>
         )}
 
         {scheme.applicationLink && (
-          <a href={scheme.applicationLink} target="_blank">
-            <button className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">
-              View / Apply on Official Website
+          <a
+            href={scheme.applicationLink}
+            target="_blank"
+            className="block"
+          >
+            <button className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition">
+              Apply on Official Website
             </button>
           </a>
         )}
 
       </div>
-      )}
-    </div>
-  );
+
+    )}
+
+  </div>
+);
 }   

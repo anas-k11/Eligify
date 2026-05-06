@@ -31,6 +31,11 @@ export async function GET(req,{params}) {
                         document: true,
                     },
                 },
+                eligibilityResults: {
+                    where: {
+                        userId: session.user.id, 
+                    },
+                },
             },
         });
 
