@@ -54,7 +54,25 @@ export default function Dashboard() {
                   return;
               }
 
-              setSchemes(data);
+              if (isComplete) {
+
+                const rankedSchemes = data.sort((a, b) => {
+
+                  const scoreA =
+                    a.eligibilityResults?.[0]?.eligibilityScore || 0;
+
+                  const scoreB =
+                    b.eligibilityResults?.[0]?.eligibilityScore || 0;
+
+                  return scoreB - scoreA;
+
+                });
+
+                setSchemes(rankedSchemes);
+
+              } else {
+                setSchemes(data);
+              }
 
           } catch (error) {
               setSchemes([]);
@@ -210,63 +228,156 @@ export default function Dashboard() {
 
       </div>
 
-      <div>
+ <div>
 
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-sm font-semibold text-slate-700">
-            Recommended Schemes
-          </h3>
+  <div className="flex justify-between items-start mb-4">
 
-          <button
-            onClick={() => router.push("/schemes")}
-            className="text-xs text-blue-600 hover:underline"
-          >
-            View All
-          </button>
+    <div>
+
+      <h3 className="text-sm font-semibold text-slate-700">
+
+        {isComplete
+          ? "Best Matches For You"
+          : "Recommended Schemes"}
+
+      </h3>
+
+      <p className="text-xs text-slate-500 mt-0.5">
+
+        {isComplete
+          ? "Schemes ranked based on your eligibility score"
+          : "Complete your profile to unlock personalized recommendations"}
+
+      </p>
+
+    </div>
+
+    <button
+      onClick={() => router.push("/schemes")}
+      className="text-xs text-blue-600 hover:underline"
+    >
+      View All
+    </button>
+
+  </div>
+
+  {loading ? (
+
+    <div className="grid md:grid-cols-3 gap-4">
+
+      {[1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="bg-white border rounded-xl p-4 animate-pulse"
+        >
+          <div className="h-4 bg-slate-200 rounded mb-2"></div>
+          <div className="h-3 bg-slate-200 rounded mb-3"></div>
+          <div className="h-3 w-1/2 bg-slate-200 rounded"></div>
         </div>
+      ))}
 
-        {loading ? (
-          <div className="grid md:grid-cols-3 gap-4">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white border rounded-xl p-4 animate-pulse">
-                <div className="h-4 bg-slate-200 mb-2"></div>
-                <div className="h-3 bg-slate-200"></div>
+    </div>
+
+  ) : (
+
+    <div className="grid md:grid-cols-3 gap-4 transition-all duration-500">
+
+      {visibleSchemes.map((scheme) => {
+
+        const eligibility = scheme.eligibilityResults?.[0];
+
+        return (
+
+          <div
+            key={scheme.id}
+            className="bg-white border rounded-xl p-4 shadow-sm hover:shadow-md transition"
+          >
+
+            <div className="flex items-start justify-between gap-2 mb-3">
+
+              <div className="flex flex-wrap gap-2">
+
+                <span className="text-[10px] px-2 py-1 rounded bg-blue-50 text-blue-700 font-medium">
+                  {scheme.category}
+                </span>
+
+                {eligibility && (
+                  <span
+                    className={`text-[10px] px-2 py-1 rounded font-medium
+                    ${
+                      eligibility.isEligible
+                        ? "bg-green-100 text-green-700"
+                        : "bg-red-100 text-red-600"
+                    }`}
+                  >
+                    {eligibility.isEligible
+                      ? "Eligible"
+                      : "Not Eligible"}
+                  </span>
+                )}
+
               </div>
-            ))}
+
+              {eligibility && isComplete && (
+                <div className="text-right">
+
+                  <p
+                    className={`text-sm font-bold
+                    ${
+                      eligibility.isEligible
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {(eligibility.eligibilityScore * 100).toFixed(0)}%
+                  </p>
+
+                  <p className="text-[10px] text-slate-400">
+                    Match
+                  </p>
+
+                </div>
+              )}
+
+            </div>
+
+            <h4 className="text-sm font-semibold text-slate-800 mb-2 line-clamp-1">
+              {scheme.name}
+            </h4>
+
+            <p className="text-xs text-slate-600 mb-3 line-clamp-2 leading-relaxed">
+              {scheme.description}
+            </p>
+
+            <div className="flex items-center justify-between mb-3">
+
+              <p className="text-sm text-green-700 font-semibold">
+                ₹ {scheme.benefitAmount || "Benefit"}
+              </p>
+
+              <span className="text-[10px] text-slate-500">
+                {scheme.benefitType}
+              </span>
+
+            </div>
+
+            <button
+              onClick={() => router.push(`/schemes/${scheme.id}`)}
+              className="text-xs text-blue-600 hover:underline"
+            >
+              View Details
+            </button>
+
           </div>
-        ) : (
-          <div className="grid md:grid-cols-3 gap-4 transition-all duration-500">
 
-            {visibleSchemes.map((scheme) => (
-              <div
-                key={scheme.id}
-                className="bg-white border rounded-xl p-4 shadow-sm hover:shadow-md transition"
-              >
-                <h4 className="text-sm font-semibold text-slate-800 mb-2">
-                  {scheme.name}
-                </h4>
+        );
+      })}
 
-                <p className="text-xs text-slate-600 mb-2 line-clamp-2">
-                  {scheme.description}
-                </p>
+    </div>
 
-                <p className="text-sm text-green-700 font-medium">
-                  ₹ {scheme.benefitAmount || "Benefit"}
-                </p>
+  )}
 
-                <button
-                  onClick={() => router.push(`/schemes/${scheme.id}`)}
-                  className="mt-2 text-xs text-blue-600 hover:underline"
-                >
-                  View Details
-                </button>
-              </div>
-            ))}
-
-          </div>
-        )}
-
-      </div>
+</div>
 
     </div>
   </div>

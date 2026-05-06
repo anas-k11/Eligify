@@ -39,7 +39,7 @@ export async function POST(req) {
           "schemeId": "string",
           "isEligible": boolean,
           "eligibilityScore": number,
-          "reason": "short reason explaining key factors"
+          "reason": "reason": "Write a short user-facing explanation in second person perspective using 'You' or 'Your'. Explain clearly why the user is eligible or not eligible based on their profile and scheme requirements. Keep it natural, concise, and human-friendly."
         }
       ]
       `;
