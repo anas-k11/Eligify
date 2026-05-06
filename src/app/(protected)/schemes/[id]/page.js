@@ -77,18 +77,36 @@ export default function Schemes(){
     };
 
     const CompactRow = ({ label, value }) => (
-  <div className="border rounded-lg px-3 py-2 bg-slate-50">
+      <div className="border rounded-lg px-3 py-2 bg-slate-50">
 
-    <p className="text-[11px] text-slate-500">
-      {label}
-    </p>
+        <p className="text-[11px] text-slate-500">
+          {label}
+        </p>
 
-    <p className="font-medium text-slate-700 mt-0.5">
-      {value}
-    </p>
+        <p className="font-medium text-slate-700 mt-0.5">
+          {value}
+        </p>
 
-  </div>
-);
+      </div>
+    );
+
+    const getBenefitText = (scheme) => {
+
+      switch (scheme.benefitType) {
+        case "CASH_TRANSFER":
+          return "Financial Assistance";
+        case "SUBSIDY":
+          return "Subsidy Available";
+        case "SCHOLARSHIP":
+          return "Scholarship Support";
+        case "PENSION":
+          return "Monthly Pension";
+        case "LOAN_SUBSIDY":
+          return "Loan Subsidy";
+        default:
+          return "Benefit Available";
+      }
+    };
 
 
  return (
@@ -174,7 +192,6 @@ export default function Schemes(){
 
         <div className="grid md:grid-cols-2 gap-5">
 
-          {/* BENEFITS */}
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
             <div className="flex items-center justify-between mb-4">
@@ -183,9 +200,17 @@ export default function Schemes(){
                 Benefits
               </h2>
 
+              <div>
+
               <span className="text-[11px] px-2 py-1 rounded bg-green-100 text-green-700">
                 {scheme.benefitType?.replaceAll("_", " ")}
               </span>
+
+              <span className="text-[11px] ml-1 px-2 py-1 rounded bg-green-100 text-green-700">
+                {getBenefitText(scheme)}
+              </span>
+
+              </div>
 
             </div>
 
