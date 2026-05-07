@@ -112,13 +112,17 @@ export default function Schemes(){
  return (
   <div className="min-h-screen bg-[#f8fafc] px-4 py-8">
 
-    {loading ? (
+      {loading ? (
 
-      <div className="text-center text-slate-500 mt-20">
-        Loading...
-      </div>
+        <div className="min-h-[60vh] flex items-center justify-center">
 
-    ) : (
+          <p className="text-slate-500 text-sm">
+            Loading...
+          </p>
+
+        </div>
+
+      ) : (
 
       <div className="max-w-5xl mx-auto space-y-5">
 
