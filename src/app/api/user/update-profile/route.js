@@ -3,75 +3,165 @@ import validateSession from "@/middlewares/validateSession";
 
 export async function POST(req) {
     try {
+
         const body = await req.json();
+
         const session = await validateSession(req);
 
-        if(!session){
-            return Response.json({ message: session.message, success: false }, { status: session.status });
+        if (!session.success) {
+            return Response.json(
+                {
+                    success: false,
+                    message: session.message
+                },
+                { status: 401 }
+            );
         }
 
         const {
             name,
             email,
             password,
+
             state,
             district,
             block,
             village,
             residenceType,
+
             age,
             gender,
             maritalStatus,
+
             income,
             bplStatus,
             caste,
             occupation,
             education,
+
             disabilityStatus,
             disability,
+
             ownHouse,
             houseType,
+
             isFarmer,
             landholding
+
         } = body;
 
-        await prisma.user.update({
-            where: { email },
+        const baseFields = [
+            state,
+            district,
+            block,
+            village,
+            residenceType,
+
+            age,
+            gender,
+            maritalStatus,
+
+            income,
+            bplStatus,
+            caste,
+            occupation,
+            education,
+
+            disabilityStatus,
+            ownHouse,
+            isFarmer
+        ];
+
+        const baseValid = baseFields.every(
+            (field) =>
+                field !== null &&
+                field !== undefined &&
+                field !== ""
+        );
+
+        const disabilityValid =
+            disabilityStatus === false ||
+            (
+                disabilityStatus === true &&
+                disability &&
+                disability !== ""
+            );
+
+        const houseValid =
+            ownHouse === false ||
+            (
+                ownHouse === true &&
+                houseType &&
+                houseType !== ""
+            );
+
+        const farmerValid =
+            isFarmer === false ||
+            (
+                isFarmer === true &&
+                landholding !== null &&
+                landholding !== undefined &&
+                landholding !== ""
+            );
+
+        const profileCompleted =
+            baseValid &&
+            disabilityValid &&
+            houseValid &&
+            farmerValid;
+
+        const updatedUser = await prisma.user.update({
+
+            where: {
+                id: session.user.id
+            },
+
             data: {
                 name,
+                email,
                 password,
+
                 state,
                 district,
                 block,
                 village,
                 residenceType,
+
                 age,
                 gender,
                 maritalStatus,
+
                 income,
                 bplStatus,
                 caste,
                 occupation,
                 education,
+
                 disabilityStatus,
                 disability,
+
                 ownHouse,
                 houseType,
+
                 isFarmer,
-                landholding
+                landholding,
+
+                profileCompleted
             }
+
         });
 
         return Response.json(
             {
                 success: true,
-                message: "Profile updated.",
+                message: "Profile updated successfully.",
                 userId: session.user.id,
             },
             { status: 200 }
         );
 
     } catch (error) {
+
         console.error("Error updating profile:", error);
 
         return Response.json(
@@ -81,5 +171,6 @@ export async function POST(req) {
             },
             { status: 500 }
         );
+
     }
 }
