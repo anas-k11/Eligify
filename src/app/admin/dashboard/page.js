@@ -31,6 +31,7 @@ export default function Dashboard() {
   const [formData, setFormData] = useState({});
   const [docData, setDocData] = useState({});
 
+  const [expandedUser, setExpandedUser] = useState(null);
 
   const [creating, setCreating] = useState(false);
   const [creatingDocument, setCreatingDocument] = useState(false);
@@ -373,6 +374,39 @@ export default function Dashboard() {
   }
 };
 
+const handleDeleteUser = async (id) => {
+  try {
+        
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.replace("/login");
+      return;
+    }
+
+    const response = await fetch(`${baseURL}/api/admin/users/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+      toast.success("User deleted successfully");
+
+      setUsers((prev) =>
+        prev.filter((u) => u.id !== id)
+      );
+    }
+
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 return (
   <div className="min-h-screen bg-[#f4f8fc]">
 
@@ -389,6 +423,8 @@ return (
             Manage schemes, users and analytics
           </p>
         </div>
+
+      <div className="flex items-center justify-between gap-4">
 
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
 
@@ -414,6 +450,30 @@ return (
           ))}
 
         </div>
+
+      <button
+          onClick={() => {
+            localStorage.removeItem("token");
+            router.replace("/");
+          }}
+          className="group relative overflow-hidden px-4 py-2 rounded-xl bg-[#163b5b] text-white text-sm font-medium shadow-sm hover:shadow-md transition"
+        >
+
+          <div className="absolute inset-0 bg-linear-to-r from-red-500 to-orange-400 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+
+          <span className="relative flex items-center gap-2">
+
+            <span className="text-base leading-none">
+              ↗
+            </span>
+
+            Logout
+
+          </span>
+
+        </button>
+
+      </div>
 
       </div>
 
@@ -636,50 +696,223 @@ return (
         </div>
       )}
 
-      {view === "users" && (
+     {view === "users" && (
         <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
 
-          <h2 className="text-lg font-semibold text-[#183b5b] mb-6">
-            Users
-          </h2>
+          <div className="flex items-center justify-between mb-6">
 
-          <div className="space-y-3">
+            <div>
+              <h2 className="text-lg font-semibold text-[#183b5b]">
+                Users
+              </h2>
 
-            {users.map((u) => (
-              <div
-                key={u.id}
-                className="flex flex-col md:flex-row md:items-center justify-between gap-3 border rounded-2xl p-4"
-              >
+              <p className="text-sm text-slate-500 mt-1">
+                Manage registered platform users
+              </p>
+            </div>
 
-                <div>
-                  <p className="font-medium text-[#183b5b]">
-                    {u.email}
-                  </p>
+            <div className="text-sm text-slate-500">
+              Total Users : {users.length}
+            </div>
 
-                  <p className="text-xs text-slate-500 mt-1">
-                    {u.role} • {u.isVerified ? "Verified" : "Unverified"}
-                  </p>
-                </div>
+          </div>
 
-                <span
-                  className={`text-xs px-3 py-1 rounded-full w-fit
-                  ${
-                    u.profileCompleted
-                      ? "bg-green-50 text-green-600"
-                      : "bg-orange-50 text-orange-600"
-                  }`}
+          <div className="space-y-4">
+
+            {users.map((u) => {
+              const expanded = expandedUser === u.id;
+
+              return (
+                <div
+                  key={u.id}
+                  className="border border-slate-200 rounded-3xl overflow-hidden bg-white transition hover:shadow-md"
                 >
-                  {u.profileCompleted ? "Profile Complete" : "Incomplete"}
-                </span>
 
-              </div>
-            ))}
+                  <div className="w-full p-5 text-left">
+
+                    <div className="flex  lg:flex-row lg:items-center justify-between gap-4">
+
+                      <div className="flex items-start gap-4">
+
+                        <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-semibold text-lg">
+                          {u.name?.charAt(0) || "U"}
+                        </div>
+
+                        <div>
+
+                          <div className="flex items-center gap-2 flex-wrap">
+
+                            <p className="font-medium text-[#183b5b]">
+                              {u.name || "Unnamed User"}
+                            </p>
+
+                            <span
+                              className={`text-[11px] px-2 py-1 rounded-full
+                              ${
+                                u.isVerified
+                                  ? "bg-green-50 text-green-600"
+                                  : "bg-red-50 text-red-500"
+                              }`}
+                            >
+                              {u.isVerified
+                                ? "Verified"
+                                : "Unverified"}
+                            </span>
+
+                          </div>
+
+                          <p className="text-sm text-slate-500 mt-1">
+                            {u.email}
+                          </p>
+
+                          <div className="flex items-center gap-2 mt-2 flex-wrap">
+
+                            <span className="text-[11px] px-2 py-1 rounded-full bg-slate-100 text-slate-600">
+                              {u.role}
+                            </span>
+
+                            <span
+                              className={`text-[11px] px-2 py-1 rounded-full
+                              ${
+                                u.profileCompleted
+                                  ? "bg-green-50 text-green-600"
+                                  : "bg-orange-50 text-orange-600"
+                              }`}
+                            >
+                              {u.profileCompleted
+                                ? "Profile Complete"
+                                : "Incomplete"}
+                            </span>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                      <div className="flex items-center gap-4">
+
+                        <Trash2
+                          size={15}
+                          className="text-red-500 cursor-pointer"
+                          onClick={() => handleDeleteUser(u.id)}
+                        />
+
+                        <button
+                          className={`transition-transform duration-300 text-slate-400
+                          ${
+                            expanded ? "rotate-180" : ""
+                          }`}
+                          onClick={() =>
+                            setExpandedUser(expanded ? null : u.id)
+                          }
+                        >
+                          ▼
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div
+                    className={`grid transition-all duration-300
+                    ${
+                      expanded
+                        ? "grid-rows-[1fr]"
+                        : "grid-rows-[0fr]"
+                    }`}
+                  >
+
+                    <div className="overflow-hidden">
+
+                      <div className="border-t border-slate-200 px-5 py-5 bg-slate-50/50">
+
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              User ID
+                            </p>
+
+                            <p className="text-sm font-medium break-all text-[#183b5b]">
+                              {u.id}
+                            </p>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              Account Role
+                            </p>
+
+                            <p className="text-sm font-medium text-[#183b5b]">
+                              {u.role}
+                            </p>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              Verification
+                            </p>
+
+                            <p className="text-sm font-medium text-[#183b5b]">
+                              {u.isVerified
+                                ? "Verified"
+                                : "Not Verified"}
+                            </p>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              Profile Status
+                            </p>
+
+                            <p className="text-sm font-medium text-[#183b5b]">
+                              {u.profileCompleted
+                                ? "Completed"
+                                : "Incomplete"}
+                            </p>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              Joined
+                            </p>
+
+                            <p className="text-sm font-medium text-[#183b5b]">
+                              {new Date(
+                                u.createdAt
+                              ).toLocaleDateString()}
+                            </p>
+                          </div>
+
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4">
+                            <p className="text-xs text-slate-500 mb-1">
+                              Email
+                            </p>
+
+                            <p className="text-sm font-medium break-all text-[#183b5b]">
+                              {u.email}
+                            </p>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+              );
+            })}
 
           </div>
 
         </div>
       )}
-
       {view === "documents" && (
         <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
 

@@ -110,7 +110,7 @@ export async function POST(req) {
             houseValid &&
             farmerValid;
 
-        const updatedUser = await prisma.user.update({
+        await prisma.user.update({
 
             where: {
                 id: session.user.id

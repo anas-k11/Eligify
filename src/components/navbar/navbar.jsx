@@ -16,15 +16,24 @@ export default function Navbar({ showSearch = true }) {
 
         <div className="px-4 md:px-12 py-3.5 flex items-center justify-between">
 
-          <div
-            onClick={() => router.push("/")}
-            className="cursor-pointer"
-          >
-            <h1 className="text-2xl font-bold">
-              <span className="text-[#163b63]">Yojana</span>
-              <span className="text-yellow-300">Setu</span>
-            </h1>
-          </div>
+        <div
+          onClick={() => router.push("/")}
+          className="cursor-pointer flex items-center select-none"
+        >
+
+          <h1 className="text-[26px] md:text-[30px] font-semibold tracking-[-0.8px] leading-none">
+
+            <span className="text-[#163b63]">
+              Yojana
+            </span>
+
+            <span className="text-[#3b82f6] font-bold">
+              Setu
+            </span>
+
+          </h1>
+
+        </div>
 
           {showSearch && (
             <div className="hidden md:flex flex-1 justify-center">

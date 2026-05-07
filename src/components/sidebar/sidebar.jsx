@@ -39,17 +39,33 @@ export default function Sidebar() {
 
         <div className="flex items-center justify-between px-4 py-3 text-white">
 
-      <h1 className="text-xl font-bold">
-        <span className="text-white">Yojana</span>
-        <span className="text-yellow-300">Setu</span>
-      </h1>
+          <div
+            onClick={() => router.push("/dashboard")}
+            className="cursor-pointer select-none"
+          >
 
-      <button
-        onClick={() => setOpen(true)}
-        className="p-2 rounded-lg hover:bg-white/10 active:scale-95 transition"
-      >
-        <span className="text-xl">☰</span>
-      </button>
+            <h1 className="text-[26px] font-semibold tracking-[-0.8px] leading-none">
+
+              <span className="text-white/95">
+                Yojana
+              </span>
+
+              <span className="text-cyan-200 font-bold">
+                Setu
+              </span>
+
+            </h1>
+
+          </div>
+
+          <button
+            onClick={() => setOpen(true)}
+            className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 transition backdrop-blur-sm border border-white/10"
+          >
+            <span className="text-xl leading-none">
+              ☰
+            </span>
+          </button>
 
         </div>
 
@@ -69,17 +85,26 @@ export default function Sidebar() {
         md:translate-x-0 md:flex`}
       >
 
-        <div className="mb-6">
-        <h1 className="text-lg font-bold">
-          <span className="text-slate-900">Yojana</span>
-          <span className="text-indigo-600">Setu</span>
-        </h1>
-          <p className="text-xs text-slate-400">
-            Government Services
-          </p>
-        </div>
+      <div className="mb-6 select-none">
 
-        {/* USER */}
+        <h1 className="text-[28px] font-semibold tracking-[-0.8px] leading-none">
+
+          <span className="text-[#0f172a]">
+            Yojana
+          </span>
+
+          <span className="text-[#2563eb] font-bold">
+            Setu
+          </span>
+
+        </h1>
+
+        <p className="text-xs text-slate-400 mt-1 tracking-wide">
+          Government Services
+        </p>
+
+      </div>
+
         <div className="mb-6 bg-slate-50 border rounded-xl p-3">
           <p className="text-sm font-medium text-slate-800">
             {user.name || "User"}
@@ -93,7 +118,6 @@ export default function Sidebar() {
           Navigation
         </p>
 
-      {/* NAVBAR ITEMS */}
         <div className="space-y-1 text-sm">
 
           {navItems.map((item) => {
