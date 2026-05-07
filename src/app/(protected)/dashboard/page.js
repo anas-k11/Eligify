@@ -23,7 +23,14 @@ export default function Dashboard() {
     return () => clearInterval(interval);
   }, [schemes]);
 
-  const visibleSchemes = schemes.slice(
+  const displaySchemes = isComplete
+  ? schemes.filter(
+      (scheme) =>
+        scheme.eligibilityResults?.[0]?.isEligible
+    )
+  : schemes;
+
+  const visibleSchemes = displaySchemes.slice(
     currentIndex,
     currentIndex + 3
   );
@@ -31,7 +38,7 @@ export default function Dashboard() {
   // edge 
   if (visibleSchemes.length < 3) {
     visibleSchemes.push(
-      ...schemes.slice(0, 3 - visibleSchemes.length)
+      ...displaySchemes.slice(0, 3 - visibleSchemes.length)
     );
   }
 
@@ -116,6 +123,17 @@ export default function Dashboard() {
       getStatus();
   }, []);
 
+  const eligibilityCount = schemes.filter(s => {
+    const eligibility = s.eligibilityResults[0];
+    return eligibility?.isEligible === true;
+  }).length;
+
+  const avgScore =
+    schemes.reduce((acc, s) => {
+      const e = s.eligibilityResults?.[0];
+      return acc + (e?.eligibilityScore || 0);
+    }, 0) / schemes.length;
+
  return (
   <div className="min-h-screen flex bg-linear-to-br from-slate-100 via-blue-50 to-slate-100">
 
@@ -130,12 +148,21 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="bg-blue-600 text-white rounded-xl p-5 mb-6 shadow-sm">
+       <div className="bg-blue-600 text-white rounded-xl p-5 mb-6 shadow-sm">
         <h2 className="text-lg font-semibold">
-          You may be eligible for 12 schemes
+          {isComplete
+            ? eligibilityCount > 0
+              ? `Great! You qualify for ${eligibilityCount} schemes 🎯`
+              : "No matching schemes found yet"
+            : "Complete your profile to unlock schemes"}
         </h2>
+
         <p className="text-sm text-blue-100 mt-1">
-          Complete your profile to get more accurate recommendations
+          {isComplete
+            ? eligibilityCount > 0
+              ? "Explore schemes tailored to your profile"
+              : "Try updating your profile for better matches"
+            : "Add missing details to get accurate eligibility results"}
         </p>
       </div>
 
@@ -143,22 +170,22 @@ export default function Dashboard() {
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
           <p className="text-xs text-slate-500">Eligible Schemes</p>
-          <h2 className="text-2xl font-semibold text-blue-600 mt-1">
-            12
+          <h2 className="text-2xl font-semibold text-green-600 mt-1">
+            {eligibilityCount}
           </h2>
         </div>
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
           <p className="text-xs text-slate-500">Total Schemes</p>
-          <h2 className="text-2xl font-semibold text-slate-800 mt-1">
+          <h2 className="text-2xl font-semibold text-red-500 mt-1">
             {schemes.length}
           </h2>
         </div>
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
-          <p className="text-xs text-slate-500">Profile Status</p>
-          <h2 className="text-2xl font-semibold text-yellow-600 mt-1">
-            {isComplete? "Complete" : "Incomplete"}
+          <p className="text-xs text-slate-500">Avg Match Score</p>
+          <h2 className="text-2xl font-semibold text-blue-600 mt-1">
+            {(avgScore * 100).toFixed(0)}%
           </h2>
         </div>
 
