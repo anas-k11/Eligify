@@ -299,7 +299,6 @@ const handleProfile = async (e) => {
     }
 
     const data = await response.json();
-    console.log(data);
 
     if (data.success) {
       toast.success(data.message);
@@ -307,8 +306,6 @@ const handleProfile = async (e) => {
       await getProfile();
 
       const status = await checkProfileCompletion(router);
-
-      console.log(status);
 
       if (status.complete) {
         await fetch("/api/eligibility", {
