@@ -333,9 +333,7 @@ const handleProfile = async (e) => {
           localStorage.removeItem("matchingLoading");
 
         }
-
-        }
-
+      }
         setIsDisabled(false);
 
       } else {
