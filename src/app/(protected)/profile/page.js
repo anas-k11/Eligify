@@ -140,6 +140,8 @@ const [schemes, setSchemes] = useState([]);
 
 const router = useRouter();
 
+localStorage.removeItem("matchingLoading");
+
 const hasFetched = useRef(false);
 
 useEffect(() => {
@@ -301,6 +303,7 @@ const handleProfile = async (e) => {
     const data = await response.json();
 
     if (data.success) {
+
       toast.success(data.message);
 
       await getProfile();
@@ -308,22 +311,38 @@ const handleProfile = async (e) => {
       const status = await checkProfileCompletion(router);
 
       if (status.complete) {
-        await fetch("/api/eligibility", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            profile: cleanData,
-            schemes: schemes,
-            userId: data.userId
-          }),
-        });
+
+        localStorage.setItem("matchingLoading", "true");
+
+        try {
+
+          await fetch("/api/eligibility", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              profile: cleanData,
+              schemes: schemes,
+              userId: data.userId
+            }),
+          });
+
+        } finally {
+
+          localStorage.removeItem("matchingLoading");
+
+        }
+
+        }
+
+        setIsDisabled(false);
+
+      } else {
+
+        toast.error(data.message);
+
       }
-      setIsDisabled(false);
-    }else{
-      toast.error(data.message);
-    }
 
   }catch{
     toast.error("Request failed. Try again.");
@@ -656,6 +675,7 @@ return (
       </Card>
 
     </div>
+
   </div>
 );
 }
