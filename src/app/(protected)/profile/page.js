@@ -337,9 +337,7 @@ const handleProfile = async (e) => {
         setIsDisabled(false);
 
       } else {
-
         toast.error(data.message);
-
       }
 
   }catch{
