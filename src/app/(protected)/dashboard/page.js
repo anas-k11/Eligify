@@ -11,6 +11,39 @@ export default function Dashboard() {
   const [isComplete, setIsComplete] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+
+  useEffect(() => {
+
+    const getUser = async () => {
+
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(
+            `${baseURL}/api/auth/me`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        if (data.success) {
+
+            if (data.user.role !== "USER") {
+                router.replace("/");
+            }
+
+        }
+
+    };
+
+    getUser();
+
+}, []);
+
   useEffect(() => {
   if (!schemes.length) return;
 

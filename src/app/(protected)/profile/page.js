@@ -33,6 +33,37 @@ export default function Profile(){
 
 const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 
+useEffect(() => {
+
+    const getUser = async () => {
+
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(
+            `${baseURL}/api/auth/me`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        if (data.success) {
+
+            if (data.user.role !== "USER") {
+                router.replace("/");
+            }
+
+        }
+
+    };
+
+    getUser();
+
+}, []);
+
 const [ profileData, setProfileData] = useState({
     name: "",               
     email: "",              
@@ -135,12 +166,10 @@ const cleanData = {
 const [ isDisabled, setIsDisabled ] = useState(false);
 const [loading, setLoading] = useState(true);
 const [isComplete, setIsComplete] = useState(false);
-const [user, setUser] = useState({name:" ", email:" "});
 const [schemes, setSchemes] = useState([]);
+const [user, setUser] = useState({name:" ", email:" "});
 
 const router = useRouter();
-
-localStorage.removeItem("matchingLoading");
 
 const hasFetched = useRef(false);
 

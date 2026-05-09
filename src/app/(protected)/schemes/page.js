@@ -20,6 +20,37 @@ export default function Schemes(){
 
   const router = useRouter();
 
+  useEffect(() => {
+
+    const getUser = async () => {
+
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(
+            `${baseURL}/api/auth/me`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await res.json();
+
+        if (data.success) {
+
+            if (data.user.role !== "USER") {
+                router.replace("/");
+            }
+
+        }
+
+    };
+
+    getUser();
+
+}, []);
+
   const states = [
     "Punjab","Haryana","Delhi","Uttar Pradesh","Rajasthan","Maharashtra",
     "Gujarat","Bihar","West Bengal","Madhya Pradesh","Tamil Nadu","Kerala",
