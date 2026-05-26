@@ -57,7 +57,7 @@ export default function LandingPage() {
     },
     {
       q: "How accurate are the eligibility results?",
-      a: "Eligibility is calculated using structured rules and enhanced with machine learning predictions, giving you highly reliable results.",
+      a: "Eligibility is calculated using structured rules and enhanced with intelligent eligibility scoring, giving you highly reliable results.",
     },
     {
       q: "Can I apply for schemes directly from here?",
@@ -89,8 +89,8 @@ export default function LandingPage() {
           </h1>
 
           <p className="text-white/90 mb-6 text-base md:text-lg leading-relaxed">
-            Get personalized eligibility, benefit estimation, and AI-powered ranking
-            for central and state government schemes.
+            Check your eligibility, discover relevant government schemes,
+            and get intelligently ranked recommendations based on your profile.
           </p>
 
           <div className="flex justify-center gap-3 md:gap-4 flex-wrap">
@@ -132,9 +132,9 @@ export default function LandingPage() {
             </p>
 
             <p className="text-[#53697d] text-sm leading-relaxed mb-6">
-              Using rule-based filtering combined with machine learning, it evaluates
-              eligibility, estimates benefits, and ranks schemes by real usefulness —
-              helping you make faster, smarter decisions.
+              Using a rule-based eligibility engine enhanced with intelligent scoring,
+              SchemeSetu helps users discover relevant schemes and ranks them based on
+              profile compatibility and usefulness.
             </p>
 
             <div className="flex flex-wrap gap-5 text-sm text-[#163b63] font-medium">
@@ -149,7 +149,7 @@ export default function LandingPage() {
 
             {[
               { label: "Schemes Covered", value: "100+" },
-              { label: "Accuracy", value: "95%" },
+              { label: "Eligibility Engine", value: "AI Assisted" },
               { label: "States", value: "All" },
               { label: "Cost", value: "Free" },
             ].map((item, i) => (
@@ -185,22 +185,23 @@ export default function LandingPage() {
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
 
             {[
-              {
-                title: "Eligibility Score",
-                desc: "See exactly how well you match each scheme’s criteria.",
-                icon: Gauge,
-              },
-              {
-                title: "AI Ranking",
-                desc: "Schemes are ranked by benefit, fit, and approval likelihood.",
-                icon: Sparkles,
-              },
-              {
-                title: "Benefit Estimation",
-                desc: "Understand the real financial value before applying.",
-                icon: IndianRupee,
-              },
-            ].map((item, i) => {
+                {
+                  title: "Eligibility Score",
+                  desc: "See how well your profile matches each scheme instantly.",
+                  icon: Gauge,
+                },
+                {
+                  title: "Smart Ranking",
+                  desc: "Schemes are ranked based on relevance and eligibility strength.",
+                  icon: Sparkles,
+                },
+                {
+                  title: "Document Guidance",
+                  desc: "Know which documents are required before applying.",
+                  icon: FileText,
+                },
+
+              ].map((item, i) => {
               const Icon = item.icon;
 
               return (
@@ -229,7 +230,7 @@ export default function LandingPage() {
       </div>
 
       <div className="bg-blue-100 text-blue-800 text-center py-3 text-sm font-medium">
-        AI-powered • State-specific • 100% Free • No middlemen
+        Eligibility-based • Intelligent Ranking • 100% Free • No middlemen
       </div>
 
       <div className="bg-[#f4f8fc] py-20 px-6 md:px-12">
@@ -288,27 +289,28 @@ export default function LandingPage() {
             <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-white -translate-x-1/2"></div>
 
             {[
-              {
-                title: "Enter your details",
-                desc: "Provide basic information like age, income, occupation, and location so the system understands your profile accurately.",
-                icon: "🧑‍💼",
-              },
-              {
-                title: "Eligibility checked",
-                desc: "Your data is instantly matched against multiple government scheme rules using structured filtering logic.",
-                icon: "✔️",
-              },
-              {
-                title: "AI predicts approval",
-                desc: "Machine learning models estimate your approval probability based on historical patterns and eligibility strength.",
-                icon: "🤖",
-              },
-              {
-                title: "Get ranked schemes",
-                desc: "Schemes are ranked by benefit value, eligibility score, and approval likelihood so you see the best first.",
-                icon: "📊",
-              },
-            ].map((step, i) => (
+                {
+                  title: "Enter your details",
+                  desc: "Provide information like age, income, occupation, and category so the system understands your profile.",
+                  icon: "🧑‍💼",
+                },
+                {
+                  title: "Eligibility is checked",
+                  desc: "Your profile is matched against government scheme criteria using a structured rule engine.",
+                  icon: "✔️",
+                },
+                {
+                  title: "Get eligibility scores",
+                  desc: "Each scheme receives a compatibility score based on how well you meet its requirements.",
+                  icon: "📈",
+                },
+                {
+                  title: "Discover ranked schemes",
+                  desc: "Relevant schemes are intelligently ranked so you can easily find the best options.",
+                  icon: "🏆",
+                },
+
+              ].map((step, i) => (
 
               <div key={i}>
 
@@ -374,37 +376,38 @@ export default function LandingPage() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-10">
 
           {[
-            {
-              title: "Smart Rule Engine",
-              desc: "Evaluates eligibility instantly using structured government criteria.",
-              icon: Cpu,
-            },
-            {
-              title: "AI Predictions",
-              desc: "Estimates approval chances using machine learning models.",
-              icon: Brain,
-            },
-            {
-              title: "Location Filtering",
-              desc: "Shows only schemes relevant to your state and district.",
-              icon: MapPin,
-            },
-            {
-              title: "Document Guidance",
-              desc: "Generates required documents list for each scheme.",
-              icon: FileText,
-            },
-            {
-              title: "Benefit Insights",
-              desc: "Calculates expected financial benefit for users.",
-              icon: IndianRupee,
-            },
-            {
-              title: "Real-time Ranking",
-              desc: "Ranks schemes based on eligibility and usefulness.",
-              icon: BarChart3,
-            },
-          ].map((item, i) => {
+              {
+                title: "Rule-Based Eligibility",
+                desc: "Matches users against real government eligibility conditions instantly.",
+                icon: Cpu,
+              },
+              {
+                title: "Eligibility Scoring",
+                desc: "Provides a score showing how strongly you qualify for a scheme.",
+                icon: Gauge,
+              },
+              {
+                title: "Smart Ranking",
+                desc: "Ranks schemes based on relevance and profile compatibility.",
+                icon: Brain,
+              },
+              {
+                title: "Personalized Discovery",
+                desc: "Shows schemes tailored to your individual profile and needs.",
+                icon: Search,
+              },
+              {
+                title: "Document Guidance",
+                desc: "Helps users understand required documents before applying.",
+                icon: FileText,
+              },
+              {
+                title: "Centralized Access",
+                desc: "Explore multiple government schemes in one unified platform.",
+                icon: BarChart3,
+              },
+
+            ].map((item, i) => {
             const Icon = item.icon;
 
             return (
@@ -542,7 +545,7 @@ export default function LandingPage() {
 
                 <p className="text-sm text-[#53697d] leading-relaxed max-w-md">
                   Discover government schemes tailored to your profile with intelligent
-                  filtering, eligibility insights, and AI-powered ranking.
+                  filtering, eligibility insights and intelligently ranked recommendations
                 </p>
               </div>
 
@@ -562,7 +565,7 @@ export default function LandingPage() {
                   <div className="flex flex-col gap-2 text-[#53697d]">
                     <span>Eligibility Check</span>
                     <span>AI Ranking</span>
-                    <span>Benefit Estimation</span>
+                    <span>Benefit Insights</span>
                   </div>
                 </div>
 

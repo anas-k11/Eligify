@@ -1,5 +1,5 @@
 {
-  "name": "punjab-scheme-sahayak",
+  "name": "scheme-setu",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint"
   },
+  
   "dependencies": {
     "@prisma/client": "^5.22.0",
     "axios": "^1.16.0",
