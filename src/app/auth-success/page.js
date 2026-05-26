@@ -28,7 +28,7 @@ export default function AuthSuccess() {
       <div className="text-center space-y-6">
 
         <h1 className="text-xl font-semibold text-[#163b63]">
-          YojanaSetu
+          SchemeSetu
         </h1>
 
         <div className="flex justify-center">

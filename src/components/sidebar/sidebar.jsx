@@ -47,7 +47,7 @@ export default function Sidebar() {
             <h1 className="text-[26px] font-semibold tracking-[-0.8px] leading-none">
 
               <span className="text-white/95">
-                Yojana
+                Scheme
               </span>
 
               <span className="text-cyan-200 font-bold">
@@ -90,7 +90,7 @@ export default function Sidebar() {
         <h1 className="text-[28px] font-semibold tracking-[-0.8px] leading-none">
 
           <span className="text-[#0f172a]">
-            Yojana
+            Scheme
           </span>
 
           <span className="text-[#2563eb] font-bold">

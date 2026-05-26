@@ -48,12 +48,12 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      q: "How does YojanaSetu find schemes for me?",
+      q: "How does SchemeSetu find schemes for me?",
       a: "We analyze your profile details like age, income, location, and category, then match them with government scheme criteria using rule-based filtering and AI models.",
     },
     {
       q: "Is this platform free to use?",
-      a: "Yes, YojanaSetu is completely free for users. There are no hidden charges or middlemen involved.",
+      a: "Yes, SchemeSetu is completely free for users. There are no hidden charges or middlemen involved.",
     },
     {
       q: "How accurate are the eligibility results?",
@@ -122,11 +122,11 @@ export default function LandingPage() {
           <div>
 
             <h2 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-4">
-              About YojanaSetu
+              About SchemeSetu
             </h2>
 
             <p className="text-[#53697d] text-sm leading-relaxed mb-5">
-              YojanaSetu simplifies how citizens discover and access government schemes.
+              SchemeSetu simplifies how citizens discover and access government schemes.
               Instead of navigating complex portals, the platform intelligently matches
               schemes based on your personal profile.
             </p>
@@ -448,7 +448,7 @@ export default function LandingPage() {
                   Frequently Asked Questions
                 </h2>
                 <p className="text-sm text-[#53697d]">
-                  Everything you need to know about using YojanaSetu
+                  Everything you need to know about using SchemeSetu
                 </p>
               </div>
 
@@ -537,7 +537,7 @@ export default function LandingPage() {
 
               <div>
                 <h3 className="text-lg font-semibold text-[#163b63] mb-3">
-                  YojanaSetu
+                  SchemeSetu
                 </h3>
 
                 <p className="text-sm text-[#53697d] leading-relaxed max-w-md">
@@ -569,7 +569,7 @@ export default function LandingPage() {
                 <div>
                   <p className="font-medium text-[#163b63] mb-3">Contact</p>
                   <div className="flex flex-col gap-2 text-[#53697d]">
-                    <span>support@yojanasetu.com</span>
+                    <span>support@schemesetu.com</span>
                     <span>Punjab, India</span>
                   </div>
                 </div>
@@ -581,7 +581,7 @@ export default function LandingPage() {
             <div className="mt-12 border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 
               <p className="text-xs text-[#7b8a9a]">
-                © 2026 YojanaSetu. All rights reserved.
+                © 2026 SchemeSetu. All rights reserved.
               </p>
 
               <div className="flex gap-5 text-xs text-[#7b8a9a]">

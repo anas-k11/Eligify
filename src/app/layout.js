@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "YojanaSetu",
-  description: "YojanaSetu is an AI-based platform that recommends relevant government schemes to users based on their profile, and provides eligibility details, required documents, and application links in one place.",
+  title: "SchemeSetu",
+  description: "SchemeSetu is an AI-based platform that recommends relevant government schemes to users based on their profile, and provides eligibility details, required documents, and application links in one place.",
 };
 
 export default function RootLayout({ children }) {

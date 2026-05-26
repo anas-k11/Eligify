@@ -24,7 +24,7 @@ export default function Navbar({ showSearch = true }) {
           <h1 className="text-[26px] md:text-[30px] font-semibold tracking-[-0.8px] leading-none">
 
             <span className="text-[#163b63]">
-              Yojana
+              Scheme
             </span>
 
             <span className="text-[#3b82f6] font-bold">
@@ -131,7 +131,7 @@ export default function Navbar({ showSearch = true }) {
 
               <div>
                 <p className="text-lg font-semibold text-[#183b5b]">
-                  YojanaSetu
+                  SchemeSetu
                 </p>
 
                 <p className="text-xs text-slate-500 mt-1">
