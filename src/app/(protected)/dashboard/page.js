@@ -11,7 +11,192 @@ export default function Dashboard() {
   const [isComplete, setIsComplete] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const [isMatching, setIsMatching] = useState(false);
+
+  const [matchingProgress, setMatchingProgress] = useState(0);
+
+  const [liveResults, setLiveResults] = useState([]);
+
   const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+
+  useEffect(() => {
+
+    const shouldStart =
+      localStorage.getItem(
+        "startEligibilityMatching"
+      );
+
+    if (
+      shouldStart === "true" &&
+      isComplete &&
+      schemes.length > 0
+    ) {
+
+      startEligibilityMatching();
+
+      localStorage.removeItem(
+        "startEligibilityMatching"
+      );
+    }
+ 
+  }, [isComplete, schemes.length]);
+
+  const startEligibilityMatching =
+   async () => {
+
+    try {
+
+      setIsMatching(true);
+
+      setMatchingProgress(0);
+
+      setLiveResults([]);
+
+      setSchemes(prev =>
+        prev.map(scheme => ({
+          ...scheme,
+          eligibilityResults: []
+        }))
+      );
+
+      const token =
+        localStorage.getItem("token");
+
+      const profileRes = await fetch(
+        `${baseURL}/api/user/profile`,
+        {
+          headers: {
+            Authorization:
+              `Bearer ${token}`
+          }
+        }
+      );
+
+      const profileData =
+        await profileRes.json();
+
+      if (!profileData.success) return;
+
+      const streamResponse =
+        await fetch(
+          "/api/eligibility",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type":
+                "application/json",
+            },
+            body: JSON.stringify({
+              profile:
+                profileData.user,
+              schemes,
+              userId:
+                profileData.user.id,
+            }),
+          }
+        );
+
+      if (!streamResponse.body) return;
+
+      const reader =
+        streamResponse.body.getReader();
+
+      const decoder =
+        new TextDecoder();
+
+      while (true) {
+
+        const { done, value } =
+          await reader.read();
+
+        if (done) break;
+
+        const chunk =
+          decoder.decode(value);
+
+        const lines = chunk
+          .split("\n")
+          .filter(line =>
+            line.startsWith("data:")
+          );
+
+        for (const line of lines) {
+
+          const parsed = JSON.parse(
+            line.replace("data: ", "")
+          );
+
+          if (parsed.type === "batch") {
+
+            setMatchingProgress(
+              parsed.progress
+            );
+
+            setLiveResults(prev => [
+              ...prev,
+              ...parsed.results
+            ]);
+
+            setSchemes(prevSchemes => {
+
+              const updated =
+                prevSchemes.map(
+                  scheme => {
+
+                    const match =
+                      parsed.results.find(
+                        r =>
+                          r.schemeId ===
+                          scheme.id
+                      );
+
+                    if (!match)
+                      return scheme;
+
+                    return {
+                      ...scheme,
+                      eligibilityResults:
+                        [match]
+                    };
+                  }
+                );
+
+              updated.sort((a, b) => {
+
+                const scoreA =
+                  a.eligibilityResults?.[0]
+                    ?.eligibilityScore || 0;
+
+                const scoreB =
+                  b.eligibilityResults?.[0]
+                    ?.eligibilityScore || 0;
+
+                return scoreB - scoreA;
+              });
+
+              return [...updated];
+            });
+          }
+
+          if (parsed.type === "done") {
+
+            setIsMatching(false);
+          }
+
+          if (parsed.type === "error") {
+
+            setIsMatching(false);
+          }
+        }
+      }
+
+    } catch (err) {
+
+      console.log(err);
+
+      setIsMatching(false);
+    }
+  };
 
   useEffect(() => {
 
@@ -63,17 +248,49 @@ export default function Dashboard() {
     )
   : schemes;
 
-  const visibleSchemes = displaySchemes.slice(
-    currentIndex,
-    currentIndex + 3
-  );
+  const topSchemes =
 
-  // edge 
-  if (visibleSchemes.length < 3) {
-    visibleSchemes.push(
-      ...displaySchemes.slice(0, 3 - visibleSchemes.length)
-    );
-  }
+  [...displaySchemes]
+
+    .sort((a, b) => {
+
+      const scoreA =
+        a.eligibilityResults?.[0]
+          ?.eligibilityScore || 0;
+
+      const scoreB =
+        b.eligibilityResults?.[0]
+          ?.eligibilityScore || 0;
+
+      return scoreB - scoreA;
+    })
+
+    .slice(0, 6);
+
+  const visibleSchemes =
+
+    isComplete
+
+      ? topSchemes
+
+      : displaySchemes.slice(
+          currentIndex,
+          currentIndex + 3
+        );
+
+    // edge 
+    if (
+      !isComplete &&
+      visibleSchemes.length < 3
+    ) {
+
+      visibleSchemes.push(
+        ...displaySchemes.slice(
+          0,
+          3 - visibleSchemes.length
+        )
+      );
+    }
 
   const router = useRouter();
 
@@ -156,16 +373,57 @@ export default function Dashboard() {
       getStatus();
   }, []);
 
-  const eligibilityCount = schemes.filter(s => {
-    const eligibility = s.eligibilityResults[0];
-    return eligibility?.isEligible === true;
-  }).length;
+  const eligibilityCount =
+
+    isMatching
+
+      ? liveResults.filter(
+          r => r.isEligible
+        ).length
+
+      : isComplete
+
+        ? schemes.filter(s => {
+
+            const eligibility =
+              s.eligibilityResults?.[0];
+
+            return (
+              eligibility?.isEligible === true
+            );
+
+          }).length
+
+        : 0;
 
   const avgScore =
-    schemes.reduce((acc, s) => {
-      const e = s.eligibilityResults?.[0];
-      return acc + (e?.eligibilityScore || 0);
-    }, 0) / schemes.length;
+
+    isMatching
+
+      ? liveResults.reduce((acc, r) => {
+
+          return acc + (
+            r.eligibilityScore || 0
+          );
+
+        }, 0) /
+
+        (liveResults.length || 1)
+
+      : isComplete
+
+        ? schemes.reduce((acc, s) => {
+
+            const e =
+              s.eligibilityResults?.[0];
+
+            return acc + (
+              e?.eligibilityScore || 0
+            );
+
+          }, 0) / schemes.length
+
+        : 0;
 
  return (
   <div className="min-h-screen flex bg-linear-to-br from-slate-100 via-blue-50 to-slate-100">
@@ -200,6 +458,56 @@ export default function Dashboard() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-4 mb-6">
+
+      {
+        isMatching && (
+
+          <div className="bg-white border rounded-xl p-5 shadow-sm mb-6">
+
+            <div className="flex items-center justify-between mb-4">
+
+              <div>
+
+                <h3 className="text-sm font-semibold text-slate-700">
+                  AI Eligibility Analysis
+                </h3>
+
+                <p className="text-xs text-slate-500">
+                  Matching schemes in real-time
+                </p>
+
+              </div>
+
+              <div className="text-right">
+
+                <p className="text-2xl font-bold text-blue-600">
+                  {matchingProgress}
+                </p>
+
+                <p className="text-xs text-slate-500">
+                  / {schemes.length}
+                </p>
+
+              </div>
+
+            </div>
+
+            <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-4">
+
+              <div
+                className="h-full bg-blue-600 transition-all duration-500"
+                style={{
+                  width: `${
+                    (matchingProgress / schemes.length) * 100
+                  }%`
+                }}
+              />
+
+            </div>
+
+          </div>
+        )
+      }  
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
           <p className="text-xs text-slate-500">Eligible Schemes</p>
@@ -342,7 +650,7 @@ export default function Dashboard() {
 
     <div className="grid md:grid-cols-3 gap-4 transition-all duration-500">
 
-      {visibleSchemes.map((scheme) => {
+      {visibleSchemes.map((scheme, index) => {
 
         const eligibility = scheme.eligibilityResults?.[0];
 
@@ -350,10 +658,18 @@ export default function Dashboard() {
 
           <div
             key={scheme.id}
-            className="bg-white border rounded-xl p-4 shadow-sm hover:shadow-md transition"
+            className="relative bg-white border rounded-xl p-4 shadow-sm hover:shadow-md transition"
           >
 
             <div className="flex items-start justify-between gap-2 mb-3">
+
+              {isComplete && (
+
+                <div className=" absolute top-3 right-15 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
+                  #{index + 1}
+                </div>
+
+              )}
 
               <div className="flex flex-wrap gap-2">
 

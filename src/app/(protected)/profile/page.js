@@ -106,11 +106,11 @@ const formatUser = (user) => ({
   village: user.village || "",
   residenceType: user.residenceType || "",
 
-  age: user.age || "",
+  age: user.age ?? "",
   gender: user.gender || "",
   maritalStatus: user.maritalStatus || "",
 
-  income: user.income || "",
+  income: user.income ?? "",
   bplStatus: user.bplStatus ?? null,
 
   caste: user.caste || "",
@@ -124,10 +124,15 @@ const formatUser = (user) => ({
   houseType: user.houseType || "",
 
   isFarmer: user.isFarmer ?? null,
-  landholding: user.landholding || ""
+  landholding: user.landholding ?? "",
+
+  eligibilityFingerprint:
+  user.eligibilityFingerprint || "",
 });
 
 const [originalProfile, setOriginalProfile] = useState({});
+const [normalizedOriginalProfile, setNormalizedOriginalProfile] = useState({});
+const [completionPercentage, setCompletionPercentage] = useState(0);
 
 const cleanData = {
   name: profileData.name || null,
@@ -140,11 +145,11 @@ const cleanData = {
   village: profileData.village || null,
   residenceType: profileData.residenceType || null,
 
-  age: profileData.age ? Number(profileData.age) : null,
+  age: profileData.age !== "" && profileData.age !== null ? Number(profileData.age) : null,
   gender: profileData.gender || null,
   maritalStatus: profileData.maritalStatus || null,
 
-  income: profileData.income ? Number(profileData.income) : null,
+  income: profileData.income !== "" && profileData.income !== null ? Number(profileData.income) : null,
   bplStatus: profileData.bplStatus ?? null,
 
   caste: profileData.caste || null,
@@ -158,9 +163,11 @@ const cleanData = {
   houseType: profileData.houseType || null,
 
   isFarmer: Boolean(profileData.isFarmer) ?? null,
-  landholding: profileData.landholding
-    ? Number(profileData.landholding)
-    : null
+  landholding:
+    profileData.landholding !== "" &&
+    profileData.landholding !== null
+      ? Number(profileData.landholding)
+      : null,
 };
 
 const [ isDisabled, setIsDisabled ] = useState(false);
@@ -262,7 +269,86 @@ const getProfile = async () => {
       console.log("userr:", data.user);
 
       setProfileData(formatUser(data.user));
-      setOriginalProfile(formatUser(data.user));
+      const formattedUser = formatUser(data.user);
+
+      setOriginalProfile(formattedUser);
+
+      setNormalizedOriginalProfile({
+
+        name:
+          formattedUser.name || null,
+
+        email:
+          formattedUser.email || null,
+
+        password:
+          formattedUser.password || null,
+
+        state:
+          formattedUser.state || null,
+
+        district:
+          formattedUser.district || null,
+
+        block:
+          formattedUser.block || null,
+
+        village:
+          formattedUser.village || null,
+
+        residenceType:
+          formattedUser.residenceType || null,
+
+        age:
+          formattedUser.age !== ""
+            ? Number(formattedUser.age)
+            : null,
+
+        gender:
+          formattedUser.gender || null,
+
+        maritalStatus:
+          formattedUser.maritalStatus || null,
+
+        income:
+          formattedUser.income !== ""
+            ? Number(formattedUser.income)
+            : null,
+
+        bplStatus:
+          formattedUser.bplStatus ?? null,
+
+        caste:
+          formattedUser.caste || null,
+
+        occupation:
+          formattedUser.occupation || null,
+
+        education:
+          formattedUser.education || null,
+
+        disabilityStatus:
+          formattedUser.disabilityStatus ?? null,
+
+        disability:
+          formattedUser.disability || null,
+
+        ownHouse:
+          formattedUser.ownHouse ?? null,
+
+        houseType:
+          formattedUser.houseType || null,
+
+        isFarmer:
+          formattedUser.isFarmer ?? null,
+
+        landholding:
+          formattedUser.landholding !== ""
+            ? Number(
+                formattedUser.landholding
+              )
+            : null
+      });
       
   } else {
       toast.error(data.message);
@@ -275,31 +361,52 @@ const getProfile = async () => {
 };
 
 const isChanged =
-  JSON.stringify(profileData) !== JSON.stringify(originalProfile);
+  JSON.stringify(cleanData) !==
+  JSON.stringify(
+    normalizedOriginalProfile
+  );
 
 const getStatus = async () => {
+
     try {
+
         const token = localStorage.getItem("token");
 
         if (!token) {
             router.replace("/");
             return;
         }
+
         const data = await checkProfileCompletion(router);
 
         if (!data) {
+
             setIsComplete(false);
+            setCompletionPercentage(0);
+
             return;
         }
 
         setIsComplete(data.complete);
 
+        setCompletionPercentage(
+            data.percentage || 0
+        );
+
     } catch (error) {
-      console.log(error);
+
+        console.log(error);
+
         setIsComplete(false);
+
+        setCompletionPercentage(0);
+
         toast.error("Failed to load status.");
+
     } finally {
+
         setLoading(false);
+
     }
 };
 
@@ -308,73 +415,162 @@ const handleChange = (e) =>{
     setProfileData((prev) => ({...prev,[name]: value}))
 }
 
+const getEligibilityFingerprint = (
+  data
+) => {
+
+  return JSON.stringify({
+
+    state: data.state,
+    district: data.district,
+    block: data.block,
+    village: data.village,
+
+    residenceType:
+      data.residenceType,
+
+    age: data.age,
+
+    gender: data.gender,
+
+    maritalStatus:
+      data.maritalStatus,
+
+    income: data.income,
+
+    bplStatus:
+      data.bplStatus,
+
+    caste: data.caste,
+
+    occupation:
+      data.occupation,
+
+    education:
+      data.education,
+
+    disabilityStatus:
+      data.disabilityStatus,
+
+    disability:
+      data.disability,
+
+    ownHouse:
+      data.ownHouse,
+
+    houseType:
+      data.houseType,
+
+    isFarmer:
+      data.isFarmer,
+
+    landholding:
+      data.landholding
+  });
+};
+
 const handleProfile = async (e) => {
-  
+
   e.preventDefault();
+
+  if (!isChanged) {
+
+    toast.info(
+      "No profile changes detected."
+    );
+
+    return;
+  }
+
   setIsDisabled(true);
 
   const token = localStorage.getItem("token");
 
-  try{
-    const response = await fetch(`${baseURL}/api/user/update-profile`,{
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`
-      },
-      body:JSON.stringify(cleanData),
-    });
+  const newEligibilityFingerprint =
+      getEligibilityFingerprint(
+        cleanData
+      );
+
+  const savedEligibilityFingerprint =
+    originalProfile
+      ?.eligibilityFingerprint || "";  
+
+  try {
+
+    const response = await fetch(
+      `${baseURL}/api/user/update-profile`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(cleanData),
+      }
+    );
 
     if (response.status === 401) {
-        handleUnauthorized();
+      handleUnauthorized();
+      return;
     }
 
     const data = await response.json();
 
-    if (data.success) {
+    if (!data.success) {
+      toast.error(data.message);
+      return;
+    }
 
-      toast.success(data.message);
+    toast.success(data.message);
 
-      await getProfile();
+    await getProfile();
 
-      const status = await checkProfileCompletion(router);
+    const status =
+      await checkProfileCompletion(router);
 
-      if (status.complete) {
+    setIsComplete(status.complete);
 
-        localStorage.setItem("matchingLoading", "true");
+    setCompletionPercentage(status.percentage);
 
-        try {
+    if (status.complete) {
 
-          await fetch("/api/eligibility", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              profile: cleanData,
-              schemes: schemes,
-              userId: data.userId
-            }),
-          });
+      if (
+        newEligibilityFingerprint !==
+        savedEligibilityFingerprint
+      ) {
 
-        } finally {
-
-          localStorage.removeItem("matchingLoading");
-
-        }
-      }
-        setIsDisabled(false);
+        localStorage.setItem(
+          "startEligibilityMatching",
+          "true"
+        );
 
       } else {
-        toast.error(data.message);
+
+        localStorage.removeItem(
+          "startEligibilityMatching"
+        );
       }
 
-  }catch{
+      router.push("/dashboard");
+
+    } else {
+
+      localStorage.removeItem(
+        "startEligibilityMatching"
+      );
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
     toast.error("Request failed. Try again.");
-  }finally{
+
+  } finally {
+
     setIsDisabled(false);
   }
-}
+};
 
 return (
   <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
@@ -396,10 +592,25 @@ return (
       </div>
 
       <div className="bg-white border rounded-xl p-4 shadow-sm">
-        <p className="text-xs text-slate-500 mb-2">Profile Completion</p>
+
+          <div className="flex items-center justify-between mb-2">
+
+            <p className="text-xs text-slate-500">
+              Profile Completion
+            </p>
+
+            <p className="text-xs font-medium text-slate-600">
+              {completionPercentage}%
+            </p>
+
+          </div>
+
         <div className="w-full h-2 bg-slate-200 rounded-full">
-          <div className="h-full bg-blue-600 rounded-full" style={{ width: isComplete? "100%" : "60%" }} />
+
+          <div className="h-full bg-blue-600 rounded-full" style={{ width: `${completionPercentage}%`}} />
+
         </div>
+
       </div>
 
       <Card className="border border-slate-200 shadow-sm rounded-2xl">
@@ -446,7 +657,7 @@ return (
 
               <div>
                 <Label className="text-xs text-slate-600">Age</Label>
-                <Input type="number" name="age" value={profileData.age} onChange={handleChange}/>
+                <Input type="number" min="1" name="age" value={profileData.age} onChange={handleChange}/>
               </div>
 
               <div>
@@ -573,7 +784,7 @@ return (
 
               <div>
                 <Label className="text-xs text-slate-600">Income</Label>
-                <Input type="number" name="income" value={profileData.income} onChange={handleChange}/>
+                <Input type="number" min="0" name="income" value={profileData.income ?? ""} onChange={handleChange}/>
               </div>
 
               <div>

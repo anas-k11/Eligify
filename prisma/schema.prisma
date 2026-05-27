@@ -49,6 +49,8 @@ model User {
 
   eligibilityResults EligibilityResult[]
   
+  eligibilityFingerprint String?
+  
   profileCompleted   Boolean    @default(false)
   createdAt          DateTime   @default(now())
 }   

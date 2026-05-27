@@ -72,6 +72,36 @@ export async function POST(req) {
             isFarmer
         ];
 
+        if (age < 0) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "Age cannot be negative."
+                },
+                { status: 400 }
+            );
+        }
+
+        if (income < 0) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "Income cannot be negative."
+                },
+                { status: 400 }
+            );
+        }
+
+        if (landholding < 0) {
+            return Response.json(
+                {
+                    success: false,
+                    message: "Landholding cannot be negative."
+                },
+                { status: 400 }
+            );
+        }
+
         const baseValid = baseFields.every(
             (field) =>
                 field !== null &&
