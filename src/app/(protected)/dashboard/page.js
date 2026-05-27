@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { fetchSchemes } from "@/services/schemeService";
 import { checkProfileCompletion } from "@/services/profileService";
 
+import { Brain } from "lucide-react";
+
 export default function Dashboard() {
 
   const [schemes, setSchemes] = useState([]);
@@ -479,43 +481,15 @@ export default function Dashboard() {
         </p>
       </div>
 
-            {
+      {
         isMatching && (
 
-          <div className="bg-white border rounded-xl p-5 shadow-sm mb-6">
+          <div className="relative overflow-hidden bg-white border border-blue-100 rounded-2xl px-4 py-4 shadow-sm mb-5">
 
-            <div className="flex items-center justify-between mb-4">
-
-              <div>
-
-                <h3 className="text-sm font-semibold text-slate-700">
-                  AI Eligibility Analysis
-                </h3>
-
-                <p className="text-xs text-slate-500">
-                  Matching schemes in real-time
-                </p>
-
-              </div>
-
-              <div className="text-right">
-
-                <p className="text-2xl font-bold text-blue-600">
-                  {matchingProgress}
-                </p>
-
-                <p className="text-xs text-slate-500">
-                  / {schemes.length}
-                </p>
-
-              </div>
-
-            </div>
-
-            <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-4">
+            <div className="absolute top-0 left-0 w-full h-1 bg-slate-100 overflow-hidden">
 
               <div
-                className="h-full bg-blue-600 transition-all duration-500"
+                className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500"
                 style={{
                   width: `${
                     (matchingProgress / schemes.length) * 100
@@ -525,9 +499,58 @@ export default function Dashboard() {
 
             </div>
 
+            <div className="flex items-center justify-between gap-4">
+
+              <div className="flex items-center gap-3 min-w-0">
+
+                <div className="relative w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">
+
+                  <div className="absolute inset-0 rounded-xl border border-blue-200 animate-pulse"></div>
+
+                  <Brain
+                    size={18}
+                    className="text-blue-600 relative z-10"
+                  />
+
+                </div>
+
+                <div className="min-w-0">
+
+                  <div className="flex items-center gap-2 flex-wrap">
+
+                    <h3 className="text-sm font-semibold text-[#183b5b]">
+                      Eligibility Analysis Running
+                    </h3>
+
+                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+
+                  </div>
+
+                  <p className="text-xs text-slate-500 truncate mt-0.5">
+                    Please don’t leave this page until analysis completes
+                  </p>
+
+                </div>
+
+              </div>
+
+              <div className="text-right flex-shrink-0">
+
+                <p className="text-xl font-bold text-blue-600 leading-none">
+                  {matchingProgress}
+                </p>
+
+                <p className="text-[11px] text-slate-500 mt-1">
+                  / {schemes.length}
+                </p>
+
+              </div>
+
+            </div>
+
           </div>
         )
-      }  
+      }
 
       <div className="grid md:grid-cols-3 gap-4 mb-6">
 

@@ -15,7 +15,8 @@ export default function Schemes(){
   const [category, setCategory] = useState("");
   const [benefit, setBenefit] = useState("");  
   const [stateFilter, setStateFilter] = useState("");
-  const [sort, setSort] = useState("");
+  const [eligibilityFilter, setEligibilityFilter] = useState(""); 
+  const [sort, setSort] = useState(""); 
   const [loading, setLoading] = useState(true);
   const [isComplete, setIsComplete] = useState(false);
 
@@ -138,10 +139,44 @@ export default function Schemes(){
     }
     if (sort === "low") {
       data.sort((a, b) => (a.benefitAmount || a.maxBenefit || 0) - (b.benefitAmount || b.maxBenefit || 0));
+    }    
+
+    if (
+      isComplete &&
+      eligibilityFilter
+    ) {
+
+      data = data.filter((scheme) => {
+
+        const eligibility =
+          scheme.eligibilityResults?.[0];
+
+        if (
+          eligibilityFilter ===
+          "eligible"
+        ) {
+
+          return (
+            eligibility?.isEligible === true
+          );
+        }
+
+        if (
+          eligibilityFilter ===
+          "notEligible"
+        ) {
+
+          return (
+            eligibility?.isEligible === false
+          );
+        }
+
+        return true;
+      });
     }
 
     return data;
-  }, [schemes, search, category, benefit, stateFilter, sort]);
+  }, [schemes, search, category, benefit, stateFilter, eligibilityFilter,sort]);
 
 const fetchSchemes = async () => {
     try {
@@ -295,6 +330,33 @@ const fetchSchemes = async () => {
           ))}
         </select>
 
+      {isComplete ?(
+        <select
+          className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm bg-white"
+          value={eligibilityFilter}
+          onChange={(e) => {
+
+            setEligibilityFilter(
+              e.target.value
+            );
+
+            setPage(1);
+          }}
+        >
+          <option value="">
+            All Schemes
+          </option>
+
+          <option value="eligible">
+            Eligible Schemes
+          </option>
+
+          <option value="notEligible">
+            Not Eligible Schemes
+          </option>
+
+        </select>          
+      ):(
         <select
           className="h-10 px-3 rounded-lg border border-[#dbe4ee] text-sm bg-white"
           onChange={(e) => setSort(e.target.value)}
@@ -302,7 +364,8 @@ const fetchSchemes = async () => {
           <option value="">Sort</option>
           <option value="high">Benefit: High → Low</option>
           <option value="low">Benefit: Low → High</option>
-        </select>
+        </select>        
+      )}        
 
       </div>
 
