@@ -250,22 +250,44 @@ export default function Dashboard() {
 
   const topSchemes =
 
-  [...displaySchemes]
+    isMatching
 
-    .sort((a, b) => {
+      ? [...liveResults]
 
-      const scoreA =
-        a.eligibilityResults?.[0]
-          ?.eligibilityScore || 0;
+        .sort(
+          (a, b) =>
+            b.eligibilityScore -
+            a.eligibilityScore
+        )
 
-      const scoreB =
-        b.eligibilityResults?.[0]
-          ?.eligibilityScore || 0;
+        .slice(0, 6)
 
-      return scoreB - scoreA;
-    })
+        .map(result => {
 
-    .slice(0, 6);
+          return schemes.find(
+            s => s.id === result.schemeId
+          );
+
+        })
+
+        .filter(Boolean)
+
+    : [...displaySchemes]
+
+        .sort((a, b) => {
+
+          const scoreA =
+            a.eligibilityResults?.[0]
+              ?.eligibilityScore || 0;
+
+          const scoreB =
+            b.eligibilityResults?.[0]
+              ?.eligibilityScore || 0;
+
+          return scoreB - scoreA;
+        })
+
+        .slice(0, 6);
 
   const visibleSchemes =
 
@@ -457,9 +479,7 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-4 mb-6">
-
-      {
+            {
         isMatching && (
 
           <div className="bg-white border rounded-xl p-5 shadow-sm mb-6">
@@ -508,6 +528,8 @@ export default function Dashboard() {
           </div>
         )
       }  
+
+      <div className="grid md:grid-cols-3 gap-4 mb-6">
 
         <div className="bg-white border rounded-xl p-4 shadow-sm">
           <p className="text-xs text-slate-500">Eligible Schemes</p>
@@ -677,7 +699,7 @@ export default function Dashboard() {
                   {scheme.category}
                 </span>
 
-                {eligibility && (
+                {eligibility && isComplete && (
                   <span
                     className={`text-[10px] px-2 py-1 rounded font-medium
                     ${

@@ -1,4 +1,5 @@
 "use client"
+import { checkProfileCompletion } from "@/services/profileService";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -9,6 +10,7 @@ export default function Schemes(){
     const [scheme, setScheme] = useState([]);
     const [user, setUser] = useState();
     const [loading, setLoading] = useState(true);
+    const [isComplete, setIsComplete] = useState(false);
 
     const router = useRouter();
 
@@ -42,6 +44,36 @@ export default function Schemes(){
       getUser();
 
     }, []);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            router.replace("/");
+            return;
+        }
+
+        const getStatus = async () => {
+            try {
+                const data = await checkProfileCompletion(router);
+
+                if (!data) {
+                    setIsComplete(false);
+                    return;
+                }
+
+                setIsComplete(data.complete);
+
+            } catch (error) {
+                setIsComplete(false);
+                toast.error("Failed to load status.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        getStatus();
+    }, []);    
     
     const handleUnauthorized = () => {
         toast.error("Session expired.");
@@ -173,7 +205,7 @@ export default function Schemes(){
                   {scheme.state || "Pan India"}
                 </span>
 
-                {scheme.eligibilityResults?.[0] && (
+                {scheme.eligibilityResults?.[0] && isComplete &&(
                   <span
                     className={`px-2.5 py-1 rounded-md text-[11px] font-medium
                     ${
@@ -200,7 +232,7 @@ export default function Schemes(){
 
             </div>
 
-            {scheme.eligibilityResults?.[0] && (
+            {scheme.eligibilityResults?.[0] && isComplete &&(
               <div className="min-w-27.5 border rounded-xl p-4 bg-slate-50 text-center">
 
                 <p
@@ -431,7 +463,7 @@ export default function Schemes(){
           </div>
         )}
 
-        {scheme.eligibilityResults?.[0]?.reason && (
+        {scheme.eligibilityResults?.[0]?.reason && isComplete &&(
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
 
             <div className="flex items-center justify-between mb-3">

@@ -2,6 +2,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { checkProfileCompletion } from "@/services/profileService";
 
 export default function Schemes(){
 
@@ -16,7 +17,7 @@ export default function Schemes(){
   const [stateFilter, setStateFilter] = useState("");
   const [sort, setSort] = useState("");
   const [loading, setLoading] = useState(true);
-
+  const [isComplete, setIsComplete] = useState(false);
 
   const router = useRouter();
 
@@ -49,7 +50,37 @@ export default function Schemes(){
 
     getUser();
 
-}, []);
+  }, []);
+
+  useEffect(() => {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+          router.replace("/");
+          return;
+      }
+
+      const getStatus = async () => {
+          try {
+              const data = await checkProfileCompletion(router);
+
+              if (!data) {
+                  setIsComplete(false);
+                  return;
+              }
+
+              setIsComplete(data.complete);
+
+          } catch (error) {
+              setIsComplete(false);
+              toast.error("Failed to load status.");
+          } finally {
+              setLoading(false);
+          }
+      };
+
+      getStatus();
+  }, []);
 
   const states = [
     "Punjab","Haryana","Delhi","Uttar Pradesh","Rajasthan","Maharashtra",
@@ -308,7 +339,7 @@ const fetchSchemes = async () => {
                   {scheme.state}
                 </span>
 
-                {eligibility && (
+                {eligibility && isComplete && (
                   <span
                     className={`text-[11px] px-2 py-0.5 rounded font-medium
                     ${
@@ -347,7 +378,7 @@ const fetchSchemes = async () => {
                   </span>
                 )}
 
-                {scheme.allowedGender && (
+                {scheme.allowedGender &&(
                   <span className="bg-slate-100 px-2 py-1 rounded">
                     {scheme.allowedGender}
                   </span>
@@ -387,7 +418,7 @@ const fetchSchemes = async () => {
 
                 <div className="flex items-center gap-4">
 
-                  {eligibility && (
+                  {eligibility && isComplete &&(
                     <div className="text-right">
 
                       <p
