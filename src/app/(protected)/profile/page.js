@@ -573,7 +573,7 @@ const handleProfile = async (e) => {
 };
 
 return (
-  <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4 py-10">
+  <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-slate-100 px-4">
 
     <div className="max-w-4xl mx-auto space-y-6">
 
