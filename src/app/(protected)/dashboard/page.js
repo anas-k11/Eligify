@@ -289,7 +289,7 @@ export default function Dashboard() {
           return scoreB - scoreA;
         })
 
-        .slice(0, 6);
+        .slice(0, 10);
 
   const visibleSchemes =
 
@@ -452,7 +452,7 @@ export default function Dashboard() {
  return (
   <div className="min-h-screen flex bg-linear-to-br from-slate-100 via-blue-50 to-slate-100">
 
-    <div className="flex-1 p-6 max-w-6xl mx-auto">
+    <div className="flex-1  max-w-6xl mx-auto">
 
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-slate-800">

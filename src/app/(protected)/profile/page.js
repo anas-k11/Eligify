@@ -551,14 +551,14 @@ const handleProfile = async (e) => {
         );
       }
 
-      router.push("/dashboard");
-
     } else {
 
       localStorage.removeItem(
         "startEligibilityMatching"
       );
     }
+
+    router.push("/dashboard");
 
   } catch (err) {
 
