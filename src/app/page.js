@@ -115,7 +115,7 @@ export default function LandingPage() {
 
       </div>
 
-      <div className="px-6 md:px-12 py-10 max-w-6xl mx-auto space-y-24">
+      <div id="about-section" className="px-6 md:px-12 py-10 max-w-6xl mx-auto space-y-24">
 
         <div className="grid md:grid-cols-2 gap-14 items-center">
 
@@ -551,14 +551,39 @@ export default function LandingPage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
 
-                <div>
-                  <p className="font-medium text-[#163b63] mb-3">Platform</p>
-                  <div className="flex flex-col gap-2 text-[#53697d]">
-                    <span className="hover:text-black cursor-pointer">Home</span>
-                    <span className="hover:text-black cursor-pointer">Schemes</span>
-                    <span className="hover:text-black cursor-pointer">About</span>
-                  </div>
+              <div>
+                <p className="font-medium text-[#163b63] mb-3">
+                  Platform
+                </p>
+
+                <div className="flex flex-col gap-2 text-[#53697d]">
+
+                  <button
+                    onClick={() => router.push("/")}
+                    className="hover:text-black cursor-pointer text-left transition"
+                  >
+                    Home
+                  </button>
+
+                  <button
+                    onClick={() => router.push("/search")}
+                    className="hover:text-black cursor-pointer text-left transition"
+                  >
+                    Schemes
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      const section = document.getElementById("about-section");
+                      section?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="hover:text-black cursor-pointer text-left transition"
+                  >
+                    About
+                  </button>
+
                 </div>
+              </div>
 
                 <div>
                   <p className="font-medium text-[#163b63] mb-3">Features</p>
@@ -572,7 +597,7 @@ export default function LandingPage() {
                 <div>
                   <p className="font-medium text-[#163b63] mb-3">Contact</p>
                   <div className="flex flex-col gap-2 text-[#53697d]">
-                    <span>support@schemesetu.com</span>
+                    <span>daemon11irving@gmail.com</span>
                     <span>Punjab, India</span>
                   </div>
                 </div>
@@ -584,13 +609,23 @@ export default function LandingPage() {
             <div className="mt-12 border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 
               <p className="text-xs text-[#7b8a9a]">
-                © 2026 SchemeSetu. All rights reserved.
+                © 2026 SchemeSetu • Built to simplify scheme discovery
               </p>
 
               <div className="flex gap-5 text-xs text-[#7b8a9a]">
-                <span className="hover:text-black cursor-pointer">Privacy</span>
-                <span className="hover:text-black cursor-pointer">Terms</span>
-                <span className="hover:text-black cursor-pointer">Support</span>
+
+                <span className="hover:text-black transition cursor-pointer">
+                  Built for citizens
+                </span>
+
+                <span className="hover:text-black transition cursor-pointer">
+                  100% Free
+                </span>
+
+                <span className="hover:text-black transition cursor-pointer">
+                  No middlemen
+                </span>
+
               </div>
 
             </div>

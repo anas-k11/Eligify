@@ -39,24 +39,50 @@ export default function Sidebar() {
 
         <div className="flex items-center justify-between px-4 py-3 text-white">
 
-          <div
-            onClick={() => router.push("/dashboard")}
-            className="cursor-pointer select-none"
-          >
+        <div
+          onClick={() => router.push("/dashboard")}
+          className="cursor-pointer select-none"
+        >
 
-            <h1 className="text-[26px] font-semibold tracking-[-0.8px] leading-none">
+          <div className="flex items-center">
 
-              <span className="text-white/95">
-                Scheme
-              </span>
+            <div className="relative mr-3 flex-shrink-0">
 
-              <span className="text-cyan-200 font-bold">
-                Setu
-              </span>
+              <div className="w-9 h-9 rounded-[12px] bg-gradient-to-br from-violet-400/30 to-cyan-300/20 border border-white/10 backdrop-blur-sm rotate-6 shadow-lg"></div>
 
-            </h1>
+              <div className="absolute inset-0 flex items-center justify-center -rotate-6">
+
+                <span className="text-violet-100 text-base font-black">
+                  स
+                </span>
+
+              </div>
+
+            </div>
+
+            <div className="leading-none">
+
+              <h1 className="flex items-end">
+
+                <span className="text-[27px] font-black tracking-[-1.8px] text-white">
+                  Scheme
+                </span>
+
+                <span className="ml-1 text-[25px] font-bold tracking-[-1px] text-violet-100">
+                  सेतु
+                </span>
+
+              </h1>
+
+              <p className="text-[8px] uppercase tracking-[3px] text-cyan-100/60 mt-1 pl-[2px]">
+                SMART SCHEME DISCOVERY
+              </p>
+
+            </div>
 
           </div>
+
+        </div>
 
           <button
             onClick={() => setOpen(true)}
@@ -87,21 +113,50 @@ export default function Sidebar() {
 
       <div className="mb-6 select-none">
 
-        <h1 className="text-[28px] font-semibold tracking-[-0.8px] leading-none">
+      <div
+          onClick={() => router.push("/")}
+          className="cursor-pointer select-none"
+        >
 
-          <span className="text-[#0f172a]">
-            Scheme
-          </span>
+          <div className="flex items-center">
 
-          <span className="text-[#2563eb] font-bold">
-            Setu
-          </span>
+            <div className="relative mr-3">
 
-        </h1>
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 rotate-12 shadow-lg"></div>
 
-        <p className="text-xs text-slate-400 mt-1 tracking-wide">
-          Government Services
-        </p>
+              <div className="absolute inset-0 flex items-center justify-center -rotate-12">
+
+                <span className="text-white text-lg font-black">
+                  स
+                </span>
+
+              </div>
+
+            </div>
+
+            <div className="leading-none">
+
+              <h1 className="flex items-end">
+
+                <span className="text-[29px] md:text-[33px] font-black tracking-[-2px] text-[#0f172a]">
+                  Scheme
+                </span>
+
+                <span className="ml-1 text-[27px] md:text-[31px] font-bold tracking-[-1px] text-[#2563eb]">
+                  सेतु
+                </span>
+
+              </h1>
+
+              <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
+                Smart Scheme Discovery
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
 
       </div>
 

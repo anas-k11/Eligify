@@ -16,24 +16,52 @@ export default function Navbar({ showSearch = true }) {
 
         <div className="px-4 md:px-12 py-3.5 flex items-center justify-between">
 
-        <div
-          onClick={() => router.push("/")}
-          className="cursor-pointer flex items-center select-none"
-        >
+<div
+  onClick={() => router.push("/")}
+  className="cursor-pointer select-none"
+>
 
-          <h1 className="text-[26px] md:text-[30px] font-semibold tracking-[-0.8px] leading-none">
+  <div className="flex items-center">
 
-            <span className="text-[#163b63]">
-              Scheme
-            </span>
+    {/* ICON */}
+    <div className="relative mr-3">
 
-            <span className="text-[#3b82f6] font-bold">
-              Setu
-            </span>
+      <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 rotate-12 shadow-lg"></div>
 
-          </h1>
+      <div className="absolute inset-0 flex items-center justify-center -rotate-12">
 
-        </div>
+        <span className="text-white text-lg font-black">
+          स
+        </span>
+
+      </div>
+
+    </div>
+
+    {/* TEXT */}
+    <div className="leading-none">
+
+      <h1 className="flex items-end">
+
+        <span className="text-[29px] md:text-[33px] font-black tracking-[-2px] text-[#0f172a]">
+          Scheme
+        </span>
+
+        <span className="ml-1 text-[27px] md:text-[31px] font-bold tracking-[-1px] text-[#2563eb]">
+          सेतु
+        </span>
+
+      </h1>
+
+      <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
+        Smart Scheme Discovery
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
 
           {showSearch && (
             <div className="hidden md:flex flex-1 justify-center">
