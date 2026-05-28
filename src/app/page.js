@@ -574,8 +574,19 @@ export default function LandingPage() {
 
                   <button
                     onClick={() => {
-                      const section = document.getElementById("about-section");
-                      section?.scrollIntoView({ behavior: "smooth" });
+
+                      const section =
+                        document.getElementById("about-section");
+
+                      if (section) {
+
+                        window.scrollTo({
+                          top: section.offsetTop - 90,
+                          behavior: "smooth",
+                        });
+
+                      }
+
                     }}
                     className="hover:text-black cursor-pointer text-left transition"
                   >
