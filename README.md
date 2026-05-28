@@ -95,22 +95,6 @@ The platform aims to make government schemes more accessible, understandable, an
 
 ---
 
-# 📸 Screenshots
-
-## Homepage
-
-Add homepage screenshot here.
-
-## Dashboard
-
-Add dashboard screenshot here.
-
-## Scheme Discovery
-
-Add scheme discovery screenshot here.
-
----
-
 # ⚙️ Installation
 
 Clone the repository:
