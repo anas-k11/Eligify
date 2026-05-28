@@ -1,5 +1,5 @@
 # <p align="center">
-  <a href="https://scheme-setu.vercel.app/">
+  <a href="https://scheme-setu.vercel.app">
     <img src="./SchemeSetu.png" alt="SchemeSetu Banner" width="100%" />
   </a>
 </p>
