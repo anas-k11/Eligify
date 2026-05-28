@@ -1,4 +1,3 @@
-````md
 <p align="center">
   <a href="https://your-website-url.com">
     <img src="./public/landing.png" alt="SchemeSetu Landing" width="1000"/>
@@ -232,4 +231,3 @@ Built and maintained by **Anas**, focused on building impactful and accessible g
 </p>
 
 > © 2026 SchemeSetu — Built to simplify government scheme discovery.
-````
