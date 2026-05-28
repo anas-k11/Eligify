@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://your-website-url.com">
-    <img src="./public/landing.png" alt="SchemeSetu Landing" width="1000"/>
+  <a href="https://scheme-setu.vercel.app/">
+    <img src="./public/SchemeSetu.png" alt="SchemeSetu Landing" width="1000"/>
   </a>
 </p>
 
