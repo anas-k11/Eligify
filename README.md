@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# <p align="center">
+  <a href="https://scheme-setu.vercel.app/">
+    <img src="./SchemeSetu.png" alt="SchemeSetu Banner" width="100%" />
+  </a>
+</p>
 
-## Getting Started
+<h1 align="center">SchemeSetu</h1>
 
-First, run the development server:
+<p align="center">
+  Intelligent Government Scheme Discovery Platform
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js" />
+  <img src="https://img.shields.io/badge/Prisma-ORM-blue?style=for-the-badge&logo=prisma" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-green?style=for-the-badge&logo=mongodb" />
+  <img src="https://img.shields.io/badge/TailwindCSS-Styling-38bdf8?style=for-the-badge&logo=tailwind-css" />
+</p>
+
+---
+
+## 🚀 About The Project
+
+SchemeSetu is a modern government scheme discovery platform that helps users find schemes they are eligible for based on their profile information.
+
+Instead of manually browsing multiple portals and understanding complex eligibility conditions, SchemeSetu simplifies the process using:
+
+- AI and Rule-based eligibility checking
+- Intelligent eligibility scoring
+- Smart scheme ranking
+- Personalized recommendations
+- Document guidance
+
+The platform is designed to make government schemes more accessible, understandable, and easier to discover for citizens.
+
+---
+
+## ✨ Features
+
+- 🔍 Explore government schemes
+- 🧠 Intelligent eligibility scoring
+- 📊 Smart scheme ranking
+- 📄 Required document guidance
+- 👤 Personalized recommendations
+- 🏛️ Central + state scheme discovery
+- 📱 Responsive modern UI
+- 🔐 Authentication & protected routes
+- ⚡ Fast filtering and search
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- Next.js
+- React.js
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Prisma ORM
+- MongoDB
+
+### Authentication
+- JWT Authentication
+
+---
+
+## 📸 Screenshots
+
+### Homepage
+Add screenshots here later.
+
+### Dashboard
+Add screenshots here later.
+
+### Scheme Discovery
+Add screenshots here later.
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/schemesetu.git
+```
+
+Move into the project directory:
+
+```bash
+cd schemesetu
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🔑 Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file and add:
 
-## Learn More
+```env
+DATABASE_URL=
+JWT_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📂 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+/app
+/components
+/lib
+/prisma
+/public
+/styles
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎯 Future Improvements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- AI-powered chatbot assistant
+- Multi-language support
+- Application tracking
+- Scheme bookmarking
+- Notification system
+- Admin analytics dashboard
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+Feel free to fork the repository and submit pull requests.
+
+---
+
+## 📄 License
+
+This project is built for educational and development purposes.
+
+---
+
+## 🌐 Live Website
+
+👉 https://scheme-setu.vercel.app/
+
+---
+
+<p align="center">
+  Built with ❤️ using Next.js & Prisma
+</p>
