@@ -16,52 +16,50 @@ export default function Navbar({ showSearch = true }) {
 
         <div className="px-4 md:px-12 py-3.5 flex items-center justify-between">
 
-<div
-  onClick={() => router.push("/")}
-  className="cursor-pointer select-none"
->
+          <div
+            onClick={() => router.push("/")}
+            className="cursor-pointer select-none"
+          >
 
-  <div className="flex items-center">
+          <div className="flex items-center">
 
-    {/* ICON */}
-    <div className="relative mr-3">
+            <div className="relative mr-3">
 
-      <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 rotate-12 shadow-lg"></div>
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 rotate-12 shadow-lg"></div>
 
-      <div className="absolute inset-0 flex items-center justify-center -rotate-12">
+              <div className="absolute inset-0 flex items-center justify-center -rotate-12">
 
-        <span className="text-white text-lg font-black">
-          स
-        </span>
+                <span className="text-white text-lg font-black">
+                  ✓
+                </span>
 
-      </div>
+              </div>
 
-    </div>
+            </div>
 
-    {/* TEXT */}
-    <div className="leading-none">
+            <div className="leading-none">
 
-      <h1 className="flex items-end">
+              <h1 className="text-[30px] md:text-[34px] font-black tracking-[-2px]">
 
-        <span className="text-[29px] md:text-[33px] font-black tracking-[-2px] text-[#0f172a]">
-          Scheme
-        </span>
+                <span className="text-[#0f172a]">
+                  Eligi
+                </span>
 
-        <span className="ml-1 text-[27px] md:text-[31px] font-bold tracking-[-1px] text-[#2563eb]">
-          सेतु
-        </span>
+                <span className="text-emerald-600">
+                  fy
+                </span>
 
-      </h1>
+              </h1>
 
-      <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
-        Smart Scheme Discovery
-      </p>
+              <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
+                Smart Eligibility Platform
+              </p>
 
-    </div>
+            </div>
 
-  </div>
+          </div>
 
-</div>
+          </div>
 
           {showSearch && (
             <div className="hidden md:flex flex-1 justify-center">
@@ -159,7 +157,7 @@ export default function Navbar({ showSearch = true }) {
 
               <div>
                 <p className="text-lg font-semibold text-[#183b5b]">
-                  SchemeSetu
+                  Eligify
                 </p>
 
                 <p className="text-xs text-slate-500 mt-1">

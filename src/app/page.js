@@ -48,12 +48,12 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      q: "How does SchemeSetu find schemes for me?",
+      q: "How does Eligify find schemes for me?",
       a: "We analyze your profile details like age, income, location, and category, then match them with government scheme criteria using rule-based filtering and AI models.",
     },
     {
       q: "Is this platform free to use?",
-      a: "Yes, SchemeSetu is completely free for users. There are no hidden charges or middlemen involved.",
+      a: "Yes, Eligify is completely free for users. There are no hidden charges or middlemen involved.",
     },
     {
       q: "How accurate are the eligibility results?",
@@ -122,18 +122,18 @@ export default function LandingPage() {
           <div>
 
             <h2 className="text-2xl md:text-3xl font-semibold text-[#163b63] mb-4">
-              About SchemeSetu
+              About Eligify
             </h2>
 
             <p className="text-[#53697d] text-sm leading-relaxed mb-5">
-              SchemeSetu simplifies how citizens discover and access government schemes.
+              Eligify simplifies how citizens discover and access government schemes.
               Instead of navigating complex portals, the platform intelligently matches
               schemes based on your personal profile.
             </p>
 
             <p className="text-[#53697d] text-sm leading-relaxed mb-6">
               Using a rule-based eligibility engine enhanced with intelligent scoring,
-              SchemeSetu helps users discover relevant schemes and ranks them based on
+              Eligify helps users discover relevant schemes and ranks them based on
               profile compatibility and usefulness.
             </p>
 
@@ -451,7 +451,7 @@ export default function LandingPage() {
                   Frequently Asked Questions
                 </h2>
                 <p className="text-sm text-[#53697d]">
-                  Everything you need to know about using SchemeSetu
+                  Everything you need to know about using Eligify
                 </p>
               </div>
 
@@ -540,7 +540,7 @@ export default function LandingPage() {
 
               <div>
                 <h3 className="text-lg font-semibold text-[#163b63] mb-3">
-                  SchemeSetu
+                  Eligify
                 </h3>
 
                 <p className="text-sm text-[#53697d] leading-relaxed max-w-md">
@@ -620,7 +620,7 @@ export default function LandingPage() {
             <div className="mt-12 border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 
               <p className="text-xs text-[#7b8a9a]">
-                © 2026 SchemeSetu • Built to simplify scheme discovery
+                © 2026 Eligify • Built to simplify scheme discovery
               </p>
 
               <div className="flex gap-5 text-xs text-[#7b8a9a]">

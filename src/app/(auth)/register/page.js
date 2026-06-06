@@ -71,8 +71,7 @@ export default function Login(){
     {/* MOBILE */}
     <div className="md:hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-10 rounded-b-3xl shadow-md">
       <h1 className="text-2xl font-bold">
-        <span className="text-white">Scheme</span>
-        <span className="text-yellow-300">Setu</span>
+        <span className="text-white">Eligify</span>
       </h1>
       <p className="text-sm text-blue-100 mt-2">
         Create your account and unlock government benefits

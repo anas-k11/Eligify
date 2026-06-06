@@ -44,43 +44,43 @@ export default function Sidebar() {
           className="cursor-pointer select-none"
         >
 
-          <div className="flex items-center">
+        <div className="flex items-center">
 
-            <div className="relative mr-3 flex-shrink-0">
+          <div className="relative mr-3">
 
-              <div className="w-9 h-9 rounded-[12px] bg-gradient-to-br from-violet-400/30 to-cyan-300/20 border border-white/10 backdrop-blur-sm rotate-6 shadow-lg"></div>
+            <div className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/10 rotate-12 shadow-lg"></div>
 
-              <div className="absolute inset-0 flex items-center justify-center -rotate-6">
+            <div className="absolute inset-0 flex items-center justify-center -rotate-12">
 
-                <span className="text-violet-100 text-base font-black">
-                  स
-                </span>
-
-              </div>
-
-            </div>
-
-            <div className="leading-none">
-
-              <h1 className="flex items-end">
-
-                <span className="text-[27px] font-black tracking-[-1.8px] text-white">
-                  Scheme
-                </span>
-
-                <span className="ml-1 text-[25px] font-bold tracking-[-1px] text-violet-100">
-                  सेतु
-                </span>
-
-              </h1>
-
-              <p className="text-[8px] uppercase tracking-[3px] text-cyan-100/60 mt-1 pl-[2px]">
-                SMART SCHEME DISCOVERY
-              </p>
+              <span className="text-white text-lg font-black">
+                ✓
+              </span>
 
             </div>
 
           </div>
+
+          <div className="leading-none">
+
+            <h1 className="text-[30px] md:text-[34px] font-black tracking-[-2px]">
+
+              <span className="text-white">
+                Eligi
+              </span>
+
+              <span className="text-cyan-200">
+                fy
+              </span>
+
+            </h1>
+
+            <p className="text-[10px] uppercase tracking-[3px] text-white/50 mt-1">
+              SMART ELIGIBILITY PLATFORM
+            </p>
+
+          </div>
+
+        </div>
 
         </div>
 
@@ -118,43 +118,43 @@ export default function Sidebar() {
           className="cursor-pointer select-none"
         >
 
-          <div className="flex items-center">
+        <div className="flex items-center">
 
-            <div className="relative mr-3">
+          <div className="relative mr-3">
 
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 rotate-12 shadow-lg"></div>
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 rotate-12 shadow-lg"></div>
 
-              <div className="absolute inset-0 flex items-center justify-center -rotate-12">
+            <div className="absolute inset-0 flex items-center justify-center -rotate-12">
 
-                <span className="text-white text-lg font-black">
-                  स
-                </span>
-
-              </div>
-
-            </div>
-
-            <div className="leading-none">
-
-              <h1 className="flex items-end">
-
-                <span className="text-[29px] md:text-[33px] font-black tracking-[-2px] text-[#0f172a]">
-                  Scheme
-                </span>
-
-                <span className="ml-1 text-[27px] md:text-[31px] font-bold tracking-[-1px] text-[#2563eb]">
-                  सेतु
-                </span>
-
-              </h1>
-
-              <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
-                Smart Scheme Discovery
-              </p>
+              <span className="text-white text-lg font-black">
+                ✓
+              </span>
 
             </div>
 
           </div>
+
+          <div className="leading-none">
+
+            <h1 className="text-[30px] md:text-[34px] font-black tracking-[-2px]">
+
+              <span className="text-[#0f172a]">
+                Eligi
+              </span>
+
+              <span className="text-emerald-600">
+                fy
+              </span>
+
+            </h1>
+
+            <p className="text-[10px] uppercase tracking-[3px] text-slate-400 mt-1">
+              Smart Eligibility Platform
+            </p>
+
+          </div>
+
+        </div>
 
         </div>
 

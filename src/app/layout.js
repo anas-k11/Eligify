@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "SchemeSetu",
-  description: "SchemeSetu is an AI-based platform that recommends relevant government schemes to users based on their profile, and provides eligibility details, required documents, and application links in one place.",
+  title: "Eligify",
+  description: "Eligify is an AI-based platform that recommends relevant government schemes to users based on their profile, and provides eligibility details, required documents, and application links in one place.",
 };
 
 export default function RootLayout({ children }) {
