@@ -70,9 +70,45 @@ export default function Login(){
 
     {/* MOBILE */}
     <div className="md:hidden bg-linear-to-br from-blue-600 to-indigo-600 text-white px-6 py-10 rounded-b-3xl shadow-md">
-      <h1 className="text-2xl font-bold">
-        <span className="text-white">Eligify</span>
-      </h1>
+      
+        <div className="flex items-center">
+
+          <div className="relative mr-3">
+
+            <div className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/10 rotate-12 shadow-lg"></div>
+
+            <div className="absolute inset-0 flex items-center justify-center -rotate-12">
+
+              <span className="text-white text-lg font-black">
+                ✓
+              </span>
+
+            </div>
+
+          </div>
+
+          <div className="leading-none">
+
+            <h1 className="text-[30px] md:text-[34px] font-black tracking-[-2px]">
+
+              <span className="text-white">
+                Eligi
+              </span>
+
+              <span className="text-cyan-200">
+                fy
+              </span>
+
+            </h1>
+
+            <p className="text-[10px] uppercase tracking-[3px] text-white/50 mt-1">
+              SMART ELIGIBILITY PLATFORM
+            </p>
+
+          </div>
+
+        </div>
+
       <p className="text-sm text-blue-100 mt-2">
         Create your account and unlock government benefits
       </p>
