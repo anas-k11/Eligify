@@ -250,46 +250,41 @@ export default function Dashboard() {
     )
   : schemes;
 
-  const topSchemes =
+  function mergeSort(arr) {
 
-    isMatching
+    if (arr.length <= 1) return arr;
 
-      ? [...liveResults]
+    const mid = Math.floor(arr.length / 2);
 
-        .sort(
-          (a, b) =>
-            b.eligibilityScore -
-            a.eligibilityScore
-        )
+    const left = mergeSort(arr.slice(0, mid));
+    const right = mergeSort(arr.slice(mid));
 
-        .slice(0, 6)
+    return merge(left, right);
+  }
 
-        .map(result => {
+  function merge(left, right) {
 
-          return schemes.find(
-            s => s.id === result.schemeId
-          );
+    const result = [];
 
-        })
+    while (left.length && right.length) {
 
-        .filter(Boolean)
+      const leftScore =
+        left[0].eligibilityResults?.[0]?.eligibilityScore || 0;
 
-    : [...displaySchemes]
+      const rightScore =
+        right[0].eligibilityResults?.[0]?.eligibilityScore || 0;
 
-        .sort((a, b) => {
+      if (leftScore > rightScore) {
+        result.push(left.shift());
+      } else {
+        result.push(right.shift());
+      }
+    }
 
-          const scoreA =
-            a.eligibilityResults?.[0]
-              ?.eligibilityScore || 0;
+    return [...result, ...left, ...right];
+  }
 
-          const scoreB =
-            b.eligibilityResults?.[0]
-              ?.eligibilityScore || 0;
-
-          return scoreB - scoreA;
-        })
-
-        .slice(0, 10);
+  const topSchemes = mergeSort(displaySchemes).slice(0, 10);
 
   const visibleSchemes =
 
