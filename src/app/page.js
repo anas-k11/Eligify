@@ -30,9 +30,7 @@ import Navbar from "@/components/navbar/navbar";
 
 export default function LandingPage() {
   const router = useRouter();
-
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  
   const [openIndex, setOpenIndex] = useState(null);
 
   const categories = [
