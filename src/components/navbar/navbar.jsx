@@ -57,8 +57,8 @@ export default function Navbar({ showSearch = true }) {
 
             </div>
 
-          </div>
-
+           </div>
+           
           </div>
 
           {showSearch && (
