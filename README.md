@@ -1,2 +1,2 @@
-// check response time ??
+// separate database
 
