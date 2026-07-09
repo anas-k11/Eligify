@@ -23,7 +23,7 @@ import {
   HandHeart,
 } from "lucide-react";
 
-import { Gauge, Sparkles, Menu, X, ChevronDown } from "lucide-react";
+import { Gauge, Sparkles, ChevronDown } from "lucide-react";
 import Navbar from "@/components/navbar/navbar";
 
 export default function LandingPage() {
