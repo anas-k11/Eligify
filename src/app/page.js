@@ -8,9 +8,7 @@ import {
   Search,
   Cpu,
   Brain,
-  MapPin,
   FileText,
-  IndianRupee,
   BarChart3,
 } from "lucide-react";
 
