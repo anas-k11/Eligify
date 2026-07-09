@@ -82,14 +82,14 @@ export default function LandingPage() {
 
         <div className="relative max-w-3xl px-6 text-white text-center">
 
-          <h1 className="text-3xl md:text-5xl font-bold mb-5 leading-tight tracking-tight">
-            Find the Best Government Schemes — Instantly
-          </h1>
+           <h1 className="text-3xl md:text-5xl font-bold mb-5 leading-tight tracking-tight">
+              Find the Best Government Schemes — Instantly
+           </h1>
 
-          <p className="text-white/90 mb-6 text-base md:text-lg leading-relaxed">
-            Check your eligibility, discover relevant government schemes,
-            and get intelligently ranked recommendations based on your profile.
-          </p>
+           <p className="text-white/90 mb-6 text-base md:text-lg leading-relaxed">
+              Check your eligibility, discover relevant government schemes,
+              and get intelligently ranked recommendations based on your profile.
+           </p>
 
           <div className="flex justify-center gap-3 md:gap-4 flex-wrap">
 
